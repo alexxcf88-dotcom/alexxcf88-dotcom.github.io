@@ -199,6 +199,31 @@
   const tuEl = document.getElementById('ix-tu');
   const tuTxt = tuEl && tuEl.querySelector('span');
   let ultimoRol = '', textoCristina = '', textoTu = '';
+  // Conversación completa de la llamada: Cristina y tú, cada uno en su recuadro (se guardan los
+  // últimos 12 turnos; la caja se desplaza sola hasta el último).
+  const convEl = document.getElementById('ix-conv');
+  // Teléfonos y números largos, todo junto: Cristina los escribe en trozos («6. 4422. 5. 8. 62»)
+  // para que la voz los lea cifra a cifra; en pantalla se ven seguidos (644225862). Solo se juntan
+  // secuencias de 7 o más dígitos separadas por puntos, espacios o guiones (no precios ni horas).
+  const numerosJuntos = (t) => String(t || '').replace(/\+?\d[\d\s.\-]*\d/g, (m) => {
+    const dig = m.replace(/\D/g, '');
+    return dig.length >= 7 && /[\s.\-]/.test(m) ? (m.startsWith('+') ? '+' : '') + dig : m;
+  });
+  const turno = (quien, texto, mismoTurno) => {
+    if (!convEl || !texto) return;
+    convEl.hidden = false;
+    let ultimo = convEl.lastElementChild;
+    if (!mismoTurno || !ultimo || !ultimo.classList.contains('ix-turno-' + quien)) {
+      ultimo = document.createElement('p');
+      ultimo.className = 'ix-turno ix-turno-' + quien;
+      const b = document.createElement('b'); b.textContent = quien === 'cris' ? 'Cristina' : 'Tú';
+      ultimo.append(b, document.createElement('span'));
+      convEl.append(ultimo);
+      while (convEl.children.length > 12) convEl.firstElementChild.remove();
+    }
+    ultimo.lastElementChild.textContent = numerosJuntos(texto);
+    convEl.scrollTop = convEl.scrollHeight;
+  };
   let saludoParado = false; // la llamada real corta el saludo escrito
   // Une trozos de transcripción quitando el solape («…inteligencia artificial»
   // + «artificial. ¿En qué…» → sin repetir la palabra).
@@ -230,12 +255,14 @@
       if (rest) rest.textContent = '';
       if (d.rol === 'paciente') {
         textoTu = ultimoRol === 'paciente' ? unir(textoTu, d.texto) : d.texto.trim();
-        if (tuEl && tuTxt) { tuTxt.textContent = cola(textoTu, 150); tuEl.hidden = false; }
+        if (tuEl && tuTxt) { tuTxt.textContent = cola(numerosJuntos(textoTu), 150); }
+        turno('tu', textoTu, ultimoRol === 'paciente');
       } else {
         textoCristina = ultimoRol === 'asistente' ? unir(textoCristina, d.texto) : d.texto.trim();
         // Si la voz repite una palabra seguida («artificial… artificial»), se lee una vez.
         textoCristina = textoCristina.replace(/(\p{L}{3,})[\s.,…]+\1(?=[\s.,…?!]|$)/giu, '$1');
-        sayEl.textContent = cola(textoCristina, 150);
+        sayEl.textContent = cola(numerosJuntos(textoCristina), 150);
+        turno('cris', textoCristina, ultimoRol === 'asistente');
         parlotear(1500);
       }
       ultimoRol = d.rol;
@@ -243,6 +270,7 @@
     if (d.tipo === 'boton' && !d.colgando && !d.ocupado && ultimoRol) {
       ultimoRol = ''; textoCristina = ''; textoTu = '';
       if (tuEl) { tuEl.hidden = true; if (tuTxt) tuTxt.textContent = ''; }
+      if (convEl) { convEl.hidden = true; convEl.replaceChildren(); }
       if (sayEl) sayEl.textContent = sayEl.parentElement.getAttribute('aria-label') || sayEl.textContent;
     }
     if (d.tipo === 'boton' && estado) {
