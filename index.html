@@ -12,7 +12,7 @@
   <link rel="preload" href="/features/landing/media/hero/cristina-cuerpo3d@2x.webp?v=2" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-pared.webp?v=1" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-prof.png?v=1" as="image">
-  <link rel="preload" href="features/landing/landing.js?v=20261126-pixel" as="script" fetchpriority="low">
+  <link rel="preload" href="features/landing/landing.js?v=20261128-voz3" as="script" fetchpriority="low">
   <title>Recepcionista con IA para clínicas dentales | ditbo</title>
   <meta name="description" content="ditbo es la recepcionista con IA para clínicas dentales: atiende llamadas 24/7, gestiona la agenda y WhatsApp y pasa a tu equipo lo que lo necesita. 1.er mes gratis.">
   <meta name="theme-color" content="#050706">
@@ -611,6 +611,18 @@
     .ix-tu{display:flex;gap:10px;align-items:baseline;max-width:640px;margin:16px 0 0;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(11,18,17,.1);color:#0b1211;font-size:1rem;line-height:1.45}
     .ix-tu[hidden]{display:none}
     .ix-tu b{flex:none;color:#0b7d70;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+    /* En llamada: las dos transcripciones como conversación (Cristina y tú), las últimas abajo. */
+    #inicio.hero.ix.is-call h1.ix-say,#inicio.hero.ix.is-call .ix-tu{display:none!important}
+    .ix-conv{display:flex;flex-direction:column;gap:10px;max-width:660px;max-height:min(46svh,380px);overflow-y:auto;margin:6px 0 0;padding:2px;scroll-behavior:smooth;overscroll-behavior:contain}
+    .ix-conv[hidden]{display:none}
+    .ix-turno{display:flex;gap:10px;align-items:baseline;margin:0;padding:11px 16px;border-radius:16px;font-size:1.02rem;line-height:1.45;max-width:94%;animation:ixTurno .35s cubic-bezier(.2,.8,.2,1) both}
+    .ix-turno b{flex:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+    .ix-turno-cris{align-self:flex-start;background:#0b1211;color:#f2f7f5;border-bottom-left-radius:5px}
+    .ix-turno-cris b{color:#5af0d8}
+    .ix-turno-tu{align-self:flex-end;background:rgba(255,255,255,.62);color:#0b1211;border:1px solid rgba(11,18,17,.1);border-bottom-right-radius:5px}
+    .ix-turno-tu b{color:#0b7d70}
+    @keyframes ixTurno{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+    @media (prefers-reduced-motion:reduce){.ix-turno{animation:none}}
     /* Paso a la parte oscura en un solo degradado continuo: empieza ya dentro
        de la portada (sobre la base de la figura) y sigue debajo hasta el negro. */
     .ix-bajo{position:absolute;left:0;right:0;bottom:0;z-index:1;height:22%;pointer-events:none;
@@ -781,6 +793,7 @@
         <button type="button" class="ix-sound" id="ix-sound" hidden><span class="ix-sound-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ix-sound-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span id="ix-sound-txt">Toca en cualquier parte para o&iacute;r a Cristina</span></button></div>
         <h1 class="ix-say"><span class="ix-say-text" id="ix-say">Hola, soy Cristina, la asistente virtual de tu cl&iacute;nica dental. &iquest;En qu&eacute; puedo ayudarte?</span><i class="ix-caret" aria-hidden="true"></i></h1>
         <p class="ix-tu" id="ix-tu" hidden><b>T&uacute;</b><span data-nosnippet></span></p>
+        <div class="ix-conv" id="ix-conv" data-nosnippet aria-live="polite" aria-label="Transcripci&oacute;n de la llamada" hidden></div>
         <p class="ix-intro" id="ix-intro">Contesto las llamadas y los WhatsApp, miro la agenda y dejo cada caso listo para tu equipo.</p>
         <div class="ix-chips">
           <a class="ix-chip ix-chip-main" href="#contacto" data-demo-open>Pedir demo</a>
@@ -1416,8 +1429,8 @@
     </div>
   </div>
 
-  <script defer src="features/landing/hero.js?v=20261126-3d9"></script>
-  <script defer src="features/landing/preloader.js?v=20261126-pixel"></script>
+  <script defer src="features/landing/hero.js?v=20261128-conv2"></script>
+  <script defer src="features/landing/preloader.js?v=20261128-voz3"></script>
 <script data-goatcounter="https://aitomat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="/js/consent-pixel.js?v=1"></script>
 </body>

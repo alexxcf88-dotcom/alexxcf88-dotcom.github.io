@@ -2087,8 +2087,10 @@ function mountCal(destino) {
               // Misma voz (voiceId), en el modelo más estable de ElevenLabs y
               // sin «style» (lo que más trabones provoca). Sin caché: Vapi
               // guardaba el audio del saludo ya trabado y lo repetía siempre.
-              model: 'eleven_turbo_v2_5',
-              stability: 0.65,
+              // Multilingual v2: el modelo más estable y natural en español. Con Turbo v2.5 la voz
+              // se trababa en palabras largas del saludo («asistente», «artificial»).
+              model: 'eleven_multilingual_v2',
+              stability: 0.7,
               similarityBoost: 0.8,
               style: 0,
               useSpeakerBoost: true,
