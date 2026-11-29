@@ -684,6 +684,21 @@
     .ix-chip-voz{min-width:12.4em;justify-content:center}
     @media (max-width:760px){.ix-chip-voz{min-width:12.6em}}
     .ix-3d{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 96%);mask-image:linear-gradient(180deg,#000 82%,transparent 96%)}
+    /* Tamaños compensados: arriba (logo, menú, «Pedir demo») más presentes y el saludo algo más
+       contenido, para que la portada no tenga un titular enorme bajo una barra diminuta. */
+    @media (min-width:761px){
+      body[data-nav-mode="hero"] .site-nav .brand-wordmark{width:112px}
+      .site-nav .brand-wordmark{width:100px}
+      body[data-nav-mode="hero"] .site-nav .nav-links{gap:2.4rem}
+      body[data-nav-mode="hero"] .site-nav:not(.menu-open) .nav-links a{font-size:.8rem;letter-spacing:.13em;font-weight:600;color:rgba(11,18,17,.74)}
+      body[data-nav-mode="hero"] .site-nav:not(.menu-open) .nav-cta{padding:10px 20px;border-radius:999px;font-size:.92rem;font-weight:700;color:#f7fbf8;background-color:#0b1211;box-shadow:none}
+      body[data-nav-mode="hero"] .site-nav:not(.menu-open) .nav-cta:hover{background-color:#13201e;color:#5af0d8}
+      #inicio.hero.ix h1.ix-say,#inicio.ix .ix-say{font-size:clamp(1.55rem,2.25vw,2.3rem);line-height:1.16}
+      #inicio.ix .ix-copy .ix-intro{font-size:1.06rem}
+    }
+    @media (max-width:760px){
+      .site-nav .brand-wordmark{width:78px}
+    }
   </style>
 </head>
 <body data-nav-mode="hero">
