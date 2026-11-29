@@ -568,7 +568,7 @@
     .ix-facts span{color:var(--ink-2);font-size:.8rem;line-height:1.35}
     @media (min-width:761px) and (max-height:700px){.ix-facts{display:none}}
     @media (max-width:760px){
-      .ix-facts{order:3;position:relative;left:auto;bottom:auto;width:auto;margin:28px 20px 0;gap:14px;justify-content:space-between}
+      .ix-facts{order:3;position:relative;left:auto;bottom:auto;width:auto;margin:28px 0 0;gap:14px;justify-content:space-between}
       .ix-facts span{font-size:.72rem}
     }
     /* Voz del saludo (hero.js, paso 8): aviso de sonido siempre visible */
@@ -699,6 +699,24 @@
     @media (max-width:760px){
       .site-nav .brand-wordmark{width:78px}
     }
+    /* Portada sin huecos: los datos esenciales van con el texto en un solo bloque centrado
+       (antes flotaban abajo y dejaban una franja vacía) y, en pantallas anchas, el texto y
+       Cristina crecen para ocupar el centro. */
+    @media (min-width:761px){
+      #inicio.ix .ix-copy{top:calc(50% + 40px);transform:translateY(-50%)}
+      #inicio.ix .ix-copy .ix-facts{position:static;width:auto;margin:clamp(28px,4.5svh,52px) 0 0;max-width:640px}
+    }
+    @media (min-width:1400px){
+      #inicio.ix .ix-copy{width:min(50vw,820px)}
+      #inicio.hero.ix h1.ix-say,#inicio.ix .ix-say{font-size:clamp(2.3rem,2.15vw,2.85rem)}
+      #inicio.ix .ix-copy .ix-intro{font-size:1.14rem;max-width:52ch}
+      #inicio.ix .ix-eyebrow{font-size:.74rem}
+      .ix-chip{min-height:46px;padding:0 20px;font-size:.95rem}
+      .ix-facts b{font-size:1.7rem}
+      .ix-facts span{font-size:.88rem}
+      .ix-photo-in{height:max(88%,520px)}
+      #inicio.ix .ix-copy .ix-facts{max-width:none}
+    }
   </style>
 </head>
 <body data-nav-mode="hero">
@@ -816,12 +834,13 @@
           <a class="ix-chip" href="#precio">Ver precios</a>
           <a class="ix-chip" href="#proceso">C&oacute;mo funciona</a>
         </div>
-      </div>
-      <ul class="ix-facts" aria-label="Lo esencial">
+        <ul class="ix-facts" aria-label="Lo esencial">
         <li><b>24/7</b><span>atiende llamadas y WhatsApp</span></li>
         <li><b>200&ndash;1.200</b><span>minutos de voz al mes, seg&uacute;n plan</span></li>
         <li><b>1.er mes</b><span>gratis, sin permanencia</span></li>
       </ul>
+      </div>
+
       <span class="ix-bajo" aria-hidden="true"></span>
       <span class="ix-cue" aria-hidden="true"><i></i></span>
       <span class="ix-sentinel" id="ix-sentinel" aria-hidden="true"></span>
