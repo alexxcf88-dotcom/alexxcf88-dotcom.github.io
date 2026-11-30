@@ -521,44 +521,44 @@ function renderPhone(chatEl, statusEl, scenario, instant = false) {
 
   const cases = {
     llamadas: {
-      caption: 'Recupera llamadas perdidas sin fingir que no es IA.',
-      message: 'Llamada perdida de +34 6XX XXX 210 a las 14:10. Sin mensaje.',
-      decision: 'Identifica n\u00famero recurrente y pregunta el motivo antes de proponer el siguiente paso.',
-      action: 'Env\u00eda un mensaje de recuperaci\u00f3n y deriva a recepci\u00f3n si el caso necesita una persona.',
-      done: 9, human: 2, metric: 'Llamadas recuperadas', value: 71,
-      note: 'Ninguna oportunidad se queda en el aire.',
+      caption: 'Cuando nadie puede coger el teléfono, Cristina atiende la llamada, entiende qué quiere el paciente y le da cita o deja el caso apuntado para recepción.',
+      message: 'Llaman a las 14:10. La clínica está cerrada para comer y nadie puede coger.',
+      decision: 'Cristina coge, se presenta como asistente con IA y pregunta qué necesita: una revisión para esta semana.',
+      action: 'Le ofrece dos huecos libres de la agenda, reserva el que elige y recepción lo ve en el panel al volver.',
+      done: 9, human: 2, metric: 'Llamadas atendidas', value: 100,
+      note: 'Datos de ejemplo, no de una clínica real.',
     },
     agenda: {
-      caption: 'Reorganiza la agenda y rescata huecos a punto de perderse.',
-      message: 'Hueco de las 18:30 a punto de quedar vac\u00edo para ma\u00f1ana.',
-      decision: 'Busca pacientes en lista de espera y cruza preferencias con disponibilidad.',
-      action: 'Ofrece el hueco a dos candidatos y lo deja preparado cuando uno confirma.',
+      caption: 'Si alguien anula, ditbo ofrece ese hueco a los pacientes en lista de espera para que no quede vacío. (En desarrollo.)',
+      message: 'Un paciente anula su cita de mañana a las 18:30.',
+      decision: 'ditbo mira quién está en lista de espera y prefiere esa hora.',
+      action: 'Les escribe ofreciendo el hueco y lo reserva para el primero que dice que sí.',
       done: 21, human: 1, metric: 'Agenda ocupada', value: 88,
-      note: 'Protege los huecos que se pueden vender.',
+      note: 'Datos de ejemplo, no de una clínica real.',
     },
     noshows: {
-      caption: 'Confirma citas y previene las ausencias antes de que pasen.',
-      message: 'Cita de ma\u00f1ana 10:15 sin confirmar. Paciente con una ausencia previa.',
-      decision: 'Calcula riesgo alto y pregunta si confirma, cambia o necesita hablar con recepci\u00f3n.',
-      action: 'Manda recordatorio, pide confirmaci\u00f3n y prepara liberar el hueco si no responde.',
+      caption: 'El día antes, ditbo recuerda cada cita y pide confirmación. Si el paciente no puede venir, la cambia y el hueco queda libre a tiempo.',
+      message: 'Mañana a las 10:15 hay una cita sin confirmar. Ese paciente ya faltó una vez.',
+      decision: 'ditbo la marca como cita con riesgo de que no venga.',
+      action: 'Le manda un recordatorio y le pregunta si viene, si quiere cambiarla o si prefiere hablar con recepción.',
       done: 17, human: 4, metric: 'Riesgo de ausencia', value: 64,
-      note: 'Act\u00faa antes de perder el hueco.',
+      note: 'Datos de ejemplo, no de una clínica real.',
     },
     reactivacion: {
-      caption: 'Trae de vuelta a los pacientes que llevan meses sin venir.',
-      message: 'Paciente sin venir desde hace 8 meses. Revisi\u00f3n pendiente.',
-      decision: 'Segmenta por probabilidad de retorno y prepara un motivo personalizado.',
-      action: 'Env\u00eda seguimiento contextual y pregunta si quiere ver huecos de revisi\u00f3n esta semana.',
+      caption: 'Encuentra a los pacientes que llevan meses sin venir y les escribe para que pidan su revisión.',
+      message: 'Una paciente no viene desde hace 8 meses y tiene la revisión pendiente.',
+      decision: 'ditbo prepara un mensaje personal recordándole la revisión.',
+      action: 'Se lo envía y, si contesta que sí, le ofrece huecos de esta semana.',
       done: 32, human: 5, metric: 'Vuelven a la consulta', value: 58,
-      note: 'Vuelve a llenar agenda sin perseguir a mano.',
+      note: 'Datos de ejemplo, no de una clínica real.',
     },
     whatsapp: {
-      caption: 'Mensajer\u00eda por WhatsApp: incluida en los planes y configurada durante la puesta en marcha.',
-      message: 'Hola, \u00bften\u00e9is hueco para una limpieza? Mejor por la tarde.',
-      decision: 'Detecta intenci\u00f3n de cita y pregunta si es primera visita, motivo y preferencia horaria.',
-      action: 'Ofrece dos huecos reales y deja la cita preparada cuando el paciente elige.',
-      done: 14, human: 3, metric: 'Confianza de la respuesta', value: 92,
-      note: 'Se activa con la cuenta y las plantillas aprobadas por Meta.',
+      caption: 'Contesta los WhatsApp de los pacientes y da cita sin que recepción tenga que escribir. Se activa con la cuenta de WhatsApp Business de la clínica.',
+      message: '«Hola, ¿tenéis hueco para una limpieza? Mejor por la tarde.»',
+      decision: 'ditbo entiende que quiere cita de limpieza y que prefiere la tarde.',
+      action: 'Le propone dos huecos de tarde y deja la cita lista cuando elige.',
+      done: 14, human: 3, metric: 'Respuestas sin recepción', value: 82,
+      note: 'Datos de ejemplo, no de una clínica real.',
     },
   };
 
@@ -596,6 +596,7 @@ function renderPhone(chatEl, statusEl, scenario, instant = false) {
     if (els.message) els.message.textContent = data.message;
     if (els.decision) els.decision.textContent = data.decision;
     if (els.action) els.action.textContent = data.action;
+    if (els.note) els.note.textContent = data.note;
     if (els.metricLabel) els.metricLabel.textContent = data.metric;
     if (els.metricVal) els.metricVal.textContent = `${data.value}%`;
     if (els.meter) els.meter.style.setProperty('--w', `${data.value}%`);
@@ -2165,7 +2166,7 @@ function mountCal(destino) {
 (function initReveal() {
   if (reduceMotion || !('IntersectionObserver' in window)) return;
   const els = Array.from(document.querySelectorAll(
-    '.section-copy, .audit-grid, .trust-faq, .voice-copy, .voice-skill-board, .voice-chat-example, .discovery-board, .story-phone-pin, .mail-app, .pricing-shell, .cta-copy, .lead-form'
+    '.section-copy, .os-window, .audit-grid, .trust-faq, .voice-copy, .voice-skill-board, .voice-chat-example, .discovery-board, .story-phone-pin, .mail-app, .pricing-shell, .cta-copy, .lead-form'
   ));
   document.documentElement.classList.add('reveal-ready');
   els.forEach((el) => el.classList.add('reveal-item'));

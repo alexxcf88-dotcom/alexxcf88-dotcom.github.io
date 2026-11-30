@@ -12,7 +12,7 @@
   <link rel="preload" href="/features/landing/media/hero/cristina-cuerpo3d@2x.webp?v=2" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-pared.webp?v=1" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-prof.png?v=1" as="image">
-  <link rel="preload" href="features/landing/landing.js?v=20261130-voz4" as="script" fetchpriority="low">
+  <link rel="preload" href="features/landing/landing.js?v=20261201-claro1" as="script" fetchpriority="low">
   <title>Recepcionista con IA para clínicas dentales | ditbo</title>
   <meta name="description" content="ditbo es la recepcionista con IA para clínicas dentales: atiende llamadas 24/7, gestiona la agenda y WhatsApp y pasa a tu equipo lo que lo necesita. 1.er mes gratis.">
   <meta name="theme-color" content="#050706">
@@ -633,7 +633,17 @@
     .ix-bajo{position:absolute;left:0;right:0;bottom:0;z-index:1;height:22%;pointer-events:none;
       background:linear-gradient(180deg,rgba(5,7,6,0) 0%,rgba(5,7,6,.03) 20%,rgba(5,7,6,.1) 42%,rgba(5,7,6,.21) 66%,rgba(5,7,6,.33) 86%,rgba(5,7,6,.4) 100%)}
     .hero-blend{height:clamp(220px,36svh,400px)!important;margin-bottom:calc(clamp(220px,36svh,400px) * -0.3)!important;
-      background:linear-gradient(180deg,#7a726f 0%,#6b6461 10%,#5a5451 21%,#47423f 33%,#34302e 46%,#232120 59%,#151413 72%,#0b0c0b 85%,#050706 100%)!important}
+      background:linear-gradient(180deg,#7a726f 0%,#6b6461 10%,#5a5451 21%,#47423f 33%,#34302e 44%,#232120 55%,#151413 64%,#0b0c0b 72%,rgba(5,7,6,.92) 80%,rgba(5,7,6,.55) 90%,rgba(5,7,6,0) 100%)!important}
+    /* Transición portada → resto: al bajar, el texto y Cristina se alejan
+       (suben y se desvanecen) y en el degradado se enciende una línea de luz
+       aqua que «abre» la parte oscura. Lo mueve hero.js (sección 7). */
+    .hero-blend{overflow:visible}
+    .hero-blend::after{content:"";position:absolute;left:50%;top:58%;width:min(1100px,92vw);height:2px;translate:-50% 0;border-radius:2px;
+      background:linear-gradient(90deg,transparent,rgba(90,240,216,.0) 8%,rgba(90,240,216,.85) 50%,rgba(90,240,216,0) 92%,transparent);
+      box-shadow:0 0 28px 6px rgba(90,240,216,.28),0 0 90px 30px rgba(53,201,240,.12);opacity:var(--luz,0);scale:var(--ancho,.2) 1;transition:none;pointer-events:none}
+    #inicio.ix .ix-copy{will-change:translate,opacity}
+    @media (min-width:761px){#inicio.ix .ix-photo{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 100%)}}
+    @media (prefers-reduced-motion:reduce){.hero-blend::after{display:none}}
     @media (max-width:760px){.ix-bajo{height:56px}.hero-blend{height:clamp(160px,26svh,260px)!important}}
     /* Un mismo acabado de foto para cuerpo y televisor 3D: el lienzo pierde
        el aspecto limpio de render (tono cálido, contraste y nitidez de la
@@ -872,44 +882,44 @@
 
     <section id="proceso" class="discovery-section system-minimal">
       <div class="section-copy system-copy">
-        <p class="eyebrow"><span></span> Sistema operativo</p>
-        <h2>De la llamada al siguiente paso.</h2>
-        <p>Cómo se organiza cada solicitud, paso a paso.</p>
+        <p class="eyebrow"><span></span> Qué hace por tu clínica</p>
+        <h2>Cinco tareas de recepción, hechas solas.</h2>
+        <p>ditbo es la recepción de tu clínica con inteligencia artificial: coge el teléfono, contesta WhatsApp, da y confirma citas y recupera pacientes. Pulsa cada pestaña y mira un ejemplo de principio a fin.</p>
       </div>
 
       <div class="os-window" id="discovery-board">
         <div class="os-bar">
           <span class="traffic red"></span><span class="traffic yellow"></span><span class="traffic green"></span>
-          <strong class="os-brand"><img src="brand/logo/logo-ditbo.svg" alt="ditbo" width="2851" height="845"><span>OS &mdash; n&uacute;cleo de decisi&oacute;n</span></strong>
-          <em class="os-live"><i></i> en vivo</em>
+          <strong class="os-brand"><img src="brand/logo/logo-ditbo.svg" alt="ditbo" width="2851" height="845"><span>Ejemplo, paso a paso</span></strong>
+          <em class="os-live"><i></i> ejemplo</em>
         </div>
         <div class="os-tabs" id="system-cases" role="tablist" aria-label="Casos que resuelve ditbo">
-          <button class="os-tab active" id="tab-llamadas" type="button" role="tab" aria-selected="true" aria-controls="os-body" data-case="llamadas">Llamadas</button>
-            <button class="os-tab" id="tab-agenda" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="agenda">Agenda</button>
-            <button class="os-tab" id="tab-noshows" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="noshows">No-shows</button>
-            <button class="os-tab" id="tab-reactivacion" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="reactivacion">Reactivaci&oacute;n</button>
+          <button class="os-tab active" id="tab-llamadas" type="button" role="tab" aria-selected="true" aria-controls="os-body" data-case="llamadas">Llamadas sin coger</button>
+            <button class="os-tab" id="tab-agenda" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="agenda">Huecos libres</button>
+            <button class="os-tab" id="tab-noshows" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="noshows">Citas sin confirmar</button>
+            <button class="os-tab" id="tab-reactivacion" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="reactivacion">Pacientes que no vuelven</button>
             <button class="os-tab" id="tab-whatsapp" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="whatsapp">WhatsApp</button>
           </div>
-        <p class="os-caption" id="os-caption">Recupera llamadas perdidas sin fingir que no es IA.</p>
+        <p class="os-caption" id="os-caption">Cuando nadie puede coger el teléfono, Cristina atiende la llamada, entiende qué quiere el paciente y le da cita o deja el caso apuntado para recepción.</p>
         <div class="os-body" id="os-body" role="tabpanel" aria-live="polite" aria-labelledby="tab-llamadas">
           <div class="os-pipeline">
             <article class="os-step" data-step="0">
-              <span class="os-step-label"><i>Entrada</i> Llega el mensaje</span>
-              <p id="case-message">Hola, &iquest;ten&eacute;is hueco para una limpieza? Mejor por la tarde.</p>
+              <span class="os-step-label"><i>1</i> Lo que pasa</span>
+              <p id="case-message">Llaman a las 14:10. La clínica está cerrada para comer y nadie puede coger.</p>
             </article>
             <article class="os-step" data-step="1">
-              <span class="os-step-label"><i>Criterio</i> <span>d<span class="b-ai">i</span>tb<span class="b-ai">o</span> lo entiende</span></span>
-              <p id="case-decision">Detecta intenci&oacute;n de cita y preferencia horaria. Cruza con la agenda y localiza un hueco real.</p>
+              <span class="os-step-label"><i>2</i> <span>Lo que entiende d<span class="b-ai">i</span>tb<span class="b-ai">o</span></span></span>
+              <p id="case-decision">Cristina coge, se presenta como asistente con IA y pregunta qué necesita: una revisión para esta semana.</p>
             </article>
             <article class="os-step" data-step="2">
-              <span class="os-step-label"><i>Salida</i> Pregunta y prepara</span>
-              <p id="case-action">Ofrece dos huecos reales y deja la cita preparada cuando el paciente elige.</p>
+              <span class="os-step-label"><i>3</i> Lo que hace</span>
+              <p id="case-action">Le ofrece dos huecos libres de la agenda, reserva el que elige y recepción lo ve en el panel al volver.</p>
             </article>
           </div>
           <aside class="os-panel">
-            <span class="os-panel-label">Simulaci&oacute;n de un d&iacute;a en el panel</span>
+            <span class="os-panel-label">Un d&iacute;a de ejemplo</span>
             <div class="os-kpis">
-              <div class="os-kpi"><strong class="os-num" id="case-done" data-target="14">14</strong><small>preparados antes de recepci&oacute;n</small></div>
+              <div class="os-kpi"><strong class="os-num" id="case-done" data-target="14">14</strong><small>resueltos sin recepci&oacute;n</small></div>
               <div class="os-kpi"><strong class="os-num" id="case-human" data-target="3">3</strong><small>pasados a una persona</small></div>
             </div>
             <div class="os-meter">
@@ -1485,8 +1495,8 @@
     </div>
   </div>
 
-  <script defer src="features/landing/hero.js?v=20261130-conv3"></script>
-  <script defer src="features/landing/preloader.js?v=20261128-voz3"></script>
+  <script defer src="features/landing/hero.js?v=20261201-trans1"></script>
+  <script defer src="features/landing/preloader.js?v=20261201-claro1"></script>
 <script data-goatcounter="https://aitomat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="/js/consent-pixel.js?v=1"></script>
 </body>
