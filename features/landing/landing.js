@@ -2090,9 +2090,11 @@ function mountCal(destino) {
               // Multilingual v2: el modelo más estable y natural en español. Con Turbo v2.5 la voz
               // se trababa en palabras largas del saludo («asistente», «artificial»).
               model: 'eleven_multilingual_v2',
-              stability: 0.7,
+              // Más humana: algo menos de estabilidad y un toque de «style» dan entonación
+              // natural; Multilingual v2 aguanta esto sin trabarse (Turbo no).
+              stability: 0.55,
               similarityBoost: 0.8,
-              style: 0,
+              style: 0.15,
               useSpeakerBoost: true,
               optimizeStreamingLatency: 0,
               cachingEnabled: false,
