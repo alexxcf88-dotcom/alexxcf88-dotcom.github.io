@@ -45,11 +45,16 @@
   /* Mientras quede más de un 6 % de portada en pantalla, el fondo fijo de la
      web no se pinta: vídeo + fondo fijo a la vez hundían el scroll (23 → 60 fps). */
   let enPortada = true;
+  // El bucle de movimiento se pausa al salir de la portada; al volver hay que
+  // despertarlo aquí (antes solo despertaba si la portada había salido del
+  // todo, y con un trocito visible Cristina se quedaba congelada).
+  let despertarVivir = () => {};
   body.classList.add('ix-hero-on');
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
       enPortada = e.intersectionRatio > 0.06;
       body.classList.toggle('ix-hero-on', enPortada);
+      if (enPortada) despertarVivir();
     }, { threshold: [0, 0.06, 0.1] }).observe(hero);
   }
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('nav-anim')));
@@ -126,6 +131,7 @@
     if (!bucle) bucle = requestAnimationFrame(vivir);
   };
   const despertar = () => { if (!bucle && !reduced) { ultimo = 0; bucle = requestAnimationFrame(vivir); } };
+  despertarVivir = despertar;
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) despertar(); }).observe(hero);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) despertar(); });
   despertar();
@@ -135,6 +141,7 @@
       if (!enPortada) return;
       ultimoGesto = performance.now();
       mirarA(ev.clientX, ev.clientY);
+      despertar(); // por si el bucle se hubiera parado: mover el ratón lo reanuda
     }, { passive: true });
     document.addEventListener('pointerleave', alCentro);
     window.addEventListener('blur', alCentro);
@@ -361,12 +368,26 @@
   const fundido = document.getElementById('ix-fade');
   let velo = 0, altoHero = hero.offsetHeight || window.innerHeight;
   window.addEventListener('resize', () => { altoHero = hero.offsetHeight || window.innerHeight; }, { passive: true });
+  // Transición al bajar: el texto sube y se desvanece (Cristina se queda,
+  // efecto de profundidad) y se enciende la línea de luz del degradado.
+  // Solo translate/opacity/scale: van por el compositor, sin repintar.
+  const copiaEl = hero.querySelector('.ix-copy');
+  const mezcla = document.querySelector('.hero-blend');
+  const suave = (x) => x * x * (3 - 2 * x);
+  let ultimaT = -1;
   const pintarVelo = () => {
     velo = 0;
     const t = Math.max(0, Math.min(1, window.scrollY / (altoHero * 0.9)));
     if (veloEl) veloEl.style.opacity = (t * 0.9).toFixed(3);
     if (fundido) fundido.style.opacity = Math.min(1, t * 6).toFixed(3);
+    if (Math.abs(t - ultimaT) < 0.002) return;
+    ultimaT = t;
+    const k = suave(t);
+    if (copiaEl){ copiaEl.style.translate = `0 ${(-k * 70).toFixed(1)}px`; copiaEl.style.opacity = (1 - Math.min(1, k * 1.5)).toFixed(3); }
+    if (mezcla){ const l = suave(Math.max(0, Math.min(1, (t - 0.25) / 0.6)));
+      mezcla.style.setProperty('--luz', l.toFixed(3)); mezcla.style.setProperty('--ancho', (0.2 + l * 0.8).toFixed(3)); }
   };
+  if (!reduced) pintarVelo();
   if (!reduced) window.addEventListener('scroll', () => { if (!velo) velo = requestAnimationFrame(pintarVelo); }, { passive: true });
 
   /* 8 · La voz de Cristina. Es un audio grabado con la MISMA voz de la
