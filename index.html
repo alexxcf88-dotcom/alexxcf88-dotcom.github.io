@@ -12,7 +12,7 @@
   <link rel="preload" href="/features/landing/media/hero/cristina-cuerpo3d@2x.webp?v=2" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-pared.webp?v=1" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-prof.png?v=1" as="image">
-  <link rel="preload" href="features/landing/landing.js?v=20261128-voz3" as="script" fetchpriority="low">
+  <link rel="preload" href="features/landing/landing.js?v=20261130-voz4" as="script" fetchpriority="low">
   <title>Recepcionista con IA para clínicas dentales | ditbo</title>
   <meta name="description" content="ditbo es la recepcionista con IA para clínicas dentales: atiende llamadas 24/7, gestiona la agenda y WhatsApp y pasa a tu equipo lo que lo necesita. 1.er mes gratis.">
   <meta name="theme-color" content="#050706">
@@ -613,15 +613,20 @@
     .ix-tu b{flex:none;color:#0b7d70;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
     /* En llamada: las dos transcripciones como conversación (Cristina y tú), las últimas abajo. */
     #inicio.hero.ix.is-call h1.ix-say,#inicio.hero.ix.is-call .ix-tu{display:none!important}
-    .ix-conv{display:flex;flex-direction:column;gap:10px;max-width:660px;max-height:min(46svh,380px);overflow-y:auto;margin:6px 0 0;padding:2px;scroll-behavior:smooth;overscroll-behavior:contain}
+    .ix-conv{display:flex;flex-direction:column;gap:12px;max-width:680px;max-height:min(48svh,420px);overflow-y:auto;margin:10px 0 0;padding:26px 4px 6px;scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34px);mask-image:linear-gradient(180deg,transparent 0,#000 34px)}
+    .ix-conv::-webkit-scrollbar{display:none}
     .ix-conv[hidden]{display:none}
-    .ix-turno{display:flex;gap:10px;align-items:baseline;margin:0;padding:11px 16px;border-radius:16px;font-size:1.02rem;line-height:1.45;max-width:94%;animation:ixTurno .35s cubic-bezier(.2,.8,.2,1) both}
-    .ix-turno b{flex:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
-    .ix-turno-cris{align-self:flex-start;background:#0b1211;color:#f2f7f5;border-bottom-left-radius:5px}
-    .ix-turno-cris b{color:#5af0d8}
-    .ix-turno-tu{align-self:flex-end;background:rgba(255,255,255,.62);color:#0b1211;border:1px solid rgba(11,18,17,.1);border-bottom-right-radius:5px}
-    .ix-turno-tu b{color:#0b7d70}
-    @keyframes ixTurno{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+    .ix-turno{display:flex;align-items:flex-end;gap:10px;max-width:88%;animation:ixTurno .4s cubic-bezier(.2,.8,.2,1) both}
+    .ix-turno-av{flex:none;width:34px;height:34px;border-radius:11px;box-shadow:0 6px 16px -6px rgba(5,10,10,.55),0 0 0 1px rgba(90,240,216,.25)}
+    .ix-bocadillo{display:grid;gap:3px;margin:0;padding:12px 16px 13px;border-radius:20px;font-size:1.02rem;line-height:1.48;letter-spacing:-.005em}
+    .ix-bocadillo b{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .ix-turno-cris{align-self:flex-start}
+    .ix-turno-cris .ix-bocadillo{background:linear-gradient(160deg,#16211f 0%,#0b1211 60%);color:#eef6f3;border:1px solid rgba(90,240,216,.16);border-bottom-left-radius:6px;box-shadow:0 14px 30px -18px rgba(5,10,10,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+    .ix-turno-cris .ix-bocadillo b{color:#5af0d8}
+    .ix-turno-tu{align-self:flex-end}
+    .ix-turno-tu .ix-bocadillo{background:rgba(255,255,255,.78);color:#0b1211;border:1px solid rgba(255,255,255,.9);border-bottom-right-radius:6px;box-shadow:0 12px 26px -18px rgba(40,30,25,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+    .ix-turno-tu .ix-bocadillo b{color:#0b7d70;text-align:right}
+    @keyframes ixTurno{from{opacity:0;translate:0 10px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
     @media (prefers-reduced-motion:reduce){.ix-turno{animation:none}}
     /* Paso a la parte oscura en un solo degradado continuo: empieza ya dentro
        de la portada (sobre la base de la figura) y sigue debajo hasta el negro. */
@@ -1480,7 +1485,7 @@
     </div>
   </div>
 
-  <script defer src="features/landing/hero.js?v=20261128-conv2"></script>
+  <script defer src="features/landing/hero.js?v=20261130-conv3"></script>
   <script defer src="features/landing/preloader.js?v=20261128-voz3"></script>
 <script data-goatcounter="https://aitomat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="/js/consent-pixel.js?v=1"></script>

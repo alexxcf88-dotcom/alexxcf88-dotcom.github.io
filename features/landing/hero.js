@@ -214,14 +214,21 @@
     convEl.hidden = false;
     let ultimo = convEl.lastElementChild;
     if (!mismoTurno || !ultimo || !ultimo.classList.contains('ix-turno-' + quien)) {
-      ultimo = document.createElement('p');
+      ultimo = document.createElement('div');
       ultimo.className = 'ix-turno ix-turno-' + quien;
+      if (quien === 'cris') {
+        const av = document.createElement('img');
+        av.className = 'ix-turno-av'; av.alt = ''; av.src = '/brand/icono/icono-ditbo.svg'; av.width = 34; av.height = 34;
+        ultimo.append(av);
+      }
+      const bocadillo = document.createElement('p'); bocadillo.className = 'ix-bocadillo';
       const b = document.createElement('b'); b.textContent = quien === 'cris' ? 'Cristina' : 'Tú';
-      ultimo.append(b, document.createElement('span'));
+      bocadillo.append(b, document.createElement('span'));
+      ultimo.append(bocadillo);
       convEl.append(ultimo);
       while (convEl.children.length > 12) convEl.firstElementChild.remove();
     }
-    ultimo.lastElementChild.textContent = numerosJuntos(texto);
+    ultimo.querySelector('.ix-bocadillo span').textContent = numerosJuntos(texto);
     convEl.scrollTop = convEl.scrollHeight;
   };
   let saludoParado = false; // la llamada real corta el saludo escrito
