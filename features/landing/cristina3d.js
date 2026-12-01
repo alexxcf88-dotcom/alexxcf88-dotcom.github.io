@@ -545,6 +545,26 @@ export async function montar({ hero, lienzo, alListo }) {
   }
   document.addEventListener('visibilitychange', despertar);
 
+  /* Dónde está la pantalla del televisor en la ventana (px), para que la
+     intro de la portada (preloader.js) vuele exactamente hasta ella. */
+  const proyectar = (R) => {
+    try {
+      escena.updateMatrixWorld(true);
+      const r = lienzo.getBoundingClientRect();
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [fx, fy] of [[R.x0, R.y0], [R.x1, R.y0], [R.x1, R.y1], [R.x0, R.y1]]) {
+        // Coordenadas de la foto → espacio local de la pantalla (centrada en pcx, pcy).
+        const v = new THREE.Vector3(fx - pcx, -fy - pcy, 0).applyMatrix4(pantalla.matrixWorld).project(camara);
+        const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height;
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+      }
+      return (x1 - x0 > 20) ? { left: x0, top: y0, width: x1 - x0, height: y1 - y0 } : null;
+    } catch (e) { return null; }
+  };
+  /* Dónde están la pantalla y el televisor entero en la ventana (px), para
+     que la intro de la portada (preloader.js) vuele exactamente hasta ellos. */
+  window.ditboPantalla = () => proyectar(PANTALLA);
+  window.ditboTele = () => proyectar(TV);
   renderer.compile(escena, camara);
   renderer.render(escena, camara);
   alListo();

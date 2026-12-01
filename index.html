@@ -12,7 +12,7 @@
   <link rel="preload" href="/features/landing/media/hero/cristina-cuerpo3d@2x.webp?v=2" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-pared.webp?v=1" as="image">
   <link rel="preload" href="/features/landing/media/hero/cristina-prof.png?v=1" as="image">
-  <link rel="preload" href="features/landing/landing.js?v=20261201-claro1" as="script" fetchpriority="low">
+  <link rel="preload" href="features/landing/landing.js?v=20261201-panel1" as="script" fetchpriority="low">
   <title>ditbo · Ningún paciente sin respuesta | Recepcionista con IA para clínicas dentales</title>
   <meta name="description" content="Ningún paciente sin respuesta. ditbo es la recepcionista con IA para clínicas dentales: atiende llamadas 24/7, gestiona la agenda y WhatsApp y pasa a tu equipo lo que lo necesita. 1.er mes gratis.">
   <meta name="theme-color" content="#050706">
@@ -636,6 +636,17 @@
       background:linear-gradient(180deg,rgba(5,7,6,0) 0%,rgba(5,7,6,.03) 20%,rgba(5,7,6,.1) 42%,rgba(5,7,6,.21) 66%,rgba(5,7,6,.33) 86%,rgba(5,7,6,.4) 100%)}
     .hero-blend{height:clamp(220px,36svh,400px)!important;margin-bottom:calc(clamp(220px,36svh,400px) * -0.3)!important;
       background:linear-gradient(180deg,#7a726f 0%,#6b6461 10%,#5a5451 21%,#47423f 33%,#34302e 44%,#232120 55%,#151413 64%,#0b0c0b 72%,rgba(5,7,6,.92) 80%,rgba(5,7,6,.55) 90%,rgba(5,7,6,0) 100%)!important}
+    /* Panel de la clínica (sección #inbox): la demo real dentro de un marco. */
+    .panel-roles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0 auto 18px;max-width:1180px;padding:0 16px}
+    .panel-roles>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .panel-roles span{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,251,248,.55);margin-right:4px}
+    .panel-roles button{border:1px solid rgba(90,240,216,.22);background:rgba(255,255,255,.04);color:#dbe6ec;border-radius:999px;padding:7px 14px;font:600 .82rem Inter,system-ui,sans-serif;cursor:pointer}
+    .panel-roles button:hover{background:rgba(90,240,216,.1)}
+    .panel-roles button.on{background:#5af0d8;color:#04110f;border-color:#5af0d8}
+    .panel-marco{max-width:1240px;margin:0 auto;padding:0 16px}
+    .panel-marco iframe{display:block;width:100%;height:min(820px,86svh);border:1px solid rgba(90,240,216,.18);border-radius:22px;background:#03070d;box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03)}
+    .panel-nota{text-align:center;margin:14px 0 0;color:rgba(247,251,248,.5);font-size:.82rem}
+    @media (max-width:760px){.panel-marco iframe{height:78svh;border-radius:16px}.panel-roles{gap:8px}.panel-roles>div{justify-content:center}}
     /* Transición portada → resto: al bajar, el texto y Cristina se alejan
        (suben y se desvanecen) y en el degradado se enciende una línea de luz
        aqua que «abre» la parte oscura. Lo mueve hero.js (sección 7). */
@@ -779,7 +790,7 @@
     <a class="brand" href="#inicio" aria-label="ditbo, inicio"><img class="brand-wordmark" src="brand/logo/logo-ditbo.svg" alt="ditbo" width="2851" height="845" fetchpriority="high"></a>
     <div class="nav-links" id="primary-menu">
       <a href="#proceso">Sistema</a>
-      <a href="#inbox">Inbox</a>
+      <a href="#inbox">Panel</a>
       <a href="#inicio">Voz</a>
       <a href="#precio">Precio</a>
       <a href="#faq">FAQ</a>
@@ -934,73 +945,22 @@
       </div>
     </section>
 
-    <section id="inbox" class="inbox-section">
+    <section id="inbox" class="inbox-section panel-section">
       <div class="section-copy center">
-        <p class="eyebrow"><span></span> Inbox inteligente</p>
-        <h2>Una sola bandeja para toda la cl&iacute;nica.</h2>
-        <p><strong>WhatsApp, Instagram, Facebook, email y SMS</strong> en el mismo sitio: cada mensaje llega con su resumen, su clasificaci&oacute;n y la respuesta ya escrita. Incluida en los planes.</p>
+        <p class="eyebrow"><span></span> Panel de la cl&iacute;nica</p>
+        <h2>Todo lo que hace d<span class="b-ai">i</span>tb<span class="b-ai">o</span>, en un solo panel.</h2>
+        <p>Llamadas con su grabaci&oacute;n y resumen, WhatsApp, agenda, pacientes, recordatorios y reactivaci&oacute;n: todo queda aqu&iacute;. <strong>Recepci&oacute;n</strong> ve su trabajo del d&iacute;a; <strong>el responsable de la cl&iacute;nica</strong> ve adem&aacute;s las cifras: llamadas recuperadas, citas y lo que suponen en euros.</p>
       </div>
-
-      <div class="mail-app liquid-glass" aria-label="Bandeja inteligente de ditbo">
-        <div class="mail-titlebar">
-          <span class="traffic red"></span><span class="traffic yellow"></span><span class="traffic green"></span>
-          <strong class="mail-brand"><img src="brand/logo/logo-ditbo.svg" alt="ditbo" width="2851" height="845"><span aria-hidden="true">&middot;</span><span>Bandeja de la cl&iacute;nica</span></strong>
-        </div>
-        <div class="mail-body">
-          <aside class="mail-sidebar">
-            <button class="compose-btn" type="button"><span>Redactar con d<span class="b-ai">i</span>tb<span class="b-ai">o</span></span></button>
-            <nav class="mail-nav-list">
-              <button class="mail-nav active" type="button"><span>Entrada</span><em>7</em></button>
-              <button class="mail-nav" type="button"><span>Prioritarios</span><em>1</em></button>
-              <button class="mail-nav" type="button"><span>Citas</span><em>3</em></button>
-              <button class="mail-nav" type="button"><span>Cambios</span><em>2</em></button>
-              <button class="mail-nav" type="button"><span>Reactivar</span><em>12</em></button>
-              <button class="mail-nav" type="button"><span>Enviados</span></button>
-            </nav>
-            <div class="mail-labels">
-              <p class="labels-title">Etiquetas</p>
-              <span class="label-dot"><i style="background:#ff8066"></i> Prioritario</span>
-              <span class="label-dot"><i style="background:#5af0d8"></i> Cita</span>
-              <span class="label-dot"><i style="background:#f1b64b"></i> Cambio</span>
-              <span class="label-dot"><i style="background:#a4f4fd"></i> Info</span>
-              <span class="label-dot"><i style="background:#3978ff"></i> Reactivaci&oacute;n</span>
-            </div>
-          </aside>
-          <div class="message-list" id="message-list"></div>
-          <article class="reader" id="message-reader">
-            <div class="reader-toolbar">
-              <button type="button" title="Responder" aria-label="Responder"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></svg></button>
-              <button type="button" title="Agendar" aria-label="Agendar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
-              <button type="button" title="Archivar" aria-label="Archivar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg></button>
-              <button class="toolbar-more" type="button" title="M&aacute;s" aria-label="M&aacute;s"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
-            </div>
-            <div class="reader-head">
-              <span class="avatar" id="reader-avatar">L</span>
-              <div>
-                <strong id="reader-from">Laura P&eacute;rez</strong>
-                <small id="reader-meta">Mensaje &middot; 9:41</small>
-              </div>
-              <span class="reader-pill" id="reader-pill">Cita</span>
-            </div>
-            <div class="reader-content">
-              <p class="reader-subject" id="reader-subject">Limpieza esta semana</p>
-              <div class="reader-body" id="reader-body"></div>
-              <div class="summary-card">
-                <span class="summary-label"><span>d<span class="b-ai">i</span>tb<span class="b-ai">o</span> lo resume</span></span>
-                <p id="reader-summary">Paciente lista para reservar. Prefiere por la tarde y hay hueco real a las 18:30.</p>
-              </div>
-              <div class="draft-card">
-                <span class="draft-label"><i></i> Respuesta lista para enviar</span>
-                <p id="reader-draft">Hola Laura, tenemos hueco para tu limpieza hoy a las 18:30 o ma&ntilde;ana a las 10:00. &iquest;Cu&aacute;l te viene mejor?</p>
-              </div>
-              <div class="reader-actions">
-                <button class="apple-btn" type="button" id="reader-action">Preguntar y preparar cita</button>
-                <button class="ghost-btn" type="button">Pasar a una persona</button>
-              </div>
-            </div>
-          </article>
-          </div>
+      <div class="panel-roles" role="group" aria-label="Qu&eacute; ve cada persona">
+        <div><span>Lo que ve recepci&oacute;n</span>
+          <button type="button" data-panel="llamadas">Llamadas</button><button type="button" data-panel="mensajes">Mensajes</button><button type="button" data-panel="agenda">Agenda</button><button type="button" data-panel="pacientes">Pacientes</button></div>
+        <div><span>Lo que ve el responsable</span>
+          <button type="button" data-panel="resumen" class="on">Resumen</button><button type="button" data-panel="analitica">Anal&iacute;tica</button><button type="button" data-panel="reactivacion">Reactivaci&oacute;n</button></div>
       </div>
+      <div class="panel-marco">
+        <iframe id="panel-demo" src="features/panel/demo.html" title="Panel de la cl&iacute;nica de ditbo (demo con datos de ejemplo)" loading="lazy"></iframe>
+      </div>
+      <p class="panel-nota">Panel de demostraci&oacute;n con datos de ejemplo: puedes tocarlo todo.</p>
     </section>
 
     <section id="flujo" class="story-section">
@@ -1498,8 +1458,8 @@
     </div>
   </div>
 
-  <script defer src="features/landing/hero.js?v=20261201-trans1"></script>
-  <script defer src="features/landing/preloader.js?v=20261201-claro1"></script>
+  <script defer src="features/landing/hero.js?v=20261201-cara2"></script>
+  <script defer src="features/landing/preloader.js?v=20261201-tele1"></script>
 <script data-goatcounter="https://aitomat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="/js/consent-pixel.js?v=1"></script>
 </body>

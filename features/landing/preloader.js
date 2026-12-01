@@ -11,7 +11,7 @@
 (function initSmartPreloader() {
   const root = document.documentElement;
   const loader = document.getElementById('smart-preloader');
-  const LANDING_JS = '/features/landing/landing.js?v=20261201-claro1';
+  const LANDING_JS = '/features/landing/landing.js?v=20261201-panel1';
 
   const timeout = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
   const cap = (pr, ms) => Promise.race([pr, timeout(ms)]);
@@ -152,10 +152,91 @@
     })).catch(() => {});
   };
 
+  /* Intro de Cristina: al acabar la carga, su cara (la pantalla del
+     televisor) se enciende a pantalla completa, como una tele vieja, mira a un
+     lado y a otro y viaja hasta su sitio en la portada. El cuadro se encoge
+     hasta el televisor (left/top/width/height, una sola vez) y la cara va en
+     unidades de contenedor (cqmin), así que se escala sola sin deformarse. */
+  const introCristina = () => new Promise((resolve) => {
+    const tv = document.getElementById('tv');
+    const t = tv && tv.getBoundingClientRect();
+    if (reduced || !t || t.width < 40 || t.bottom < 0 || t.top > window.innerHeight) return resolve(false);
+    // Destino: el televisor entero de la Cristina 3D (o el plano, si no hay 3D).
+    const box = (window.ditboTele && window.ditboTele()) || { left: t.left, top: t.top, width: t.width, height: t.height };
+    const W = window.innerWidth, H = window.innerHeight;
+    // El televisor ya está en su sitio y con su forma; al principio se
+    // agranda (solo transform, va por la tarjeta gráfica) hasta llenar la
+    // pantalla con el marco entero a la vista.
+    const S = Math.min(W / box.width, H / box.height) * 0.9;
+    const dx = W / 2 - (box.left + box.width / 2), dy = H / 2 - (box.top + box.height / 2);
+    const css = document.createElement('style');
+    /* Proporciones del televisor de la foto (cristina3d.js: TV, PANEL, PANTALLA). */
+    css.textContent = '.ci-fondo{position:fixed;inset:0;z-index:2147483599;background:radial-gradient(70% 70% at 50% 50%,#1a2422 0%,#070a0a 75%);pointer-events:none}'
+      + '.ci{position:fixed;z-index:2147483600;pointer-events:none;transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden;border-radius:4.2%/4.8%;'
+      + 'background:linear-gradient(150deg,#d9d3ce 0%,#a7a09b 22%,#7d7671 45%,#b3aca7 62%,#6b6560 82%,#9a938e 100%);'
+      + 'box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.35),0 30px 80px -20px rgba(0,0,0,.7)}'
+      + '.ci-panel{position:absolute;left:6.47%;right:6.47%;top:7.12%;bottom:7.31%;border-radius:3.2%/3.8%;background:linear-gradient(180deg,#1a1c1c,#0b0c0c);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.25)}'
+      + '.ci-led{position:absolute;left:50.7%;top:88.6%;width:1.6%;aspect-ratio:2.4;translate:-50% -50%;border-radius:50%;background:#2f74ff;box-shadow:0 0 6px 2px rgba(47,116,255,.7)}'
+      + '.ci-pant{position:absolute;left:10.17%;right:8.64%;top:10.06%;bottom:15.75%;border-radius:3%/4%;overflow:hidden;container-type:size;background:#020303}'
+      + '.ci-tv{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,#13201e 0%,#070b0b 70%);transform-origin:50% 50%;animation:ciOn .42s cubic-bezier(.2,.8,.2,1) .35s both}'
+      + '.ci-tv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:screen}'
+      + '.ci-tv::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(90,240,216,.16),transparent 70%),radial-gradient(120% 100% at 30% 10%,rgba(255,255,255,.08),transparent 45%)}'
+      + '.ci-cara{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:9cqmin;translate:-50% -50%;filter:drop-shadow(0 0 4cqmin rgba(90,240,216,.45))}'
+      + '.ci-i{width:16cqmin;display:grid;gap:2.6cqmin}.ci-i i{display:block;height:5.4cqmin;border-radius:1.4cqmin;background:linear-gradient(120deg,#5af0d8,#35c9f0)}.ci-i i:nth-child(-n+2){opacity:.28}'
+      + '.ci-o{position:relative;width:42cqmin;height:42cqmin}.ci-o svg{width:100%;height:100%;display:block}'
+      + '.ci-p{position:absolute;left:50%;top:50%;width:8cqmin;height:8cqmin;margin:-4cqmin 0 0 -4cqmin;border-radius:50%;background:#fff;box-shadow:0 0 3cqmin rgba(255,255,255,.8);animation:ciMira 1s ease-in-out .8s both}'
+      + '.ci-entra{animation:ciEntra .45s cubic-bezier(.2,.8,.2,1) both}'
+      + '@keyframes ciEntra{from{opacity:0}to{opacity:1}}'
+      + '@keyframes ciOn{0%{transform:scale(1,.004);filter:brightness(4);opacity:1}55%{transform:scale(1,.004);filter:brightness(3)}100%{transform:none;filter:none}}'
+      + '@keyframes ciMira{0%,100%{translate:0 0}30%{translate:-4.5cqmin -1cqmin}65%{translate:4.5cqmin -1cqmin}}';
+    document.head.appendChild(css);
+    const fondo = document.createElement('div');
+    fondo.className = 'ci-fondo ci-entra';
+    const ci = document.createElement('div');
+    ci.className = 'ci ci-entra';
+    fondo.setAttribute('aria-hidden', 'true'); ci.setAttribute('aria-hidden', 'true');
+    Object.assign(ci.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px',
+      transform: `translate(${dx}px,${dy}px) scale(${S})` });
+    ci.innerHTML = '<div class="ci-panel"></div><span class="ci-led"></span><div class="ci-pant"><div class="ci-tv"><div class="ci-cara"><span class="ci-i"><i></i><i></i><i></i><i></i><i></i><i></i></span>'
+      + '<span class="ci-o"><svg viewBox="0 0 100 100"><use href="#tv-o" width="100" height="100"/></svg><i class="ci-p"></i></span></div></div></div>';
+    document.body.appendChild(fondo);
+    document.body.appendChild(ci);
+    // Con el televisor delante, el logo de carga ya no hace falta.
+    window.setTimeout(() => { loader.style.visibility = 'hidden'; }, 460);
+    let hecho = false;
+    const fin = () => { if (hecho) return; hecho = true; ci.remove(); fondo.remove(); css.remove(); resolve(true); };
+    window.setTimeout(() => {
+      const curva = 'cubic-bezier(.65,0,.2,1)';
+      fondo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in', fill: 'forwards' });
+      const vuelo = ci.animate([
+        { transform: `translate(${dx}px,${dy}px) scale(${S})` },
+        { transform: 'translate(0,0) scale(1)' }
+      ], { duration: 1200, easing: curva, fill: 'forwards' });
+      vuelo.finished
+        .then(() => ci.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).finished)
+        .then(fin, fin);
+    }, 1900);
+    window.setTimeout(fin, 4800); // freno
+  });
+
   let left = false;
   const leave = () => {
     if (left) return;
     left = true;
+    const conCara = !reduced && document.getElementById('tv');
+    if (conCara) {
+      // El logo se desvanece (sin volar al nav) y entra la cara de Cristina.
+      // La portada queda lista debajo (el logo aún la tapa) y, ya con su
+      // tamaño final, entra la cara.
+      root.classList.remove('preloader-active');
+      root.classList.add('preloader-done');
+      loader.classList.add('is-leaving');
+      new Promise((r) => requestAnimationFrame(() => r())).then(introCristina).then(() => {
+        window.dispatchEvent(new CustomEvent('ditbo:ready'));
+        window.setTimeout(() => loader.remove(), 200);
+      });
+      return;
+    }
     /* El logo vuela hasta el del nav (mismo archivo, mismo tamaño al llegar)
        mientras el fondo se desvanece; al aterrizar, el del nav toma el relevo. */
     const target = !reduced && document.querySelector('.site-nav .brand-wordmark');
