@@ -38,7 +38,7 @@ html { scroll-padding-top: 100px; }
 .plan-sello { background: var(--orange-soft); border-color: var(--orange-line); }
 .pilot-panel { border-color: var(--orange-line); background: linear-gradient(115deg, var(--orange-soft), var(--panel)); }
 .plan { display: flex; flex-direction: column; min-width: 0; }
-.plan--destacado { border-color: var(--orange-line); border-top: 3px solid var(--orange); }
+.plan--destacado { border-color: var(--orange-line); }
 .plan .plan-lista { flex: 1; }
 .plan .plan-btn { min-height: 48px; }
 .plan-extra { line-height: 1.6; color: var(--soft); }
@@ -261,12 +261,9 @@ html, body { overflow-x: clip; }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Planes: card que se entiende en tres segundos.
-   Arriba a la derecha, la pegatina de MES GRATIS. Debajo del nombre, el precio
-   y los dos datos que deciden la compra (minutos y locales). La lista se queda
+   Debajo del nombre, el precio y los dos datos que deciden la compra (minutos y locales). La lista se queda
    en lo vendedor; el detalle completo vive plegado al final de la sección.
    ───────────────────────────────────────────────────────────────────────────── */
-.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-
 .planes { align-items: stretch; }
 .plan {
   position: relative;
@@ -276,71 +273,7 @@ html, body { overflow-x: clip; }
   padding: clamp(1.3rem, 2.6vw, 1.8rem);
   overflow: visible;
 }
-.plan--destacado { border-color: var(--orange-line); border-top: 3px solid var(--orange); }
-
-/* La pegatina: sello dentado, doble aro y relieve, pegado al vértice superior
-   derecho. Va rotada como si alguien la hubiera pegado a mano. */
-.plan-pegatina {
-  position: absolute;
-  top: -12px;
-  right: -10px;
-  width: var(--sello-tam, 72px);
-  height: var(--sello-tam, 72px);
-  display: grid;
-  place-items: center;
-  transform: rotate(11deg);
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .55));
-  pointer-events: none;
-  z-index: 2;
-}
-.plan-pegatina-sello {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--orange);
-}
-/* Dos aros interiores: el fino marca el canto del sello y el punteado le da el
-   aire de pegatina troquelada. */
-.plan-pegatina::before,
-.plan-pegatina::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-}
-.plan-pegatina::before {
-  inset: 9%;
-  border: 1.5px solid rgba(30, 16, 7, .22);
-}
-.plan-pegatina::after {
-  inset: 13%;
-  border: 1px dashed rgba(30, 16, 7, .45);
-}
-.plan-pegatina-txt {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 1px;
-  width: 80%;
-  color: var(--orange-ink);
-  text-align: center;
-  line-height: .98;
-  text-transform: uppercase;
-}
-.plan-pegatina-txt b {
-  font-size: calc(var(--sello-tam, 72px) * .172);
-  font-weight: 900;
-  letter-spacing: -.015em;
-}
-/* Brillo diagonal: volumen de pegatina, sin gradiente de plantilla. */
-.plan-pegatina-txt::before {
-  content: "";
-  position: absolute;
-  inset: -40% -26%;
-  border-radius: 50%;
-  background: linear-gradient(145deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 54%);
-  pointer-events: none;
-}
+.plan--destacado { border-color: var(--orange-line); }
 
 .plan-cab {
   display: flex;
@@ -506,7 +439,6 @@ html, body { overflow-x: clip; }
 
 @media (max-width: 760px) {
   .plan { --sello-tam: 66px; padding: 24px 20px; border-radius: 20px; }
-  .plan-pegatina { top: -14px; right: -6px; transform: rotate(9deg); }
   .plan-cab { padding-right: 62px; }
   .plan-datos { padding: 14px 0; margin-bottom: 18px; }
   .plan .plan-lista { margin-bottom: 20px; }
@@ -518,7 +450,6 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 380px) {
   .plan { --sello-tam: 60px; }
-  .plan-pegatina { top: -10px; right: -4px; }
   .plan-cab { padding-right: 54px; }
   .plan-datos { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
@@ -551,10 +482,6 @@ html, body { overflow-x: clip; }
 .plan--destacado .plan-cab { padding-right: 62px; }
 .plan--destacado .plan-nombre { font-size: 1.3rem; }
 .plan--destacado .plan-sello { display: block; width: fit-content; margin-top: 8px; font-size: .73rem; }
-.plan-pegatina { --sello-tam: 86px; top: -20px; right: -14px; transform: rotate(9deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)) drop-shadow(0 1px 0 rgba(255,255,255,.14)); }
-.plan-pegatina::before, .plan-pegatina::after { z-index: 1; }
-.plan-pegatina-txt { z-index: 2; }
-.plan-pegatina-txt b { font-size: 15px; }
 .plan .plan-precio strong { font-size: clamp(2.7rem,4.2vw,3.5rem); }
 .plan-datos strong { font-size: 1.15rem; }
 .plan-datos span, .plan-datos small, .plan-lista li.plan-herencia { color: var(--soft); font-size: .88rem; letter-spacing: 0; }
@@ -574,7 +501,6 @@ html, body { overflow-x: clip; }
   .hero h1 { font-size: clamp(2.15rem,9vw,2.8rem); }
   .plan-cab .plan-para { font-size: 1rem; }
   .plan--destacado { margin-top: 10px; }
-  .plan-pegatina { top: -24px; right: -6px; }
   .plan--destacado .plan-cab { padding-right: 66px; }
   #flujo .story-phone, #flujo.demo-live .story-phone { width: min(100%,290px); height: 594px; }
   #story-phone-chat .bubble { font-size: .95rem; line-height: 1.5; }
@@ -595,7 +521,6 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 380px) {
   /* En pantallas estrechas el sello encoge para no comerse el nombre del plan. */
-  .plan-pegatina { --sello-tam: 72px; top: -16px; right: -10px; }
   .plan--destacado .plan-cab { padding-right: 58px; }
 }
 @media (max-width: 360px) {
@@ -653,7 +578,7 @@ html, body { overflow-x: clip; }
   #contacto { contain-intrinsic-size: auto 1270px; }
 }
 /* El bloque de precio se deja siempre calculado: es el destino de varios
-   enlaces internos y de la pegatina, que sobresale de su caja. */
+   enlaces internos. */
 
 /* Sin will-change residual: reservaba capas de composición para siempre. */
 .story-phone, .phone-screen, .os-window, .mail-app { will-change: auto; }
@@ -1372,8 +1297,6 @@ html.fx-listo .hero h1 .shiny {
   .plan-datos small { display: block; font-size: .5rem; line-height: 1.25; }
   .plan-lista, .plan-extra { display: none; }
   .plan-btn { min-height: 34px; padding: 6px 3px; font-size: .58rem; line-height: 1.15; }
-  .plan-pegatina { --sello-tam: 46px; top: -15px; right: -5px; }
-  .plan-pegatina-txt b { font-size: 8px; }
   .planes-nota { margin-top: 18px; }
 }
 
@@ -1511,8 +1434,6 @@ html.fx-listo .hero h1 .shiny {
   .plan .plan-extra { display: block; margin-top: 10px; font-size: .8rem; text-align: center; }
 
   /* El sello vuelve a su tamaño legible: hay sitio en la card grande. */
-  .plan-pegatina { --sello-tam: 64px; top: -14px; right: -8px; }
-  .plan-pegatina-txt b { font-size: 11px; }
 }
 
 /* ═════════════════════════════════════════════════════════════════════════════
@@ -3051,8 +2972,6 @@ html.fx-quieto .hero h1 .shiny{animation-play-state:paused!important}
   .plan .plan-extra { margin-top: 8px; font-size: .76rem; }
 
   /* Sello de PRO: presente, no gritando. */
-  .plan-pegatina { --sello-tam: 58px; top: -12px; right: -6px; }
-  .plan-pegatina-txt b { font-size: 10px; }
   .plan--destacado { box-shadow: 0 10px 26px -18px rgba(255, 173, 112, .55); }
 
   /* Los controles, pegados al carrusel que gobiernan. */
@@ -3199,7 +3118,6 @@ html.fx-quieto .hero h1 .shiny{animation-play-state:paused!important}
  #precio .plan-lista li,#precio .plan-lista li.plan-clave{padding-left:1.15rem;font-size:.76rem;line-height:1.28}
  #precio .plan .plan-btn{min-height:41px;padding:9px;font-size:.84rem}
  #precio .plan .plan-extra{margin-top:6px;font-size:.68rem}
- #precio .plan-pegatina{--sello-tam:52px;top:-10px;right:-5px}
  #precio .pricing-mobile-nav{margin:8px auto 12px}
  #precio .planes-nota{margin-top:12px;font-size:.76rem;line-height:1.45}
 }
