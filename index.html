@@ -191,7 +191,7 @@
 }</script>
   <link id="font-styles" rel="preload" as="style" href="css/fonts.css?v=20260928-mobile-proportions" onload="if(this.rel==='stylesheet'){this.onload=null;ditboCss()}else{this.rel='stylesheet'}" onerror="this.onerror=null;ditboCss()">
   <link id="refresh-styles" rel="preload" as="style" href="css/refresh.css?v=20261117-naranja" onload="if(this.rel==='stylesheet'){this.onload=null;ditboCss()}else{this.rel='stylesheet'}" onerror="this.onerror=null;ditboCss()">
-  <link id="componentes-styles" rel="stylesheet" href="css/componentes.css?v=2">
+  <link id="componentes-styles" rel="stylesheet" href="css/componentes.css?v=4">
   <noscript><style>.smart-preloader{display:none!important}html:not(.css-ready) body>*{visibility:visible!important;animation:none!important}</style><link rel="stylesheet" href="features/landing/landing.css?v=20261117-marca"><link rel="stylesheet" href="css/fonts.css?v=20260928-mobile-proportions"><link rel="stylesheet" href="css/refresh.css?v=20261117-naranja"></noscript>
   <script>document.documentElement.classList.add('preloader-active');</script>
   <style>
@@ -644,8 +644,8 @@
     .panel-roles button{border:1px solid rgba(90,240,216,.22);background:rgba(255,255,255,.04);color:#dbe6ec;border-radius:999px;padding:7px 14px;font:600 .82rem Inter,system-ui,sans-serif;cursor:pointer}
     .panel-roles button:hover{background:rgba(90,240,216,.1)}
     .panel-roles button.on{background:#5af0d8;color:#04110f;border-color:#5af0d8}
-    .panel-marco{max-width:1000px;margin:0 auto;padding:0 16px}
-    .panel-marco iframe{display:block;width:100%;height:min(1180px,150svh);border:1px solid rgba(90,240,216,.18);border-radius:22px;background:#03070d;box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03)}
+    .panel-marco{max-width:1280px;margin:0 auto;padding:0 16px}
+    .panel-marco iframe{display:block;width:100%;height:min(720px,80svh);border:1px solid rgba(90,240,216,.18);border-radius:22px;background:#03070d;box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03)}
     .panel-nota{text-align:center;margin:14px 0 0;color:rgba(247,251,248,.5);font-size:.82rem}
     @media (max-width:760px){.panel-marco iframe{height:78svh;border-radius:16px}.panel-roles{gap:8px}.panel-roles>div{justify-content:center}}
     /* Transición portada → resto: al bajar, el texto y Cristina se alejan
@@ -790,7 +790,6 @@
   <nav class="site-nav" aria-label="Principal">
     <a class="brand" href="#inicio" aria-label="ditbo, inicio"><img class="brand-wordmark" src="brand/logo/logo-ditbo.svg" alt="ditbo" width="2851" height="845" fetchpriority="high"></a>
     <div class="nav-links" id="primary-menu">
-      <a href="#como">C&oacute;mo funciona</a>
       <a href="#proceso">Sistema</a>
       <a href="#inbox">Panel</a>
       <a href="#inicio">Voz</a>
@@ -895,79 +894,22 @@
     </section>
     <div class="hero-blend" aria-hidden="true"></div>
 
-    <section id="como" class="como-section" aria-labelledby="como-titulo">
+    <section id="proceso" class="orbita-section" aria-labelledby="orbita-titulo">
       <div class="section-copy center">
-        <p class="eyebrow"><span></span> C&oacute;mo funciona</p>
-        <h2 id="como-titulo">As&iacute; trabaja Cristina en tu cl&iacute;nica.</h2>
-        <p>Cuatro pasos, de la llamada que nadie coge a la cita en la agenda.</p>
+        <p class="eyebrow"><span></span> Qu&eacute; hace por tu cl&iacute;nica</p>
+        <h2 id="orbita-titulo">Todo gira alrededor de Cristina.</h2>
+        <p>Cinco tareas de recepci&oacute;n que hace sola. Pulsa una y mira c&oacute;mo la resuelve, de principio a fin.</p>
       </div>
-      <ol class="como-pasos">
-        <li><span class="mtv " aria-hidden="true"><span class="mtv-panel"></span><span class="mtv-led"></span><span class="mtv-pant"><svg viewBox="0 0 48 48"><path d="M14 9h7l3 8-4 3a20 20 0 0 0 8 8l3-4 8 3v7a3 3 0 0 1-3 3A28 28 0 0 1 11 12a3 3 0 0 1 3-3z"/><path class="mtv-ac" d="M30 8h10v10M40 8 29 19"/></svg></span></span><span class="como-n">1</span><h3>Desviáis las llamadas que no cogéis</h3><p>Sin cambiar de número ni de teléfono: cuando recepción no llega, la llamada pasa a Cristina.</p></li>
-        <li><span class="mtv " aria-hidden="true"><span class="mtv-panel"></span><span class="mtv-led"></span><span class="mtv-pant"><svg viewBox="0 0 48 48"><rect x="9" y="13" width="6" height="22" rx="2" class="mtv-f"/><circle cx="31" cy="24" r="10"/><circle cx="31" cy="24" r="3" class="mtv-f2"/></svg></span></span><span class="como-n">2</span><h3>Cristina contesta</h3><p>Entiende al paciente, le da la cita en vuestra agenda o deja el caso apuntado para recepción.</p></li>
-        <li><span class="mtv " aria-hidden="true"><span class="mtv-panel"></span><span class="mtv-led"></span><span class="mtv-pant"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="3"/><path d="M14 18h12M14 24h18M14 30h9"/><circle cx="34" cy="18" r="2.5" class="mtv-f-or"/></svg></span></span><span class="como-n">3</span><h3>Tu equipo lo ve en el panel</h3><p>Cada llamada con su resumen y su grabación, y lo urgente marcado para llamar primero.</p></li>
-        <li><span class="mtv " aria-hidden="true"><span class="mtv-panel"></span><span class="mtv-led"></span><span class="mtv-pant"><svg viewBox="0 0 48 48"><path d="M9 38h30"/><rect x="12" y="26" width="5" height="10" class="mtv-f"/><rect x="21" y="20" width="5" height="16" class="mtv-f"/><rect x="30" y="12" width="5" height="24" class="mtv-f"/></svg></span></span><span class="como-n">4</span><h3>Ves lo que se recupera</h3><p>Llamadas atendidas, citas dadas y lo que suponen en euros, en el panel del responsable.</p></li>
-      </ol>
-      <div class="como-marcha">
-        <h3>Puesta en marcha</h3>
-        <ol>
-          <li><b>Demo de 15 minutos</b><span>Vemos vuestras llamadas y qué tiene que hacer Cristina.</span></li>
-          <li><b>La preparamos nosotros</b><span>Con vuestros horarios, tratamientos, precios y forma de dar cita.</span></li>
-          <li><b>Activáis el desvío</b><span>Lo único que hace la clínica. Desde ese momento, ninguna llamada sin respuesta.</span></li>
-        </ol>
-        <p class="como-gratis">Primer mes gratis, sin permanencia.</p>
-      </div>
-    </section>
-
-    <section id="proceso" class="discovery-section system-minimal">
-      <div class="section-copy system-copy">
-        <p class="eyebrow"><span></span> Qué hace por tu clínica</p>
-        <h2>Cinco tareas de recepción, hechas solas.</h2>
-        <p>ditbo es la recepción de tu clínica con inteligencia artificial: coge el teléfono, contesta WhatsApp, da y confirma citas y recupera pacientes. Pulsa cada pestaña y mira un ejemplo de principio a fin.</p>
-      </div>
-
-      <div class="os-window" id="discovery-board">
-        <div class="os-bar">
-          <span class="traffic red"></span><span class="traffic yellow"></span><span class="traffic green"></span>
-          <strong class="os-brand"><img src="brand/logo/logo-ditbo.svg" alt="ditbo" width="2851" height="845"><span>Ejemplo, paso a paso</span></strong>
-          <em class="os-live"><i></i> ejemplo</em>
+      <div class="orbita" id="orbita">
+        <span class="orbita-anillo" aria-hidden="true"></span>
+        <span class="orbita-anillo orbita-anillo-2" aria-hidden="true"></span>
+        <div class="orbita-centro">
+          <span class="mtv orbita-tv" aria-hidden="true"><span class="mtv-panel"></span><span class="mtv-led"></span><span class="mtv-pant" id="orbita-pant"></span></span>
+          <span class="orbita-sombra" aria-hidden="true"></span>
         </div>
-        <div class="os-tabs" id="system-cases" role="tablist" aria-label="Casos que resuelve ditbo">
-          <button class="os-tab active" id="tab-llamadas" type="button" role="tab" aria-selected="true" aria-controls="os-body" data-case="llamadas">Llamadas sin coger</button>
-            <button class="os-tab" id="tab-agenda" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="agenda">Huecos libres</button>
-            <button class="os-tab" id="tab-noshows" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="noshows">Citas sin confirmar</button>
-            <button class="os-tab" id="tab-reactivacion" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="reactivacion">Pacientes que no vuelven</button>
-            <button class="os-tab" id="tab-whatsapp" type="button" role="tab" aria-selected="false" aria-controls="os-body" data-case="whatsapp">WhatsApp</button>
-          </div>
-        <p class="os-caption" id="os-caption">Cuando nadie puede coger el teléfono, Cristina atiende la llamada, entiende qué quiere el paciente y le da cita o deja el caso apuntado para recepción.</p>
-        <div class="os-body" id="os-body" role="tabpanel" aria-live="polite" aria-labelledby="tab-llamadas">
-          <div class="os-pipeline">
-            <article class="os-step" data-step="0">
-              <span class="os-step-label"><i>1</i> Lo que pasa</span>
-              <p id="case-message">Llaman a las 14:10. La clínica está cerrada para comer y nadie puede coger.</p>
-            </article>
-            <article class="os-step" data-step="1">
-              <span class="os-step-label"><i>2</i> <span>Lo que entiende d<span class="b-ai">i</span>tb<span class="b-ai">o</span></span></span>
-              <p id="case-decision">Cristina coge, se presenta como asistente con IA y pregunta qué necesita: una revisión para esta semana.</p>
-            </article>
-            <article class="os-step" data-step="2">
-              <span class="os-step-label"><i>3</i> Lo que hace</span>
-              <p id="case-action">Le ofrece dos huecos libres de la agenda, reserva el que elige y recepción lo ve en el panel al volver.</p>
-            </article>
-          </div>
-          <aside class="os-panel">
-            <span class="os-panel-label">Un d&iacute;a de ejemplo</span>
-            <div class="os-kpis">
-              <div class="os-kpi"><strong class="os-num" id="case-done" data-target="14">14</strong><small>resueltos sin recepci&oacute;n</small></div>
-              <div class="os-kpi"><strong class="os-num" id="case-human" data-target="3">3</strong><small>pasados a una persona</small></div>
-            </div>
-            <div class="os-meter">
-              <span class="os-meter-top"><em id="case-metric-label">Confianza de la respuesta</em><b id="case-metric-val">92%</b></span>
-              <i><span id="case-meter" style="--w:92%"></span></i>
-            </div>
-            <p class="os-note" id="case-note">Sin esperar a que recepci&oacute;n abra.</p>
-          </aside>
-        </div>
+        <div class="orbita-nodos" id="orbita-nodos" role="tablist" aria-label="Tareas de Cristina"></div>
       </div>
+      <div class="orbita-detalle" id="orbita-detalle" aria-live="polite"></div>
     </section>
 
     <section id="inbox" class="inbox-section panel-section">
@@ -1489,6 +1431,7 @@
   </div>
 
   <script defer src="features/landing/hero.js?v=20261201-fps3"></script>
+  <script defer src="features/landing/orbita.js?v=1"></script>
   <script defer src="features/landing/guia.js?v=4"></script>
   <script defer src="features/landing/preloader.js?v=20261201-fps3"></script>
 <script data-goatcounter="https://aitomat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
