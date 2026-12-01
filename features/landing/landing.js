@@ -666,6 +666,10 @@ function renderPhone(chatEl, statusEl, scenario, instant = false) {
 
 (function initPanelDemo() {
   const marco = document.getElementById('panel-demo');
+  // Fuera de pantalla el panel no se pinta (ahorra fps al hacer scroll).
+  if (marco && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { marco.style.visibility = e.isIntersecting ? 'visible' : 'hidden'; }, { rootMargin: '300px 0px' }).observe(marco);
+  }
   const botones = Array.from(document.querySelectorAll('[data-panel]'));
   if (!marco || !botones.length) return;
   botones.forEach((b) => b.addEventListener('click', () => {

@@ -57,29 +57,3 @@
   guia.addEventListener('mouseenter', () => guia.classList.add('habla'));
   guia.addEventListener('mouseleave', () => { if (Date.now() >= hablaHasta) guia.classList.remove('habla'); });
 })();
-
-/* Botón de modo claro / oscuro. El claro es la hoja claro.css; el oscuro,
-   la web de antes (se desactiva esa hoja). El panel (iframe, mismo origen)
-   se entera por el evento storage y por un mensaje. */
-(function initTema() {
-  const btn = document.getElementById('tema-btn');
-  const hoja = document.getElementById('claro-styles');
-  if (!btn || !hoja) return;
-  const root = document.documentElement;
-  const aplicar = (oscuro, animar) => {
-    if (animar) { root.classList.add('cambiando-tema'); window.setTimeout(() => root.classList.remove('cambiando-tema'), 600); }
-    hoja.disabled = oscuro;
-    root.classList.toggle('oscuro', oscuro);
-    btn.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    const t = btn.querySelector('.tema-txt'); if (t) t.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
-    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', oscuro ? '#050706' : '#c3b5b1');
-    const panel = document.getElementById('panel-demo');
-    try { panel && panel.contentWindow && panel.contentWindow.postMessage({ tema: oscuro ? 'oscuro' : 'claro' }, location.origin); } catch (e) {}
-  };
-  aplicar(root.classList.contains('oscuro'), false);
-  btn.addEventListener('click', () => {
-    const oscuro = !root.classList.contains('oscuro');
-    try { localStorage.setItem('ditbo-tema', oscuro ? 'oscuro' : 'claro'); } catch (e) {}
-    aplicar(oscuro, true);
-  });
-})();
