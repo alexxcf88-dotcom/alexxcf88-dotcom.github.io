@@ -123,3 +123,9 @@ html body .od-cab p { font-size: .98rem !important; }
   html body .od-cab p { font-size: .9rem !important; }
   .od-cab { flex-direction: column; gap: 10px; }
 }
+
+/* Cabecera del panel apaisada: título en dos líneas y texto a lo ancho */
+html body #inbox .section-copy { max-width: 1180px !important; width: 100%; margin-inline: auto; }
+html body #inbox .section-copy h2 { max-width: none !important; width: auto; font-size: clamp(2.2rem, 5vw, 4.6rem) !important; line-height: .98; text-wrap: balance; }
+html body #inbox .section-copy p:not(.eyebrow) { max-width: 860px !important; margin-inline: auto; }
+@media (max-width: 760px) { html body #inbox .section-copy h2 { font-size: clamp(2rem, 9vw, 2.8rem) !important; } }
