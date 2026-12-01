@@ -26,7 +26,7 @@
       resumen: 'Encuentra a los pacientes que llevan meses sin venir y les escribe para que pidan su revisión.',
       pasos: ['Una paciente no viene desde hace 8 meses y tiene la revisión pendiente.', 'ditbo prepara un mensaje personal recordándole la revisión.', 'Se lo envía y, si contesta que sí, le ofrece huecos de esta semana.'] },
     { id: 'huecos', titulo: 'Huecos libres', etiqueta: 'En desarrollo', icono: S('<rect x="9" y="11" width="30" height="27" rx="3"/><path d="M9 19h30"/><rect x="15" y="24" width="6" height="5" rx="1" class="mtv-f"/><rect x="27" y="24" width="6" height="5" rx="1.5" class="mtv-f-or"/>'),
-      resumen: 'Si alguien anula, ofrece ese hueco a los pacientes en lista de espera para que no quede vacío.',
+      resumen: 'Si alguien anula, ofrece ese hueco a los pacientes en lista de espera para que no quede vacío. Está en desarrollo.',
       pasos: ['Un paciente anula su cita de mañana a las 18:30.', 'ditbo mira quién está en lista de espera y prefiere esa hora.', 'Les escribe ofreciendo el hueco y lo reserva para el primero que dice que sí.'] },
   ];
   const N = TAREAS.length;
