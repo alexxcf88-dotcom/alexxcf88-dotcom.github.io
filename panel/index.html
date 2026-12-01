@@ -278,8 +278,9 @@ tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel t
 .side a.on,.wk .on b,.tabs button.on{background:linear-gradient(120deg,#5af0d8,#38d8e0)!important;color:#07131f!important;box-shadow:0 8px 20px -10px rgba(56,216,224,.8)!important}
 .side a.on svg{stroke:#07131f!important}
 .btn.pri,.player button{background:linear-gradient(120deg,#5af0d8,#38d8e0)!important;color:#07131f!important}
-html{scrollbar-color:rgba(90,240,216,.3) transparent;scrollbar-width:thin}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(90,240,216,.28);border-radius:8px}
+/* Sin barra de desplazamiento (se sigue desplazando con la rueda o el dedo) */
+html,body,*{scrollbar-width:none!important}
+::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 </style>
 <style id="tema-claro" media="not all">
 /* ── Tema claro con la paleta de AItomat: marino, aqua, cian y melocotón ── */
