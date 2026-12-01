@@ -32,7 +32,13 @@ const gr = THREE.MathUtils.degToRad;
 export async function montar({ hero, lienzo, alListo }) {
   const movil = window.matchMedia('(max-width: 760px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, movil ? 1.75 : 2));
+  /* Resolución adaptativa: empieza en 1,5× (antes 2×: un 44 % menos de
+     píxeles por fotograma) y, si el equipo no llega a ~55 fps, baja sola
+     hasta 1×; si va sobrado mucho rato, sube un poco. */
+  const dprMax = Math.min(window.devicePixelRatio || 1, movil ? 1.5 : 1.5);
+  const dprMin = Math.min(1, dprMax);
+  let dpr = dprMax;
+  renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
 
@@ -480,6 +486,20 @@ export async function montar({ hero, lienzo, alListo }) {
   const m4 = new THREE.Matrix4();
   let visible = true, bucle = 0, tx = 0, ty = 0, ult = 0;
   let fallo = 0;
+  // Ritmo: media de los últimos ~90 fotogramas; decide la resolución.
+  let sumaDt = 0, nDt = 0, holgados = 0, tPrevio = 0;
+  const medirRitmo = () => {
+    const ahora = performance.now(), dt = tPrevio ? (ahora - tPrevio) / 1000 : 0; tPrevio = ahora;
+    if (dt <= 0 || dt > 1) return; // pausas (pestaña oculta, scroll fuera) no cuentan
+    sumaDt += dt; nDt++;
+    if (nDt < 60) return;
+    const media = sumaDt / nDt; sumaDt = 0; nDt = 0; window.ditboRitmo = Math.round(1 / media);
+    let nuevo = dpr;
+    if (media > 1 / 52 && dpr > dprMin) { nuevo = Math.max(dprMin, dpr - 0.25); holgados = 0; }
+    else if (media < 1 / 70 && dpr < dprMax) { if (++holgados >= 4) { nuevo = Math.min(dprMax, dpr + 0.25); holgados = 0; } }
+    else holgados = 0;
+    if (nuevo !== dpr) { dpr = nuevo; renderer.setPixelRatio(dpr); ajustar(); window.ditbo3dDpr = dpr; }
+  };
   const fotograma = (ahora) => {
     bucle = 0;
     if (!visible || document.hidden) return;
@@ -531,6 +551,7 @@ export async function montar({ hero, lienzo, alListo }) {
     if (haloPiloto) haloPiloto.color.set(enLlamada ? 0xff6a50 : 0xffffff);
     renderer.render(escena, camara);
     window.ditbo3d = (window.ditbo3d || 0) + 1;
+    medirRitmo();
   };
   // Un fallo en un fotograma no para la animación: se avisa y se sigue.
   const reloj = (ahora) => {
