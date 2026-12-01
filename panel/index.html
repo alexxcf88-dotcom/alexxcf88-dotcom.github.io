@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panel de la clínica · ditbo</title>
 <link rel="manifest" href="/panel/manifest.webmanifest">
-<meta name="theme-color" content="#e9e3df">
+<meta name="theme-color" content="#03070d">
 <meta name="application-name" content="ditbo">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ditbo">
@@ -271,7 +271,7 @@ tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel t
 #tit{transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){.view.on,.view.on>*{animation:none}}
 </style>
-<style id="tema-claro">
+<style id="tema-claro" media="not all">
 /* ── Tema claro con la paleta de AItomat: marino, aqua, cian y melocotón ── */
 :root{--bg:#e9e3df;--bg2:#f1ece8;--text:#07131f;--t2:rgba(7,19,31,.72);--t3:rgba(7,19,31,.5);
   --glass:rgba(255,255,255,.66);--glass-2:rgba(255,255,255,.88);--line:rgba(7,19,31,.09);--aq:#11b8a5;--aq2:#0e9fb0;--blue:#07131f;--blue2:#0d2438;--orange:#ff9d5c;--orange2:#ff8a4c}
@@ -313,8 +313,7 @@ svg .body{fill:#07131f} svg .body-dim{fill:#07131f}
 input,select,textarea{color:var(--text)}
 
 </style>
-<script>/* Modo: el mismo que la web (localStorage) o ?tema=oscuro */
-(function(){var o=false;try{o=localStorage.getItem("ditbo-tema")==="oscuro"||/tema=oscuro/.test(location.search)}catch(e){}if(o)document.getElementById("tema-claro").disabled=true;})();</script>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5AF0D8"/><stop offset="1" stop-color="#35C9F0"/></linearGradient></defs></svg>
@@ -935,7 +934,7 @@ document.querySelectorAll('[data-go]').forEach(function(b){if(!b.onclick)b.oncli
 window.addEventListener('load',function(){setTimeout(function(){$('intro').classList.add('fuera');$('app').classList.add('vis');setTimeout(rueda,350)},900)});
 window.addEventListener('load',function(){if(location.hash&&TIT[location.hash.slice(1)])setTimeout(function(){ir(location.hash.slice(1))},1500)});window.addEventListener('hashchange',function(){if(TIT[location.hash.slice(1)])ir(location.hash.slice(1))});
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ir||!TIT[e.data.ir])return;ir(e.data.ir)});
-function ponerTema(t){var h=document.getElementById('tema-claro');if(h)h.disabled=(t==='oscuro');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=(t==='oscuro'?'#03070d':'#e9e3df')}
+function ponerTema(t){return;var h=document.getElementById('tema-claro');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=(t==='oscuro'?'#03070d':'#e9e3df')}
 window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.tema)ponerTema(e.data.tema)});
 window.addEventListener('storage',function(e){if(e.key==='ditbo-tema')ponerTema(e.newValue)});
 </script>

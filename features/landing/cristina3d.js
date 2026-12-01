@@ -35,8 +35,8 @@ export async function montar({ hero, lienzo, alListo }) {
   /* Resolución adaptativa: empieza en 1,5× (antes 2×: un 44 % menos de
      píxeles por fotograma) y, si el equipo no llega a ~55 fps, baja sola
      hasta 1×; si va sobrado mucho rato, sube un poco. */
-  const dprMax = Math.min(window.devicePixelRatio || 1, movil ? 1.5 : 1.5);
-  const dprMin = Math.min(1, dprMax);
+  const dprMax = Math.min(window.devicePixelRatio || 1, movil ? 1.25 : 1.25);
+  const dprMin = Math.min(0.75, dprMax);
   let dpr = dprMax;
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -492,10 +492,10 @@ export async function montar({ hero, lienzo, alListo }) {
     const ahora = performance.now(), dt = tPrevio ? (ahora - tPrevio) / 1000 : 0; tPrevio = ahora;
     if (dt <= 0 || dt > 1) return; // pausas (pestaña oculta, scroll fuera) no cuentan
     sumaDt += dt; nDt++;
-    if (nDt < 60) return;
+    if (nDt < 45) return;
     const media = sumaDt / nDt; sumaDt = 0; nDt = 0; window.ditboRitmo = Math.round(1 / media);
     let nuevo = dpr;
-    if (media > 1 / 52 && dpr > dprMin) { nuevo = Math.max(dprMin, dpr - 0.25); holgados = 0; }
+    if (media > 1 / 56 && dpr > dprMin) { nuevo = Math.max(dprMin, dpr - 0.25); holgados = 0; }
     else if (media < 1 / 70 && dpr < dprMax) { if (++holgados >= 4) { nuevo = Math.min(dprMax, dpr + 0.25); holgados = 0; } }
     else holgados = 0;
     if (nuevo !== dpr) { dpr = nuevo; renderer.setPixelRatio(dpr); ajustar(); window.ditbo3dDpr = dpr; }
