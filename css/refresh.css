@@ -3666,3 +3666,26 @@ html.fx-quieto .hero h1 .shiny{animation-play-state:paused!important}
     text-shadow: 0 0 12px rgba(255, 173, 112, .55), 0 0 2px rgba(255, 173, 112, .4);
   }
 }
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Superficie (pasada unslop-ui --surface). Va al final para ganar a las capas
+   anteriores. Mismos colores, tamaños y radios; solo cambia:
+   · pesos: 600 como máximo, el tamaño y el color llevan la jerarquía;
+   · color sólido en botones y estados, sin brillos de color ni manchas de color
+     detrás del contenido (queda el tono neutro de cada superficie).
+   ═════════════════════════════════════════════════════════════════════════════ */
+main h2, main h2 *, .demo-modal-card h2,
+.nav-cta, .footer-demo, .footer-titulo,
+.plan-nombre, .plan-btn, .salto-cab, .salto-cab em,
+.trust-faq summary, .planes-detalle summary, .story-context dt,
+.plan-precio strong, .plan-datos strong, .plan-lista strong, .plan-clave strong,
+.lead-form-head strong, .ix-facts b, .plan-datos span,
+.site-nav .nav-links a, .primary-btn-full, .primary-btn-full span { font-weight: 600 !important; }
+
+.ambient-aurora, .ambient-beam { display: none !important; }
+.pricing-shell { background-image: linear-gradient(rgba(255, 255, 255, .063), rgba(255, 255, 255, .024)) !important; }
+#contacto.cta-section { background-image: linear-gradient(rgba(4, 10, 9, 0), rgb(7, 16, 15) 24%, rgb(7, 16, 15) 78%, rgba(4, 10, 9, .35)) !important; }
+#programas-cinta.marquesina { background: rgba(255, 255, 255, .024); }
+.lead-form .primary-btn-full, .demo-modal-card .primary-btn-full { box-shadow: none !important; filter: none !important; }
+#flujo .story-scene-buttons button[aria-pressed="true"],
+#flujo .story-scene-buttons button[aria-pressed="true"]:hover { background: rgba(90, 240, 216, .1) !important; }

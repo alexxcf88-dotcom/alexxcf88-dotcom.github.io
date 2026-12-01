@@ -40,15 +40,14 @@
 .guia { position: fixed; z-index: 900; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: flex-end; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer;
   opacity: 0; translate: 0 24px; scale: .8; pointer-events: none; transition: opacity .45s ease, translate .6s cubic-bezier(.2,.8,.2,1), scale .6s cubic-bezier(.2,.8,.2,1); }
 .guia.on { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
-.guia-tv { width: 92px; animation: guiaFlota 5s ease-in-out infinite; }
-.guia:hover .guia-tv { animation-play-state: paused; transform: translateY(-3px) rotate(-3deg); }
+.guia-tv { width: 92px; }
+.guia:hover .guia-tv { transform: translateY(-3px) rotate(-3deg); }
 .guia-bocadillo { max-width: 230px; margin-bottom: 26px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #07131f; color: #eef4f1; font: 500 .84rem/1.4 Inter, system-ui, sans-serif; text-align: left; box-shadow: 0 16px 40px -16px rgba(0,0,0,.5);
   opacity: 0; translate: 8px 0; transition: opacity .35s ease, translate .35s ease; }
 .guia.habla .guia-bocadillo { opacity: 1; translate: 0 0; }
 .guia-tv .mtv-pant svg { width: 70%; height: 70%; transition: opacity .25s ease, scale .25s ease; }
 .guia-tv .mtv-pant.cambia svg { opacity: 0; scale: .7; }
 .guia-tv .mtv-pant .sonar { transform-origin: 24px 24px; animation: guiaSuena .5s ease-in-out infinite alternate; }
-@keyframes guiaFlota { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(1deg); } }
 @keyframes guiaSuena { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @media (max-width: 760px) { .guia-tv { width: 66px; } .guia-bocadillo { max-width: 190px; font-size: .78rem; margin-bottom: 18px; } }
 @media (prefers-reduced-motion: reduce) { .guia-tv, .guia-tv .mtv-pant .sonar { animation: none; } }
@@ -71,16 +70,16 @@ html.cambiando-tema, html.cambiando-tema body, html.cambiando-tema main *, html.
 .orbita-anillo { position: absolute; left: 8%; right: 8%; top: 50%; height: 62%; translate: 0 -50%; border-radius: 50%; border: 1.5px dashed rgba(90,240,216,.28); pointer-events: none; }
 .orbita-anillo-2 { left: 18%; right: 18%; height: 38%; border-style: solid; border-color: rgba(90,240,216,.1); box-shadow: 0 0 80px rgba(90,240,216,.08) inset; }
 .orbita-centro { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3; width: clamp(180px, 22vw, 290px); }
-.orbita-tv { width: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); animation: guiaFlota 6s ease-in-out infinite; }
+.orbita-tv { width: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
 .orbita-tv .mtv-pant svg { width: 62%; height: 62%; transition: opacity .2s ease, scale .2s ease; }
 .orbita-tv .mtv-pant.cambia svg { opacity: 0; scale: .7; }
-.orbita-sombra { display: block; width: 70%; height: 18px; margin: 14px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(90,240,216,.35), transparent); filter: blur(4px); }
+.orbita-sombra { display: block; width: 70%; height: 18px; margin: 14px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); filter: blur(4px); }
 .orbita-nodos { position: absolute; inset: 0; }
 .orbita-nodo { position: absolute; left: 50%; top: 50%; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border-radius: 999px; border: 1px solid rgba(140,200,230,.2);
   background: rgba(10,22,28,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #eef4f1; font: 700 .92rem Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer;
   box-shadow: 0 16px 34px -18px rgba(0,0,0,.8); transition: border-color .3s, background .3s, box-shadow .3s; will-change: transform; }
 .orbita-nodo:hover { border-color: rgba(90,240,216,.6); }
-.orbita-nodo.on { background: linear-gradient(120deg, #5af0d8, #38d8e0); color: #07131f; border-color: transparent; box-shadow: 0 18px 40px -14px rgba(56,216,224,.85); }
+.orbita-nodo.on { background: #5af0d8; color: #07131f; border-color: transparent; box-shadow: none; }
 .orbita-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(90,240,216,.12); flex: none; }
 .orbita-nodo.on .orbita-ic { background: rgba(7,19,31,.14); }
 .orbita-ic svg { width: 20px; height: 20px; fill: none; stroke: #5af0d8; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -91,7 +90,7 @@ html.cambiando-tema, html.cambiando-tema body, html.cambiando-tema main *, html.
 .orbita-nodo.on .orbita-tag { background: rgba(7,19,31,.14); color: #07131f; }
 .orbita-detalle { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 3vw, 30px); border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(140,200,230,.16); box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); }
 .od-cab { display: flex; gap: 16px; align-items: flex-start; }
-.od-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none; background: linear-gradient(120deg, #5af0d8, #38d8e0); }
+.od-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none; background: #5af0d8; }
 .od-ic svg { width: 30px; height: 30px; fill: none; stroke: #07131f; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .od-ic .mtv-f, .od-ic .mtv-f-or { fill: #07131f; stroke: none; } .od-ic .mtv-ac { stroke: #07131f; }
 .od-cab h3 { margin: 2px 0 4px; font-size: clamp(1.15rem, 1.6vw, 1.4rem); color: #f7fbf8; }

@@ -2177,23 +2177,6 @@ function mountCal(destino) {
     .catch(() => {});
 })();
 
-(function initReveal() {
-  if (reduceMotion || !('IntersectionObserver' in window)) return;
-  const els = Array.from(document.querySelectorAll(
-    '.section-copy, .os-window, .panel-marco, .audit-grid, .trust-faq, .voice-copy, .voice-skill-board, .voice-chat-example, .discovery-board, .story-phone-pin, .mail-app, .pricing-shell, .cta-copy, .lead-form'
-  ));
-  document.documentElement.classList.add('reveal-ready');
-  els.forEach((el) => el.classList.add('reveal-item'));
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in-view');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
-  els.forEach((el) => observer.observe(el));
-})();
-
 /* Las animaciones decorativas dejan de consumir composición cuando su capítulo
    está lejos. La marquesina se excluye: su continuidad es parte funcional del
    bloque de integraciones. */
