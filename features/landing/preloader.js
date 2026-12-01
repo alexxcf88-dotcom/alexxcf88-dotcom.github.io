@@ -223,7 +223,9 @@
   const leave = () => {
     if (left) return;
     left = true;
-    const conCara = !reduced && document.getElementById('tv');
+    // Intro del televisor desactivada a petición: vuelve la de siempre (el
+    // logo vuela hasta el de la barra). introCristina() se deja por si se recupera.
+    const conCara = false;
     if (conCara) {
       // El logo se desvanece (sin volar al nav) y entra la cara de Cristina.
       // La portada queda lista debajo (el logo aún la tapa) y, ya con su

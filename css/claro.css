@@ -1,0 +1,186 @@
+/* ditbo en claro: una sola superficie continua desde la portada.
+   El tono sale de la pared de la portada (#c3b5b1) y se aclara hacia abajo;
+   el texto pasa a tinta oscura. Los «aparatos» (ventana de ejemplo, panel,
+   teléfono) se quedan oscuros: son capturas de producto sobre papel claro. */
+:root {
+  --papel: #e7e0dc;
+  --papel-2: #efe9e5;
+  --pared: #c3b5b1;
+  --tinta: #121816;
+  --tinta-2: rgba(18, 24, 22, .72);
+  --tinta-3: rgba(18, 24, 22, .52);
+  --raya: rgba(18, 24, 22, .1);
+  --tarjeta: rgba(255, 255, 255, .58);
+  --tarjeta-borde: rgba(255, 255, 255, .85);
+  --aqua-tinta: #0a7a6d;
+  --sombra-suave: 0 24px 60px -30px rgba(60, 40, 30, .35), 0 2px 6px rgba(60, 40, 30, .05);
+}
+
+html, body { background: var(--papel) !important; }
+body { color: var(--tinta); }
+.ambient { display: none !important; }
+
+/* Paso de la portada al resto: la pared se aclara hasta el papel, sin negro. */
+#inicio.ix .ix-bajo { background: linear-gradient(180deg, rgba(195, 181, 177, 0) 0%, rgba(195, 181, 177, .6) 70%, #c3b5b1 100%) !important; }
+.hero-blend { background: linear-gradient(180deg, #c3b5b1 0%, #d2c8c4 35%, #ded6d2 70%, var(--papel) 100%) !important; }
+.hero-blend::after { display: none !important; }
+
+/* ── Texto de las secciones (fuera de los aparatos) ── */
+main > section:not(#inicio) :is(h1, h2, h3, h4, h5, strong, b, dt, summary, label, legend):not(:is(.os-window, .phone, .panel-marco, .marquesina) *),
+.site-footer :is(h1, h2, h3, h4, strong, b, .footer-titulo) {
+  color: var(--tinta) !important;
+  -webkit-text-fill-color: currentColor;
+}
+main > section:not(#inicio) :is(p, li, span, small, em, dd, a, small, figcaption):not(:is(.os-window, .phone, .panel-marco, .marquesina, button, .btn, .apple-btn) *):not(:is(button, .btn, .apple-btn, .chip, [class*="btn"])),
+.site-footer :is(p, a, span, small) {
+  color: var(--tinta-2) !important;
+}
+main > section:not(#inicio) .eyebrow,
+main > section:not(#inicio) .eyebrow * { color: var(--aqua-tinta) !important; }
+main > section:not(#inicio) .eyebrow span { background: var(--aqua-tinta) !important; }
+main > section:not(#inicio) a:not([class]) { color: var(--aqua-tinta) !important; }
+.b-ai { color: inherit; }
+main > section:not(#inicio) h2 .b-ai, .site-footer .b-ai { color: var(--aqua-tinta) !important; -webkit-text-fill-color: var(--aqua-tinta); }
+
+/* ── Tarjetas genéricas: de cristal oscuro a papel blanco ── */
+.pricing-shell, .planes-shell, article.plan, .faq-item, .trust-faq details, .lead-form, .cta-copy .cta-points li,
+.compare-table, .plan-detalle, .marquesina, .audit-grid > *, .programas-lista > * {
+  background: var(--tarjeta) !important;
+  border-color: var(--tarjeta-borde) !important;
+  box-shadow: var(--sombra-suave) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+article.plan.plan--destacado { background: linear-gradient(170deg, rgba(255, 255, 255, .85), rgba(255, 240, 228, .75)) !important; border-color: rgba(255, 173, 112, .55) !important; }
+.pricing-shell :is(hr, .divider), .site-footer :is(hr) { border-color: var(--raya) !important; }
+
+/* Formulario */
+.lead-form :is(input, select, textarea) {
+  background: rgba(255, 255, 255, .8) !important;
+  color: var(--tinta) !important;
+  border: 1px solid var(--raya) !important;
+}
+.lead-form :is(input, textarea)::placeholder { color: var(--tinta-3) !important; }
+.lead-form input[type="checkbox"] { accent-color: var(--aqua-tinta); }
+
+/* Pie */
+.site-footer { background: transparent !important; border-top: 1px solid var(--raya); }
+.site-footer .brand-wordmark { filter: invert(1) hue-rotate(180deg) brightness(.55) contrast(1.4); }
+.site-footer .footer-demo { color: #fff !important; background: var(--tinta) !important; border-color: var(--tinta) !important; }
+
+/* Separadores finos entre secciones (los había en aqua sobre negro) */
+main > section:not(#inicio)::before { background: linear-gradient(90deg, transparent, var(--raya), transparent) !important; }
+
+/* Botones fantasma pensados para fondo negro */
+main > section:not(#inicio) :is(.ghost-btn, .btn-ghost, .chip, .os-chip):not(:is(.os-window, .phone, .panel-marco) *) {
+  color: var(--tinta) !important;
+  border-color: rgba(18, 24, 22, .18) !important;
+  background: rgba(255, 255, 255, .5) !important;
+}
+
+/* Panel de la clínica: botones de rol en claro */
+.panel-roles span { color: var(--tinta-3) !important; }
+.panel-roles button { background: rgba(255, 255, 255, .6); color: var(--tinta); border-color: rgba(18, 24, 22, .14); }
+.panel-roles button:hover { background: #fff; }
+.panel-roles button.on { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.panel-nota { color: var(--tinta-3) !important; }
+.panel-marco iframe { border-color: rgba(18, 24, 22, .12); box-shadow: 0 50px 110px -40px rgba(40, 25, 20, .55); }
+
+/* Más específico que los estilos en línea de index.html */
+html body .hero-blend { background: linear-gradient(180deg, #c3b5b1 0%, #d2c8c4 35%, #ded6d2 70%, var(--papel) 100%) !important; }
+html body #inicio.ix .ix-bajo { background: linear-gradient(180deg, rgba(195, 181, 177, 0) 0%, rgba(195, 181, 177, .6) 70%, #c3b5b1 100%) !important; }
+html body #inicio.ix .ix-veil, html body #inicio.ix .ix-fade { display: none !important; }
+
+/* Demo / contacto: sin el bloque negro */
+html body #contacto.cta-section { background: none !important; }
+html body #contacto.cta-section::before { background: linear-gradient(transparent, var(--raya), transparent) !important; }
+html body #contacto .lead-form { padding: clamp(22px, 3vw, 34px) !important; border-radius: 24px; }
+html body #contacto .cta-points li, html body #contacto .cta-signal { color: var(--tinta-2) !important; border-color: var(--raya) !important; background: rgba(255, 255, 255, .5) !important; }
+html body #contacto .cta-signal i { background: var(--raya) !important; }
+
+/* La ventana de ejemplo, opaca (sobre papel su cristal se veía gris) */
+html body .os-window { background: linear-gradient(180deg, #0d1615, #081010) !important; box-shadow: 0 50px 110px -40px rgba(40, 25, 20, .6) !important; }
+
+/* Panel: botones de rol (los estilos en línea los pintaban claros) */
+html body .panel-roles span { color: var(--tinta-3) !important; }
+html body .panel-roles button { background: rgba(255, 255, 255, .65); color: var(--tinta); border-color: rgba(18, 24, 22, .14); }
+html body .panel-roles button:hover { background: #fff; }
+html body .panel-roles button.on { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+
+/* Teléfono de «En acción»: sin caja gris detrás; pestañas legibles */
+html body #flujo .story-phone-pin { background: none !important; }
+html body #flujo :is(.story-tab, .story-step, [role="tab"]):not(.phone *) { color: var(--tinta-2) !important; }
+
+/* Logos de programas: estaban en blanco para fondo negro */
+html body .marquesina img, html body .marquesina svg { filter: brightness(0) opacity(.55) !important; }
+html body .marquesina { color: var(--tinta-2) !important; }
+
+html body #contacto .cta-signal { background: none !important; }
+
+/* ── Televisor de Cristina en pequeño (pasos y guía) ──
+   Mismas proporciones que el de la portada (cristina3d.js: TV/PANEL/PANTALLA). */
+.mtv { position: relative; display: block; aspect-ratio: 603 / 520; border-radius: 9% / 10%;
+  background: linear-gradient(150deg, #e1dbd6 0%, #aaa39e 24%, #7f7873 46%, #b5aea9 63%, #6d6762 84%, #9c9590 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 6px rgba(0,0,0,.3), 0 18px 40px -18px rgba(50,30,25,.55); }
+.mtv-panel { position: absolute; left: 6.5%; right: 6.5%; top: 7.1%; bottom: 7.3%; border-radius: 7% / 8%; background: linear-gradient(180deg, #1b1d1d, #0b0c0c); }
+.mtv-led { position: absolute; left: 50.7%; top: 88.6%; width: 3%; aspect-ratio: 2.2; translate: -50% -50%; border-radius: 50%; background: #2f74ff; box-shadow: 0 0 5px 1px rgba(47,116,255,.7); }
+.mtv-pant { position: absolute; left: 10.2%; right: 8.6%; top: 10.1%; bottom: 15.8%; border-radius: 6% / 8%; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 45%, #15231f 0%, #070b0b 72%); }
+.mtv-pant::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px), radial-gradient(120% 100% at 25% 5%, rgba(255,255,255,.1), transparent 45%); pointer-events: none; }
+.mtv-pant svg { width: 62%; height: 62%; fill: none; stroke: #5af0d8; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(90,240,216,.55)); }
+.mtv-pant .mtv-f { fill: #5af0d8; stroke: none; } .mtv-pant .mtv-f2 { fill: #fff; stroke: none; } .mtv-pant .mtv-f-or { fill: #ffad70; stroke: none; }
+.mtv-pant .mtv-ac { stroke: #ffad70; }
+
+/* ── Cómo funciona ── */
+.como-section { max-width: 1240px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) 20px clamp(3rem, 6vw, 5rem); }
+.como-pasos { list-style: none; margin: clamp(2rem, 4vw, 3.2rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 26px); counter-reset: paso; position: relative; }
+.como-pasos::before { content: ""; position: absolute; left: 12%; right: 12%; top: clamp(70px, 7.2vw, 100px); height: 2px; background: repeating-linear-gradient(90deg, rgba(18,24,22,.22) 0 8px, transparent 8px 16px); z-index: 0; }
+.como-pasos li { position: relative; z-index: 1; padding: 22px 20px 24px; border-radius: 22px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 24px 60px -30px rgba(60,40,30,.35); text-align: left; }
+.como-pasos .mtv { width: min(72%, 190px); margin: 0 auto 18px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.como-pasos li:hover .mtv { transform: translateY(-4px) rotate(-1.5deg); }
+.como-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #121816; color: #fff !important; font: 700 .8rem Inter, system-ui, sans-serif; }
+.como-pasos h3 { margin: 12px 0 6px; font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.25; letter-spacing: -.01em; }
+.como-pasos p { margin: 0; font-size: .95rem; line-height: 1.55; }
+.como-marcha { margin-top: clamp(1.6rem, 3vw, 2.4rem); padding: clamp(20px, 3vw, 30px); border-radius: 22px; background: #121816; color: #eef4f1; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 34px; align-items: center; }
+.como-marcha h3 { margin: 0; color: #fff !important; font-size: 1.1rem; white-space: nowrap; }
+.como-marcha ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: m; }
+.como-marcha li { counter-increment: m; padding-left: 34px; position: relative; }
+.como-marcha li::before { content: counter(m); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #5af0d8; color: #04110f; font: 700 .75rem Inter, system-ui, sans-serif; }
+.como-marcha li b { display: block; color: #fff !important; font-size: .95rem; }
+.como-marcha li span { color: rgba(238,244,241,.7) !important; font-size: .86rem; line-height: 1.45; }
+.como-gratis { margin: 0; color: #ffad70 !important; font-weight: 700; font-size: .9rem; white-space: nowrap; }
+@media (max-width: 980px) { .como-pasos { grid-template-columns: repeat(2, 1fr); } .como-pasos::before { display: none; } .como-marcha { grid-template-columns: 1fr; } .como-marcha ol { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .como-pasos { grid-template-columns: 1fr; } .como-pasos li { display: grid; grid-template-columns: 96px 1fr; gap: 4px 16px; align-items: start; } .como-pasos .mtv { width: 96px; margin: 0; grid-row: 1 / span 3; } .como-pasos h3 { margin-top: 4px; } }
+
+/* ── Cristina guía: se queda en una esquina al salir de la portada ── */
+.guia { position: fixed; z-index: 900; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: flex-end; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer;
+  opacity: 0; translate: 0 24px; scale: .8; pointer-events: none; transition: opacity .45s ease, translate .6s cubic-bezier(.2,.8,.2,1), scale .6s cubic-bezier(.2,.8,.2,1); }
+.guia.on { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
+.guia-tv { width: 92px; animation: guiaFlota 5s ease-in-out infinite; }
+.guia:hover .guia-tv { animation-play-state: paused; transform: translateY(-3px) rotate(-3deg); }
+.guia-bocadillo { max-width: 230px; margin-bottom: 26px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #121816; color: #eef4f1; font: 500 .84rem/1.4 Inter, system-ui, sans-serif; text-align: left; box-shadow: 0 16px 40px -16px rgba(0,0,0,.5);
+  opacity: 0; translate: 8px 0; transition: opacity .35s ease, translate .35s ease; }
+.guia.habla .guia-bocadillo { opacity: 1; translate: 0 0; }
+.guia-tv .mtv-pant svg { width: 70%; height: 70%; transition: opacity .25s ease, scale .25s ease; }
+.guia-tv .mtv-pant.cambia svg { opacity: 0; scale: .7; }
+.guia-tv .mtv-pant .sonar { transform-origin: 24px 24px; animation: guiaSuena .5s ease-in-out infinite alternate; }
+@keyframes guiaFlota { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(1deg); } }
+@keyframes guiaSuena { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@media (max-width: 760px) { .guia-tv { width: 66px; } .guia-bocadillo { max-width: 190px; font-size: .78rem; margin-bottom: 18px; } }
+@media (prefers-reduced-motion: reduce) { .guia-tv, .guia-tv .mtv-pant .sonar { animation: none; } }
+
+/* Las reglas generales de texto llevan el peso de un id (:not(#inicio)): aquí, con id. */
+html body #como .como-n { color: #fff !important; }
+html body #como .como-marcha h3, html body #como .como-marcha li b { color: #fff !important; }
+html body #como .como-marcha li span { color: rgba(238, 244, 241, .72) !important; }
+html body #como .como-marcha .como-gratis { color: #ffad70 !important; }
+
+/* En acción: botones de escena y sin caja gris tras el teléfono */
+html body #flujo .story-scene-buttons button { color: var(--tinta-2) !important; background: rgba(255, 255, 255, .5) !important; border-color: rgba(18, 24, 22, .1) !important; }
+html body #flujo .story-scene-buttons button :is(span, b, i, svg) { color: inherit !important; }
+html body #flujo .story-scene-buttons button:is(.active, [aria-selected="true"], [aria-pressed="true"]) { color: var(--tinta) !important; background: #fff !important; border-color: rgba(10, 122, 109, .45) !important; }
+html body #flujo .story-radar { background: none !important; box-shadow: none !important; }
+html body #flujo .story-radar::before, html body #flujo .story-radar::after { opacity: .25; }
+html body #flujo #story-phone { box-shadow: 0 60px 120px -50px rgba(40, 25, 20, .55), 0 0 0 1px rgba(255, 255, 255, .06) inset !important; }
+html body #como.como-section .como-marcha ol li span { color: rgba(238, 244, 241, .72) !important; }
+html body #como.como-section .como-marcha ol li b { color: #fff !important; }
