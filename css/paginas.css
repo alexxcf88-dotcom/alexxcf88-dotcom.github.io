@@ -24,7 +24,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 900;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -169,7 +169,7 @@
     color: #fff;
     content: attr(data-label);
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: 900;
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }

@@ -70,7 +70,7 @@ a { color: inherit; }
   justify-content: flex-end;
   gap: 0.9rem;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .legal-links a,
@@ -87,7 +87,7 @@ a { color: inherit; }
   margin-bottom: 1.6rem;
   color: var(--muted);
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 800;
   text-decoration: none;
 }
 
@@ -118,7 +118,7 @@ a { color: inherit; }
   margin: 0 0 1rem;
   color: var(--aqua);
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 900;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -216,7 +216,7 @@ th {
   color: #fff;
   background: rgba(255,255,255,0.045);
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
