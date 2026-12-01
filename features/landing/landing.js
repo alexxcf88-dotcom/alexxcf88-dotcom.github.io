@@ -664,6 +664,16 @@ function renderPhone(chatEl, statusEl, scenario, instant = false) {
   select(keys[0]);
 })();
 
+(function initPanelDemo() {
+  const marco = document.getElementById('panel-demo');
+  const botones = Array.from(document.querySelectorAll('[data-panel]'));
+  if (!marco || !botones.length) return;
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((x) => x.classList.toggle('on', x === b));
+    try { marco.contentWindow.postMessage({ ir: b.dataset.panel }, location.origin); } catch (e) {}
+  }));
+})();
+
 (function initInbox() {
   const list = document.getElementById('message-list');
   const els = {
@@ -2166,7 +2176,7 @@ function mountCal(destino) {
 (function initReveal() {
   if (reduceMotion || !('IntersectionObserver' in window)) return;
   const els = Array.from(document.querySelectorAll(
-    '.section-copy, .os-window, .audit-grid, .trust-faq, .voice-copy, .voice-skill-board, .voice-chat-example, .discovery-board, .story-phone-pin, .mail-app, .pricing-shell, .cta-copy, .lead-form'
+    '.section-copy, .os-window, .panel-marco, .audit-grid, .trust-faq, .voice-copy, .voice-skill-board, .voice-chat-example, .discovery-board, .story-phone-pin, .mail-app, .pricing-shell, .cta-copy, .lead-form'
   ));
   document.documentElement.classList.add('reveal-ready');
   els.forEach((el) => el.classList.add('reveal-item'));
