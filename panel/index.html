@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panel de la clínica · ditbo</title>
 <link rel="manifest" href="/panel/manifest.webmanifest">
-<meta name="theme-color" content="#03070d">
+<meta name="theme-color" content="#050807">
 <meta name="application-name" content="ditbo">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ditbo">
@@ -16,13 +16,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#03070d; --bg2:#060e1a; --text:#eef4fb; --t2:#9db4c8; --t3:#5d7890;
-  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.08); --line:rgba(140,200,230,.13);
-  --aq:#5AF0D8; --aq2:#35C9F0; --blue:#4f7bff; --blue2:#2f55e0; --orange:#ffad70; --orange2:#ff8a4c; --violet:#7b6cf0; --warn:#e8917a; --r:18px;
+  --bg:#050807; --bg2:#07110f; --text:#eef6f3; --t2:#a9c4c0; --t3:#6d8a86;
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.08); --line:rgba(90,240,216,.13);
+  --aq:#5AF0D8; --aq2:#35C9F0; --blue:#38d8e0; --blue2:#11b8a5; --orange:#ffad70; --orange2:#ff8a4c; --violet:#c6f6ef; --warn:#e8917a; --r:18px;
 }
 *{box-sizing:border-box} html,body{margin:0}
 body{font:13px/1.45 Inter,system-ui,sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;
-  background:radial-gradient(40% 40% at 10% 6%,rgba(79,123,255,.22),transparent 70%),radial-gradient(35% 40% at 96% 26%,rgba(90,240,216,.11),transparent 70%),radial-gradient(40% 40% at 70% 104%,rgba(255,173,112,.10),transparent 70%),linear-gradient(170deg,var(--bg),var(--bg2));background-attachment:fixed}
+  background:radial-gradient(40% 40% at 10% 6%,rgba(56,216,224,.22),transparent 70%),radial-gradient(35% 40% at 96% 26%,rgba(90,240,216,.11),transparent 70%),radial-gradient(40% 40% at 70% 104%,rgba(255,173,112,.10),transparent 70%),linear-gradient(170deg,var(--bg),var(--bg2));background-attachment:fixed}
 button{font-family:inherit}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 14px 40px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
 .grad{background:linear-gradient(120deg,var(--aq),var(--aq2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -32,7 +32,7 @@ svg .ai{fill:url(#gA)} svg .ai-dim{fill:url(#gA);opacity:.26} svg .body{fill:#ff
 .tap:hover{transform:translateY(-2px)}
 
 /* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#03070d;display:grid;place-items:center;transition:opacity .7s}
+#intro{position:fixed;inset:0;z-index:100;background:#050807;display:grid;place-items:center;transition:opacity .7s}
 #intro.fuera{opacity:0;pointer-events:none}
 #intro .c{text-align:center}
 #intro .iso{width:96px;display:block;margin:0 auto;filter:drop-shadow(0 0 22px rgba(90,240,216,.45))}
@@ -56,7 +56,7 @@ svg .ai{fill:url(#gA)} svg .ai-dim{fill:url(#gA);opacity:.26} svg .body{fill:#ff
 .search svg{width:14px;height:14px;stroke:var(--t3);fill:none;stroke-width:2}
 .sec{font:600 9.5px Inter;letter-spacing:.14em;color:var(--t3);margin:10px 6px 4px;text-transform:uppercase}
 .side a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:10px;color:var(--t2);text-decoration:none;font-size:12.5px;cursor:pointer}
-.side a.on{background:linear-gradient(120deg,rgba(79,123,255,.24),rgba(90,240,216,.10));color:#fff;box-shadow:inset 0 0 0 1px rgba(79,123,255,.4)}
+.side a.on{background:linear-gradient(120deg,rgba(56,216,224,.24),rgba(90,240,216,.10));color:#fff;box-shadow:inset 0 0 0 1px rgba(56,216,224,.4)}
 .side a.on svg{stroke:var(--aq)}
 .side a:hover:not(.on){background:rgba(255,255,255,.05);color:#fff}
 .side a .n{margin-left:auto;background:var(--orange);color:#2a1406;font:700 9.5px Inter;border-radius:99px;padding:1px 6px}
@@ -75,28 +75,28 @@ svg .ai{fill:url(#gA)} svg .ai-dim{fill:url(#gA);opacity:.26} svg .body{fill:#ff
 .demo{font:600 10px Inter;color:var(--orange);background:rgba(255,173,112,.12);padding:2px 8px;border-radius:99px;margin-left:6px}
 .btn{border:1px solid var(--line);background:var(--glass-2);color:var(--text);border-radius:99px;padding:7px 13px;font:600 11.5px Inter;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.12)}
-.btn.pri{background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;border-color:transparent;box-shadow:0 0 18px rgba(79,123,255,.45)}
+.btn.pri{background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;border-color:transparent;box-shadow:0 0 18px rgba(56,216,224,.45)}
 .btn.aq{background:linear-gradient(120deg,var(--aq),var(--aq2));color:#03201c;border-color:transparent}
 .btn.or{background:linear-gradient(120deg,var(--orange),var(--orange2));color:#2a1406;border-color:transparent}
 .view{display:none;flex-direction:column;gap:14px} .view.on{display:flex}
 
 .r1{display:grid;grid-template-columns:1.75fr 1fr;gap:14px}
-.hero{position:relative;overflow:hidden;border-radius:var(--r);padding:20px 22px;background:linear-gradient(125deg,#2f55e0 0%,#1f3cae 50%,#13286f 100%);border:1px solid rgba(120,160,255,.4);box-shadow:0 22px 50px -20px rgba(79,123,255,.55)}
+.hero{position:relative;overflow:hidden;border-radius:var(--r);padding:20px 22px;background:linear-gradient(125deg,#11b8a5 0%,#0b3a3d 50%,#07131f 100%);border:1px solid rgba(120,160,255,.4);box-shadow:0 22px 50px -20px rgba(56,216,224,.55)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 90% at 88% 0%,rgba(90,240,216,.30),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(255,173,112,.18),transparent 70%);pointer-events:none}
 .tag{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:600;position:relative}
 .hero h2{margin:12px 0 4px;font:600 23px/1.15 Inter;letter-spacing:-.02em;max-width:350px;position:relative}
 .hero h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.15em}
-.hero .ld{margin:0;font-size:11.5px;color:#d3defc;max-width:340px;position:relative}
+.hero .ld{margin:0;font-size:11.5px;color:#d2f1ec;max-width:340px;position:relative}
 .hst{display:flex;margin-top:14px;position:relative}
 .hst div{padding:4px 16px;border-left:1px solid rgba(255,255,255,.2);border-radius:8px}.hst div:first-child{padding-left:0;border-left:0}
 .hst div:hover{background:rgba(255,255,255,.08)}
-.hst b{display:block;font:600 19px Inter}.hst span{font-size:10.5px;color:#c1cff7}
+.hst b{display:block;font:600 19px Inter}.hst span{font-size:10.5px;color:#bfe9e2}
 .hct{display:flex;gap:7px;margin-top:14px;position:relative;flex-wrap:wrap}
 .ring{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:150px;height:150px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center;cursor:pointer}
-.ring .v b{font:600 26px Inter;display:block}.ring .v span{font-size:10px;color:#c1cff7}
-.ring .a{position:absolute;width:28px;height:28px;border:2px solid #1f3cae;cursor:pointer;background:var(--aq)}
+.ring .v b{font:600 26px Inter;display:block}.ring .v span{font-size:10px;color:#bfe9e2}
+.ring .a{position:absolute;width:28px;height:28px;border:2px solid #0b3a3d;cursor:pointer;background:var(--aq)}
 .ring .a:hover{transform:scale(1.15)}
 
 .cal{padding:16px;display:flex;flex-direction:column}
@@ -107,7 +107,7 @@ svg .ai{fill:url(#gA)} svg .ai-dim{fill:url(#gA);opacity:.26} svg .body{fill:#ff
 .wk div{cursor:pointer;border-radius:8px}
 .wk b{display:block;margin-top:3px;font:600 12px Inter;color:var(--text);padding:5px 0;border-radius:8px}
 .wk div:hover b{background:rgba(255,255,255,.07)}
-.wk .on b{background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 0 14px rgba(79,123,255,.5)}
+.wk .on b{background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 0 14px rgba(56,216,224,.5)}
 .wk .x b{color:var(--t3);text-decoration:line-through}
 .ev{display:flex;flex-direction:column;gap:6px}
 .ev>div{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:7px 9px;font-size:11.5px;cursor:pointer}
@@ -115,20 +115,20 @@ svg .ai{fill:url(#gA)} svg .ai-dim{fill:url(#gA);opacity:.26} svg .body{fill:#ff
 .ev time{font:600 10.5px Inter;color:var(--t3);width:34px;flex:none}
 .ev b{display:block;font-weight:600}.ev span{font-size:10px;color:var(--t3)}
 .ev .src{margin-left:auto;font:600 9.5px Inter;padding:2px 7px;border-radius:99px;flex:none}
-.src.d{background:rgba(90,240,216,.12);color:var(--aq)} .src.r{background:rgba(79,123,255,.16);color:#9db3ff} .src.w{background:rgba(255,173,112,.13);color:var(--orange)}
+.src.d{background:rgba(90,240,216,.12);color:var(--aq)} .src.r{background:rgba(56,216,224,.16);color:#8ff3e6} .src.w{background:rgba(255,173,112,.13);color:var(--orange)}
 .more{margin-top:8px;font:600 11px Inter;color:var(--aq);cursor:pointer;background:none;border:0;text-align:left;padding:0}
 
 .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .kp.k3{grid-template-columns:repeat(3,1fr)}
 .k{padding:14px 15px;position:relative;min-width:0}
-.k.tap:hover{box-shadow:0 18px 40px -16px rgba(79,123,255,.4)}
+.k.tap:hover{box-shadow:0 18px 40px -16px rgba(56,216,224,.4)}
 .k .h{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.ic{width:28px;height:28px;border-radius:9px;background:rgba(79,123,255,.14);display:grid;place-items:center;flex:none}
-.ic svg{width:14px;height:14px;stroke:#9db3ff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:28px;height:28px;border-radius:9px;background:rgba(56,216,224,.14);display:grid;place-items:center;flex:none}
+.ic svg{width:14px;height:14px;stroke:#8ff3e6;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic.a{background:rgba(90,240,216,.1)} .ic.a svg{stroke:var(--aq)}
 .ic.o{background:rgba(255,173,112,.12)} .ic.o svg{stroke:var(--orange)}
 .chip{font:600 10px Inter;color:var(--aq);background:rgba(90,240,216,.1);padding:2px 7px;border-radius:99px;white-space:nowrap}
-.chip.o{color:var(--orange);background:rgba(255,173,112,.12)} .chip.b{color:#9db3ff;background:rgba(79,123,255,.16)}
+.chip.o{color:var(--orange);background:rgba(255,173,112,.12)} .chip.b{color:#8ff3e6;background:rgba(56,216,224,.16)}
 .k b{display:block;font:600 24px Inter;letter-spacing:-.02em;margin-top:12px;font-variant-numeric:tabular-nums}
 .k .l{font-size:11.5px;font-weight:600}.k .s{font-size:10px;color:var(--t3)}
 .k svg.spk{position:absolute;right:12px;bottom:14px;width:70px;height:26px}
@@ -159,13 +159,13 @@ svg.chart rect.bar{cursor:pointer} svg.chart g.d:hover rect{filter:brightness(1.
 
 .filt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .filt button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--t2);border-radius:99px;padding:6px 12px;font:600 11px Inter;cursor:pointer}
-.filt button.on{background:rgba(79,123,255,.2);color:#fff;border-color:rgba(79,123,255,.5)}
+.filt button.on{background:rgba(56,216,224,.2);color:#fff;border-color:rgba(56,216,224,.5)}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
 th{text-align:left;font:600 10px Inter;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px;white-space:nowrap}
 td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
-tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel td{background:rgba(79,123,255,.12)}
+tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel td{background:rgba(56,216,224,.12)}
 .st{font:600 10.5px Inter;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
-.st.ok{background:rgba(90,240,216,.12);color:var(--aq)} .st.tr{background:rgba(255,173,112,.14);color:var(--orange)} .st.ca{background:rgba(123,108,240,.18);color:#b3a9f9} .st.in{background:rgba(79,123,255,.16);color:#9db3ff} .st.pe{background:rgba(232,145,122,.14);color:var(--warn)}
+.st.ok{background:rgba(90,240,216,.12);color:var(--aq)} .st.tr{background:rgba(255,173,112,.14);color:var(--orange)} .st.ca{background:rgba(90,240,216,.18);color:#b3a9f9} .st.in{background:rgba(56,216,224,.16);color:#8ff3e6} .st.pe{background:rgba(232,145,122,.14);color:var(--warn)}
 .scroll{overflow-x:auto}
 .two{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
 .det{padding:16px 18px;min-width:0}
@@ -173,8 +173,8 @@ tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel t
 .conv{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:430px;overflow:auto;padding-right:4px}
 .bub{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:12px;max-width:86%}
 .bub small{display:block;font:600 9.5px Inter;color:var(--t3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.06em}
-.bub.me{margin-left:auto;background:rgba(79,123,255,.14);border-color:rgba(79,123,255,.35);border-radius:12px 12px 4px 12px}
-.bub.me small{color:#9db3ff}
+.bub.me{margin-left:auto;background:rgba(56,216,224,.14);border-color:rgba(56,216,224,.35);border-radius:12px 12px 4px 12px}
+.bub.me small{color:#8ff3e6}
 .bub.sys{max-width:100%;align-self:center;background:rgba(255,173,112,.08);border-color:rgba(255,173,112,.3);border-radius:10px;font-size:11px;color:var(--orange)}
 .player{display:flex;align-items:center;gap:10px;margin-top:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .player button{width:30px;height:30px;border-radius:50%;border:0;background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;cursor:pointer;font-size:12px}
@@ -188,17 +188,17 @@ tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel t
 /* agenda semanal */
 .wgrid{display:grid;grid-template-columns:46px repeat(6,minmax(150px,1fr));margin-top:12px;min-width:960px}
 .wgrid .dh{text-align:center;padding:6px 2px;font:600 11px Inter;color:var(--t2);cursor:pointer;border-radius:8px}
-.wgrid .dh:hover{background:rgba(255,255,255,.06)} .wgrid .dh.hoy{color:#fff;background:rgba(79,123,255,.2)}
+.wgrid .dh:hover{background:rgba(255,255,255,.06)} .wgrid .dh.hoy{color:#fff;background:rgba(56,216,224,.2)}
 .wgrid .dh small{display:block;font-weight:500;color:var(--t3)}
 .hcol{position:relative} .hcol div{height:64px;font-size:10px;color:var(--t3);text-align:right;padding-right:6px;transform:translateY(-6px)}
-.dcol{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 63px,rgba(140,200,230,.07) 63px,rgba(140,200,230,.07) 64px)}
+.dcol{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 63px,rgba(90,240,216,.07) 63px,rgba(90,240,216,.07) 64px)}
 .dcol.cerr{background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 8px,transparent 8px 16px)}
 .dcol.cerr::after{content:"Cerrado · festivo";position:absolute;top:40%;left:0;right:0;text-align:center;color:var(--t3);font-size:11px}
 .ap{position:absolute;border-radius:7px;padding:3px 5px;font-size:9.8px;line-height:1.25;overflow:hidden;cursor:pointer;border-left:3px solid;transition:filter .15s}
 .ap:hover{filter:brightness(1.3);z-index:3}
 .ap b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap span{display:block;color:rgba(238,244,251,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ap.p0{background:rgba(79,123,255,.24);border-color:var(--blue)} .ap.p1{background:rgba(90,240,216,.15);border-color:var(--aq)} .ap.p2{background:rgba(255,173,112,.17);border-color:var(--orange)} .ap.p3{background:rgba(123,108,240,.2);border-color:var(--violet)}
+.ap.p0{background:rgba(56,216,224,.24);border-color:var(--blue)} .ap.p1{background:rgba(90,240,216,.15);border-color:var(--aq)} .ap.p2{background:rgba(255,173,112,.17);border-color:var(--orange)} .ap.p3{background:rgba(90,240,216,.2);border-color:var(--violet)}
 .ap.dit::after{content:"◆";position:absolute;right:4px;top:3px;font-size:8px;color:var(--aq)}
 .ahora{position:absolute;left:0;right:0;height:2px;background:var(--orange);box-shadow:0 0 8px var(--orange);z-index:2}
 
@@ -254,7 +254,7 @@ tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel t
 .lst .av{width:28px;height:28px}
 .lst b{font-size:12px;display:block}.lst span{font-size:10.5px;color:var(--t3)}
 .lst .r{margin-left:auto;text-align:right;font-size:11px;white-space:nowrap}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:#0c1e30;border:1px solid rgba(90,240,216,.35);color:#fff;padding:10px 16px;border-radius:12px;font-size:12px;transition:.3s;z-index:90;pointer-events:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:#07131f;border:1px solid rgba(90,240,216,.35);color:#fff;padding:10px 16px;border-radius:12px;font-size:12px;transition:.3s;z-index:90;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:1050px){.shell{grid-template-columns:1fr}.side{display:none}.mtop{display:flex;gap:6px;overflow-x:auto;padding:2px 0;width:100%}.kp{grid-template-columns:repeat(2,1fr)}.kp.k3{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.r1,.r3,.two{grid-template-columns:1fr}.acc{grid-template-columns:1fr 1fr}.ring{display:none}.form,.val{grid-template-columns:1fr}.kp.k3{grid-template-columns:1fr}.cmp>div{grid-template-columns:1fr 54px 54px 54px;font-size:11px}}
@@ -270,6 +270,16 @@ tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel t
 .side a:active,.btn:active,.tabs button:active,.filt button:active{transform:scale(.97)}
 #tit{transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){.view.on,.view.on>*{animation:none}}
+</style>
+<style>
+/* Paleta ditbo en oscuro: negro verdoso, aqua/cian y melocotón (sin azul) */
+.hero{background:linear-gradient(125deg,#0f3b3a 0%,#0a2626 48%,#071615 100%)!important;border-color:rgba(90,240,216,.35)!important;box-shadow:0 26px 60px -26px rgba(17,184,165,.45)!important}
+.hero::before{background:radial-gradient(55% 90% at 88% 0%,rgba(90,240,216,.28),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(255,173,112,.16),transparent 70%)!important}
+.side a.on,.wk .on b,.tabs button.on{background:linear-gradient(120deg,#5af0d8,#38d8e0)!important;color:#07131f!important;box-shadow:0 8px 20px -10px rgba(56,216,224,.8)!important}
+.side a.on svg{stroke:#07131f!important}
+.btn.pri,.player button{background:linear-gradient(120deg,#5af0d8,#38d8e0)!important;color:#07131f!important}
+html{scrollbar-color:rgba(90,240,216,.3) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(90,240,216,.28);border-radius:8px}
 </style>
 <style id="tema-claro" media="not all">
 /* ── Tema claro con la paleta de AItomat: marino, aqua, cian y melocotón ── */
@@ -447,9 +457,9 @@ input,select,textarea{color:var(--text)}
       <section class="acc ent" style="animation-delay:.58s" id="acc"></section>
       <section class="r3">
         <div class="glass card ent" style="animation-delay:.64s">
-          <div class="ch"><div><h3>Llamadas por día</h3><small>Pulse una barra para ver las llamadas de ese día</small><div class="leg"><span><i style="background:#4f7bff"></i>Con recepción libre</span><span><i style="background:#5AF0D8"></i>Recuperadas por Ditbo</span><span><i style="background:#ffad70"></i>Hoy</span></div></div>
+          <div class="ch"><div><h3>Llamadas por día</h3><small>Pulse una barra para ver las llamadas de ese día</small><div class="leg"><span><i style="background:#38d8e0"></i>Con recepción libre</span><span><i style="background:#5AF0D8"></i>Recuperadas por Ditbo</span><span><i style="background:#ffad70"></i>Hoy</span></div></div>
             <div class="tabs" id="tabsCh"><button data-r="7">Semana</button><button data-r="30" class="on">Mes</button></div></div>
-          <svg class="chart" viewBox="0 0 520 172" aria-label="Llamadas por día"><g stroke="rgba(140,200,230,.08)"><line x1="0" y1="30" x2="520" y2="30"/><line x1="0" y1="80" x2="520" y2="80"/><line x1="0" y1="130" x2="520" y2="130"/></g><g id="barras"></g><g id="ejes" font-family="Inter" font-size="9.5" fill="#5d7890"></g></svg>
+          <svg class="chart" viewBox="0 0 520 172" aria-label="Llamadas por día"><g stroke="rgba(90,240,216,.08)"><line x1="0" y1="30" x2="520" y2="30"/><line x1="0" y1="80" x2="520" y2="80"/><line x1="0" y1="130" x2="520" y2="130"/></g><g id="barras"></g><g id="ejes" font-family="Inter" font-size="9.5" fill="#6d8a86"></g></svg>
         </div>
         <div class="glass card ent" style="animation-delay:.7s">
           <h3>Motivo de las llamadas</h3><small>Pulse un motivo para ver sus llamadas</small>
@@ -537,7 +547,7 @@ input,select,textarea{color:var(--text)}
             <label>Sábados<input value="9:00 – 13:00"></label><label>Recordatorio<select><option>24 h antes</option><option>48 h antes</option></select></label>
             <label>Pasar a recepción<select><option>Transferir llamada</option><option>Dejar caso en el panel</option><option>Las dos cosas</option></select></label><label>Teléfono de recepción<input value="971 63 18 42"></label>
           </div>
-          <h4 style="margin:16px 0 6px;font:600 11px Inter;color:#5d7890;text-transform:uppercase;letter-spacing:.08em">Equipo</h4>
+          <h4 style="margin:16px 0 6px;font:600 11px Inter;color:#6d8a86;text-transform:uppercase;letter-spacing:.08em">Equipo</h4>
           <div class="lst" id="equipo"></div>
           <div style="margin-top:12px"><button class="btn pri" onclick="toast('Ajustes guardados (demo)')">Guardar cambios</button></div>
         </div>
@@ -557,7 +567,7 @@ function pick(a){return a[Math.floor(rnd()*a.length)]}
 function $(id){return document.getElementById(id)}
 function eur(n){return Math.round(n).toLocaleString('es-ES')+' €'}
 function ini(n){return n.split(' ').slice(0,2).map(function(x){return x[0]}).join('')}
-var COLS=['#5AF0D8','#4f7bff','#ffad70','#7b6cf0','#35C9F0'];
+var COLS=['#5AF0D8','#38d8e0','#ffad70','#c6f6ef','#35C9F0'];
 function avc(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%5;return COLS[h]}
 function av(n,sz){return '<div class="av" style="width:'+(sz||28)+'px;height:'+(sz||28)+'px;background:'+avc(n)+'">'+ini(n)+'</div>'}
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
@@ -721,7 +731,7 @@ function fichaCita(id){var c=CITAS[id],p=PAC[c.p],pr=PROS[c.pro],lls=LL.filter(f
  abre(c.tx,fd(citaFecha(c))+' · '+hh(c.ini)+' – '+hh(c.ini+c.dur),
   '<div class="lst"><div data-pac="'+p.id+'">'+av(p.n,34)+'<div><b>'+p.n+'</b><span>'+p.tel+' · '+p.seguro+'</span></div><div class="r" style="color:#5AF0D8">Ver ficha →</div></div></div>'+
   '<div class="meta"><div><span>Profesional</span><b>'+pr.n+'</b></div><div><span>Sala</span><b>'+pr.gab+'</b></div><div><span>Duración</span><b>'+c.dur+' min</b></div><div><span>Precio aprox.</span><b>'+eur(P[c.k]||0)+'</b></div><div><span>Origen</span><b>'+({d:'Dada por Ditbo',r:'Recepción',w:'Web'})[c.src]+'</b></div><div><span>Estado</span><b>'+c.est+'</b></div></div>'+
-  (c.nota?'<h4>Nota</h4><p style="color:#9db4c8;margin:0">'+c.nota+'</p>':'')+
+  (c.nota?'<h4>Nota</h4><p style="color:#a9c4c0;margin:0">'+c.nota+'</p>':'')+
   (lls.length?'<h4>Llamada en la que se dio la cita</h4><div class="lst">'+lls.map(filaLl).join('')+'</div>':'')+
   '<div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="toast(\'Recordatorio reenviado (demo)\')">Reenviar recordatorio</button><button class="btn" onclick="toast(\'Cita movida (demo)\')">Mover</button><button class="btn" style="color:#e8917a" onclick="toast(\'Cita cancelada (demo)\')">Cancelar</button></div>')}
 var pT=null;function parar(){if(pT){clearInterval(pT);pT=null}}
@@ -730,7 +740,7 @@ function detLl(l){var p=PAC[l.p];
  return '<div class="ch"><div><h3>'+p.n+'</h3><small>'+fd(l.f)+' · '+hh(l.h)+' · '+fmtDur(l.dur)+(l.fuera?' · fuera de horario':'')+'</small></div><span class="st '+l.res[0]+'">'+l.res[1]+'</span></div>'+
  '<div class="player"><button class="pl">▶</button><div class="t"><i></i></div><span class="pt">0:00 / '+fmtDur(l.dur)+'</span></div>'+
  '<div class="meta"><div><span>Motivo</span><b>'+l.m+'</b></div><div><span>Teléfono</span><b>'+p.tel+'</b></div></div>'+
- '<h4 style="margin:14px 0 4px;font:600 11px Inter;color:#5d7890;text-transform:uppercase;letter-spacing:.08em">Conversación completa</h4><div class="conv">'+convHTML(l)+'</div>'+
+ '<h4 style="margin:14px 0 4px;font:600 11px Inter;color:#6d8a86;text-transform:uppercase;letter-spacing:.08em">Conversación completa</h4><div class="conv">'+convHTML(l)+'</div>'+
  '<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn" data-pac="'+p.id+'">Ficha del paciente</button>'+(l.c!=null?'<button class="btn aq" data-cita="'+l.c+'">Ver la cita</button>':'')+'<button class="btn pri" onclick="toast(\'Llamando a '+p.n.split(' ')[0]+' (demo)\')">Devolver llamada</button></div>'}
 function player(root,l){var b=root.querySelector('.pl'),bar=root.querySelector('.player i'),tx=root.querySelector('.pt'),s=0;
  b.onclick=function(){if(pT){parar();b.textContent='▶';return}b.textContent='❚❚';pT=setInterval(function(){s++;if(s>l.dur){parar();s=0;b.textContent='▶'}bar.style.width=(100*s/l.dur)+'%';tx.textContent=fmtDur(s)+' / '+fmtDur(l.dur)},60)}}
@@ -767,7 +777,7 @@ function resumen(){var V=calculaValor();
  var AC=[['Revisar casos de recepción',N_TR+' llamadas a recepción','llamadas','tr','o'],['Confirmar citas de mañana',CITAS.filter(function(c){return c.dia===3&&c.est==='Sin respuesta'}).length+' sin confirmar','recordatorios','','a'],['Pacientes dormidos',DORM.length+' listos para reactivar','reactivacion','','o'],
   ['Escuchar llamadas de hoy',LL.filter(function(l){return l.f.getDate()===30}).length+' llamadas hoy','llamadas','hoy',''],['Mensajes sin leer',MSG.filter(function(m){return m.nu}).length+' por responder','mensajes','','a'],['Precios y horario','Ajustes de la clínica','ajustes','','']];
  $('acc').innerHTML=AC.map(function(a){return '<div class="glass ac tap" data-go="'+a[2]+'" data-f="'+a[3]+'"><div class="ic '+a[4]+'"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div><div><b>'+a[0]+'</b><span>'+a[1]+'</span></div></div>'}).join('');
- var mc={};LL.forEach(function(l){mc[l.m]=(mc[l.m]||0)+1});var ks=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]}),off=0,cc=['#5AF0D8','#4f7bff','#ffad70','#7b6cf0','#35C9F0','#e8917a','#9db4c8'],h='<circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="5.5"/>';
+ var mc={};LL.forEach(function(l){mc[l.m]=(mc[l.m]||0)+1});var ks=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]}),off=0,cc=['#5AF0D8','#38d8e0','#ffad70','#c6f6ef','#35C9F0','#e8917a','#a9c4c0'],h='<circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="5.5"/>';
  ks.forEach(function(k,i){var pc=100*mc[k]/N_LL;h+='<circle class="s" data-m="'+k+'" cx="21" cy="21" r="15.9" fill="none" stroke="'+cc[i]+'" stroke-width="5.5" stroke-dasharray="'+pc+' '+(100-pc)+'" stroke-dashoffset="'+(-off)+'"><title>'+k+': '+mc[k]+'</title></circle>';off+=pc});
  $('donut').innerHTML=h;$('donN').textContent=N_LL;
  $('donL').innerHTML=ks.map(function(k,i){return '<div data-m="'+k+'"><i style="background:'+cc[i]+'"></i>'+k+'<b>'+mc[k]+'</b></div>'}).join('');
@@ -784,7 +794,7 @@ function calDia(di){var f=SEM[di];$('calN').textContent=f.getDate();$('calD').te
 var rango=30;
 function barras(n){rango=n;var g=$('barras'),e=$('ejes'),ds=DIAS.slice(-n),w=520/n,h='',mx=Math.max.apply(null,ds.map(function(d){return d.n}));
  ds.forEach(function(D,i){var cs=LL.filter(function(l){return l.f.getDate()===D.f.getDate()}),rec=cs.filter(function(l){return l.fuera}).length,sc=120/mx,x=i*w+(n>20?1.5:6),bw=w-(n>20?3:12),hoy=D.f.getDate()===30;
-  h+='<g class="d" data-d="'+D.f.getDate()+'"><rect class="bar" x="'+x+'" y="'+(150-D.n*sc)+'" width="'+bw+'" height="'+(D.n-rec)*sc+'" rx="2" fill="'+(hoy?'#ffad70':'#4f7bff')+'" opacity=".85"/><rect class="bar" x="'+x+'" y="'+(150-rec*sc)+'" width="'+bw+'" height="'+rec*sc+'" rx="2" fill="#5AF0D8"/><title>'+fd(D.f)+': '+D.n+' llamadas, '+rec+' recuperadas</title></g>'});
+  h+='<g class="d" data-d="'+D.f.getDate()+'"><rect class="bar" x="'+x+'" y="'+(150-D.n*sc)+'" width="'+bw+'" height="'+(D.n-rec)*sc+'" rx="2" fill="'+(hoy?'#ffad70':'#38d8e0')+'" opacity=".85"/><rect class="bar" x="'+x+'" y="'+(150-rec*sc)+'" width="'+bw+'" height="'+rec*sc+'" rx="2" fill="#5AF0D8"/><title>'+fd(D.f)+': '+D.n+' llamadas, '+rec+' recuperadas</title></g>'});
  g.innerHTML=h;var lab='';ds.forEach(function(D,i){if(n===7||i%5===0||i===n-1)lab+='<text x="'+(i*w+w/2)+'" y="166" text-anchor="middle">'+(n===7?DS[D.f.getDay()].slice(0,3):D.f.getDate())+'</text>'});e.innerHTML=lab;
  g.querySelectorAll('g.d').forEach(function(el){el.onclick=function(){var d=+el.dataset.d,f=new Date(2026,11,d);lista('Llamadas del '+fd(f),LL.filter(function(l){return l.f.getDate()===d}).length+' llamadas',LL.filter(function(l){return l.f.getDate()===d}),'ll')}})}
 document.querySelectorAll('#tabsCh button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabsCh button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');barras(+b.dataset.r)}});
@@ -795,7 +805,7 @@ function analitica(){var V=calculaValor(),vin=CITAS.filter(function(c){return c.
   {l:'Atendidas fuera de horario',v:Math.round(100*N_FUERA/N_LL)+' %',s:N_FUERA+' llamadas recuperadas',c:'antes: 0',cc:'o',f:function(){ir('llamadas','fh')}},
   {l:'Resueltas sin recepción',v:Math.round(100*(N_LL-N_TR)/N_LL)+' %',s:(N_LL-N_TR)+' de '+N_LL,c:'autonomía',f:function(){ir('llamadas')}},
   {l:'Tiempo ahorrado a recepción',v:Math.round(N_LL*DUR_MED/3600)+' h',s:N_LL+' llamadas × '+fmtDur(DUR_MED),c:'este mes',cc:'b',f:function(){ir('llamadas')}}]);
- var F=[['Llamadas atendidas',N_LL,'#4f7bff',function(){ir('llamadas')}],['Querían cita',LL.filter(function(l){return l.t==='cita'||l.t==='urg'}).length,'#35C9F0',function(){lista('Querían cita','',LL.filter(function(l){return l.t==='cita'||l.t==='urg'}),'ll')}],
+ var F=[['Llamadas atendidas',N_LL,'#38d8e0',function(){ir('llamadas')}],['Querían cita',LL.filter(function(l){return l.t==='cita'||l.t==='urg'}).length,'#35C9F0',function(){lista('Querían cita','',LL.filter(function(l){return l.t==='cita'||l.t==='urg'}),'ll')}],
   ['Cita dada por Ditbo',N_CITA,'#5AF0D8',function(){ir('llamadas','ok')}],['Vinieron a la cita',Math.round(N_CITA*.93),'#ffad70',function(){lista('Citas atendidas esta semana','',CITAS.filter(function(c){return c.est==='Atendida'}),'cita')}]];
  $('funnel').innerHTML=F.map(function(f,i){return '<div data-i="'+i+'"><span>'+f[0]+'</span><div class="t"><i style="width:'+(100*f[1]/N_LL)+'%;background:'+f[2]+'"></i></div><b>'+f[1]+'</b></div>'}).join('');
  $('funnel').querySelectorAll('[data-i]').forEach(function(el){el.onclick=F[+el.dataset.i][3]});
@@ -807,10 +817,10 @@ function analitica(){var V=calculaValor(),vin=CITAS.filter(function(c){return c.
  $('vT').onclick=function(){ir('ajustes')};
  $('vNota').textContent='Pulse cada cifra para ver el desglose. Los tratamientos son una estimación; con los datos reales de su clínica se calculan solos.';
  var C=[['Llamadas sin contestar','31 %','0 %','up'],['Pacientes que no vienen','11 %','6,8 %','up'],['Ocupación de la agenda','78 %','89 %','up'],['Espera al teléfono','2:40','0:00','up'],['Citas nuevas al mes','96',''+N_CITA,'up'],['Horas de recepción al teléfono','26 h',''+Math.round((N_TR*DUR_MED)/3600*3)+' h','up']];
- $('cmp').innerHTML='<div class="h"><span></span><span>Antes</span><span>Ahora</span><span>Cambio</span></div>'+C.map(function(c){return '<div data-go="'+(c[0].indexOf('vienen')>0?'recordatorios':c[0].indexOf('Ocup')>=0?'agenda':'llamadas')+'"><span>'+c[0]+'</span><span style="color:#5d7890">'+c[1]+'</span><span><b>'+c[2]+'</b></span><span class="up">mejor ✓</span></div>'}).join('');
+ $('cmp').innerHTML='<div class="h"><span></span><span>Antes</span><span>Ahora</span><span>Cambio</span></div>'+C.map(function(c){return '<div data-go="'+(c[0].indexOf('vienen')>0?'recordatorios':c[0].indexOf('Ocup')>=0?'agenda':'llamadas')+'"><span>'+c[0]+'</span><span style="color:#6d8a86">'+c[1]+'</span><span><b>'+c[2]+'</b></span><span class="up">mejor ✓</span></div>'}).join('');
  engancha($('cmp'));
  var pp=PROS.map(function(pr,i){return [pr.n,CITAS.filter(function(c){return c.pro===i}).length,i]}),mx=Math.max.apply(null,pp.map(function(x){return x[1]}));
- $('porPro').innerHTML=pp.map(function(x){return '<div data-pro="'+x[2]+'"><label><span>'+x[0]+' <span style="color:#5d7890">· '+PROS[x[2]].r+'</span></span><b>'+x[1]+'</b></label><div class="t"><i style="width:'+(100*x[1]/mx)+'%;background:'+['#4f7bff','#5AF0D8','#ffad70','#7b6cf0'][x[2]]+'"></i></div></div>'}).join('');
+ $('porPro').innerHTML=pp.map(function(x){return '<div data-pro="'+x[2]+'"><label><span>'+x[0]+' <span style="color:#6d8a86">· '+PROS[x[2]].r+'</span></span><b>'+x[1]+'</b></label><div class="t"><i style="width:'+(100*x[1]/mx)+'%;background:'+['#38d8e0','#5AF0D8','#ffad70','#c6f6ef'][x[2]]+'"></i></div></div>'}).join('');
  $('porPro').querySelectorAll('[data-pro]').forEach(function(el){el.onclick=function(){ir('agenda',+el.dataset.pro)}});
  var hm={};LL.forEach(function(l){var k=((l.f.getDay()+6)%7)+'_'+Math.floor(l.h/60);hm[k]=(hm[k]||[]);hm[k].push(l)});var mxh=0;for(var k in hm)mxh=Math.max(mxh,hm[k].length);
  var dd=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],h='<span></span>';for(var x=8;x<22;x++)h+='<span style="text-align:center">'+(x%2===0?x:'')+'</span>';
@@ -834,7 +844,7 @@ function llamadas(){var hoy=LL.filter(function(l){return l.f.getDate()===30});
 function pintaLl(){var q=($('q').value||'').toLowerCase();
  var a=LL.filter(function(l){if(fLl==='hoy'&&l.f.getDate()!==30)return 0;if(fLl==='ok'&&l.res[0]!=='ok')return 0;if(fLl==='tr'&&l.res[0]!=='tr')return 0;if(fLl==='fh'&&!l.fuera)return 0;if(fLl==='m'&&l.m!==filtroM)return 0;if(q&&PAC[l.p].n.toLowerCase().indexOf(q)<0)return 0;return 1});
  $('nLl').textContent=a.length+' llamadas';
- $('tLl').innerHTML=a.slice(0,60).map(function(l){return '<tr class="cl'+(l.id===selLl?' sel':'')+'" data-i="'+l.id+'"><td style="white-space:nowrap">'+l.f.getDate()+' '+MS[l.f.getMonth()]+' · '+hh(l.h)+(l.fuera?' <span style="color:#ffad70" title="Fuera de horario">●</span>':'')+'</td><td>'+PAC[l.p].n+'</td><td>'+l.m+'</td><td>'+fmtDur(l.dur)+'</td><td><span class="st '+l.res[0]+'">'+l.res[1]+'</span></td></tr>'}).join('')||'<tr><td colspan="5" style="color:#5d7890">Sin llamadas con ese filtro</td></tr>';
+ $('tLl').innerHTML=a.slice(0,60).map(function(l){return '<tr class="cl'+(l.id===selLl?' sel':'')+'" data-i="'+l.id+'"><td style="white-space:nowrap">'+l.f.getDate()+' '+MS[l.f.getMonth()]+' · '+hh(l.h)+(l.fuera?' <span style="color:#ffad70" title="Fuera de horario">●</span>':'')+'</td><td>'+PAC[l.p].n+'</td><td>'+l.m+'</td><td>'+fmtDur(l.dur)+'</td><td><span class="st '+l.res[0]+'">'+l.res[1]+'</span></td></tr>'}).join('')||'<tr><td colspan="5" style="color:#6d8a86">Sin llamadas con ese filtro</td></tr>';
  $('tLl').querySelectorAll('tr.cl').forEach(function(tr){tr.onclick=function(){selLl=+tr.dataset.i;muestraLl(selLl);$('tLl').querySelectorAll('tr').forEach(function(x){x.classList.toggle('sel',x===tr)})}});
  if(a.length&&!a.some(function(l){return l.id===selLl}))selLl=a[0].id;muestraLl(selLl)}
 function muestraLl(id){parar();var l=LL[id];$('dLl').innerHTML=detLl(l);player($('dLl'),l);engancha($('dLl'))}
@@ -850,7 +860,7 @@ function agenda(){var sem=CITAS,lib=0;
   {l:'Sin confirmar (mañana y sábado)',v:CITAS.filter(function(c){return c.est==='Sin respuesta'}).length,s:'recordatorio enviado',c:'revisar',cc:'o',f:function(){ir('recordatorios')}}]);
  $('fAg').innerHTML='<button data-p="" class="'+(fPro<0?'on':'')+'">Todo el equipo</button>'+PROS.map(function(p,i){return '<button data-p="'+i+'" class="'+(fPro===i?'on':'')+'">'+p.n+'</button>'}).join('');
  $('fAg').querySelectorAll('button').forEach(function(b){b.onclick=function(){filtraAg(b.dataset.p)}});
- $('legAg').innerHTML=PROS.map(function(p,i){return '<span><i style="background:'+['#4f7bff','#5AF0D8','#ffad70','#7b6cf0'][i]+'"></i>'+p.n.split(' ').slice(-1)[0]+'</span>'}).join('');
+ $('legAg').innerHTML=PROS.map(function(p,i){return '<span><i style="background:'+['#38d8e0','#5AF0D8','#ffad70','#c6f6ef'][i]+'"></i>'+p.n.split(' ').slice(-1)[0]+'</span>'}).join('');
  pintaAg()}
 function pintaAg(){$('fAg').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(b.dataset.p===''?-1:+b.dataset.p)===fPro)});
  var H0=9*60,H1=20*60,PX=64/60,h='<div></div>'+SEM.map(function(d,i){var n=CITAS.filter(function(c){return c.dia===i}).length;return '<div class="dh'+(i===2?' hoy':'')+'" data-dd="'+i+'">'+DS[d.getDay()].slice(0,3)+' '+d.getDate()+'<small>'+(d.getDate()===1?'festivo':n+' citas')+'</small></div>'}).join('');
@@ -869,7 +879,7 @@ function pintaDia(){var f=SEM[diaSel],a=CITAS.filter(function(c){return c.dia===
  $('dTit').textContent='Citas del '+fd(f)+' · '+(f.getDate()===1?'festivo':a.length+' citas');
  $('dSel').innerHTML=SEM.map(function(d,i){return '<button data-i="'+i+'" class="'+(i===diaSel?'on':'')+'">'+DS[d.getDay()].slice(0,3)+' '+d.getDate()+'</button>'}).join('');
  $('dSel').querySelectorAll('button').forEach(function(b){b.onclick=function(){diaSel=+b.dataset.i;pintaDia()}});
- $('tDia').innerHTML=a.map(function(c){var p=PAC[c.p];return '<tr class="cl" data-cita="'+c.id+'"><td style="white-space:nowrap">'+hh(c.ini)+' – '+hh(c.ini+c.dur)+'</td><td><div style="display:flex;align-items:center;gap:8px">'+av(p.n,24)+p.n+'</div></td><td>'+c.tx+'</td><td style="white-space:nowrap">'+PROS[c.pro].n+'</td><td><span class="src '+c.src+'" style="padding:2px 7px;border-radius:99px;font:600 9.5px Inter">'+({d:'Ditbo',r:'Recepción',w:'Web'})[c.src]+'</span></td><td><span class="st '+(c.est==='Atendida'||c.est==='Confirmada'?'ok':c.est==='No vino'?'pe':'tr')+'">'+c.est+'</span></td></tr>'}).join('')||'<tr><td colspan="6" style="color:#5d7890">Festivo: la clínica está cerrada. La asistente informa del horario y da cita para el sábado 2.</td></tr>';
+ $('tDia').innerHTML=a.map(function(c){var p=PAC[c.p];return '<tr class="cl" data-cita="'+c.id+'"><td style="white-space:nowrap">'+hh(c.ini)+' – '+hh(c.ini+c.dur)+'</td><td><div style="display:flex;align-items:center;gap:8px">'+av(p.n,24)+p.n+'</div></td><td>'+c.tx+'</td><td style="white-space:nowrap">'+PROS[c.pro].n+'</td><td><span class="src '+c.src+'" style="padding:2px 7px;border-radius:99px;font:600 9.5px Inter">'+({d:'Ditbo',r:'Recepción',w:'Web'})[c.src]+'</span></td><td><span class="st '+(c.est==='Atendida'||c.est==='Confirmada'?'ok':c.est==='No vino'?'pe':'tr')+'">'+c.est+'</span></td></tr>'}).join('')||'<tr><td colspan="6" style="color:#6d8a86">Festivo: la clínica está cerrada. La asistente informa del horario y da cita para el sábado 2.</td></tr>';
  engancha($('tDia'))}
 /* ================= PACIENTES ================= */
 function pacientes(){var conCita=PAC.filter(function(p){return p.citas.length}).length;
@@ -880,7 +890,7 @@ function pacientes(){var conCita=PAC.filter(function(p){return p.citas.length}).
  pintaPa()}
 function pintaPa(){var q=($('q').value||'').toLowerCase(),a=PAC.filter(function(p){return !q||p.n.toLowerCase().indexOf(q)>=0});$('nPa').textContent=a.length+' pacientes';
  $('tPa').innerHTML=a.map(function(p){var nx=p.citas.map(function(x){return CITAS[x]}).filter(function(c){return c.dia>2||(c.dia===2&&c.ini>AHORA)})[0],dorm=DORM.some(function(d){return d.p===p.id});
-  return '<tr class="cl" data-pac="'+p.id+'"><td><div style="display:flex;align-items:center;gap:8px">'+av(p.n,26)+p.n+'</div></td><td>'+p.tel+'</td><td>'+p.ult.getDate()+' '+MS[p.ult.getMonth()]+' '+p.ult.getFullYear()+'</td><td>'+(nx?fd(citaFecha(nx))+' · '+hh(nx.ini):'<span style="color:#5d7890">—</span>')+'</td><td>'+(p.nuevo?'<span class="st in">Nuevo</span>':dorm?'<span class="st tr">Dormido</span>':'<span class="st ok">Activo</span>')+'</td></tr>'}).join('')||'<tr><td colspan="5" style="color:#5d7890">Ningún paciente con ese nombre</td></tr>';
+  return '<tr class="cl" data-pac="'+p.id+'"><td><div style="display:flex;align-items:center;gap:8px">'+av(p.n,26)+p.n+'</div></td><td>'+p.tel+'</td><td>'+p.ult.getDate()+' '+MS[p.ult.getMonth()]+' '+p.ult.getFullYear()+'</td><td>'+(nx?fd(citaFecha(nx))+' · '+hh(nx.ini):'<span style="color:#6d8a86">—</span>')+'</td><td>'+(p.nuevo?'<span class="st in">Nuevo</span>':dorm?'<span class="st tr">Dormido</span>':'<span class="st ok">Activo</span>')+'</td></tr>'}).join('')||'<tr><td colspan="5" style="color:#6d8a86">Ningún paciente con ese nombre</td></tr>';
  engancha($('tPa'))}
 
 /* ================= MENSAJES ================= */
@@ -890,12 +900,12 @@ function mensajes(){kpis('kpMs',[{l:'Mensajes este mes',v:184,s:'WhatsApp 61 % �
 function pintaMs(){var C=['Todos','Sin leer','WhatsApp','Instagram','Email','Facebook','SMS'];
  $('fMs').innerHTML=C.map(function(c){return '<button class="'+(fMs===c?'on':'')+'">'+c+'</button>'}).join('');$('fMs').querySelectorAll('button').forEach(function(b){b.onclick=function(){fMs=b.textContent;pintaMs()}});
  var a=MSG.map(function(m,i){m.i=i;return m}).filter(function(m){return fMs==='Todos'||(fMs==='Sin leer'?m.nu:m.ch===fMs)});
- $('inbox').innerHTML=a.map(function(m){var p=PAC[m.p];return '<div class="msg'+(m.nu?' nu':'')+(m.i===selMs?' sel':'')+'" data-i="'+m.i+'">'+av(p.n,32)+'<div style="min-width:0"><b>'+p.n+'</b><p>'+(m.hilo.length?m.hilo[m.hilo.length-1]:m.t)+'</p></div><span class="ch2">'+m.ch+'<br>'+m.h+'</span></div>'}).join('')||'<p style="color:#5d7890">Nada por aquí.</p>';
+ $('inbox').innerHTML=a.map(function(m){var p=PAC[m.p];return '<div class="msg'+(m.nu?' nu':'')+(m.i===selMs?' sel':'')+'" data-i="'+m.i+'">'+av(p.n,32)+'<div style="min-width:0"><b>'+p.n+'</b><p>'+(m.hilo.length?m.hilo[m.hilo.length-1]:m.t)+'</p></div><span class="ch2">'+m.ch+'<br>'+m.h+'</span></div>'}).join('')||'<p style="color:#6d8a86">Nada por aquí.</p>';
  $('inbox').querySelectorAll('.msg').forEach(function(el){el.onclick=function(){selMs=+el.dataset.i;abreMs(selMs)}});abreMs(selMs,1)}
 function abreMs(i,silent){var m=MSG[i],p=PAC[m.p];if(!silent&&m.nu){m.nu=0;var n=MSG.filter(function(x){return x.nu}).length;$('nmsg').textContent=n;$('nmsg').style.display=n?'':'none';if($('kNu'))$('kNu').textContent=n;pintaMs();return}
  $('inbox').querySelectorAll('.msg').forEach(function(el){el.classList.toggle('sel',+el.dataset.i===i)});
  $('dMsg').innerHTML='<div class="ch"><div><h3>'+p.n+'</h3><small>'+m.ch+' · '+p.tel+'</small></div><button class="btn" data-pac="'+p.id+'">Ficha</button></div><div class="conv"><div class="bub"><small>'+p.n.split(' ')[0]+'</small>'+m.t+'</div>'+m.hilo.map(function(t){return '<div class="bub me"><small>Clínica</small>'+t+'</div>'}).join('')+'</div>'+
-  '<p style="font-size:11px;color:#5d7890;margin:12px 0 4px">Respuesta sugerida por Ditbo</p><div class="reply"><input id="rIn" value="'+m.sug.replace(/"/g,'&quot;')+'"><button class="btn pri" id="rGo">Enviar</button></div><div style="margin-top:8px"><button class="btn" onclick="toast(\'Pasado a recepción (demo)\')">Pasar a recepción</button></div>';
+  '<p style="font-size:11px;color:#6d8a86;margin:12px 0 4px">Respuesta sugerida por Ditbo</p><div class="reply"><input id="rIn" value="'+m.sug.replace(/"/g,'&quot;')+'"><button class="btn pri" id="rGo">Enviar</button></div><div style="margin-top:8px"><button class="btn" onclick="toast(\'Pasado a recepción (demo)\')">Pasar a recepción</button></div>';
  engancha($('dMsg'));$('rGo').onclick=function(){var v=$('rIn').value.trim();if(!v)return;m.hilo.push(v);toast('Respuesta enviada (demo)');pintaMs()}}
 
 /* ================= RECORDATORIOS ================= */
@@ -906,20 +916,20 @@ function recordatorios(){var all=CITAS.filter(function(c){return c.dia>=3}),conf
  $('fRc').innerHTML=[[3,'Jueves 31'],[5,'Sábado 2']].map(function(x){return '<button data-d="'+x[0]+'" class="'+(dRc===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
  $('fRc').querySelectorAll('button').forEach(function(b){b.onclick=function(){dRc=+b.dataset.d;recordatorios()}});pintaRc()}
 function pintaRc(est){var a=CITAS.filter(function(c){return c.dia===dRc&&(!est||c.est===est)});$('tRcT').textContent='Recordatorios · '+fd(SEM[dRc])+(est?' · '+est:'');
- $('tRec').innerHTML=a.map(function(c){var p=PAC[c.p];return '<tr class="cl" data-cita="'+c.id+'"><td>'+hh(c.ini)+'</td><td>'+p.n+'</td><td>'+c.tx+'</td><td>'+fd(SEM[c.dia-1]||SEM[2])+' · 10:00</td><td><span class="st '+(c.est==='Confirmada'?'ok':'pe')+'">'+c.est+'</span></td><td>'+(c.est!=='Confirmada'?'<button class="btn rs" data-id="'+c.id+'">Reenviar</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6" style="color:#5d7890">Todo confirmado.</td></tr>';
+ $('tRec').innerHTML=a.map(function(c){var p=PAC[c.p];return '<tr class="cl" data-cita="'+c.id+'"><td>'+hh(c.ini)+'</td><td>'+p.n+'</td><td>'+c.tx+'</td><td>'+fd(SEM[c.dia-1]||SEM[2])+' · 10:00</td><td><span class="st '+(c.est==='Confirmada'?'ok':'pe')+'">'+c.est+'</span></td><td>'+(c.est!=='Confirmada'?'<button class="btn rs" data-id="'+c.id+'">Reenviar</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6" style="color:#6d8a86">Todo confirmado.</td></tr>';
  engancha($('tRec'));$('tRec').querySelectorAll('.rs').forEach(function(b){b.onclick=function(e){e.stopPropagation();b.textContent='Reenviado ✓';b.disabled=true;toast('Recordatorio reenviado (demo)')}})}
 
 /* ================= REACTIVACIÓN ================= */
 function reactivacion(){var v=DORM.reduce(function(a,d){return a+(P[d.k]||0)},0),env=DORM.filter(function(d){return d.est!=='Sin contactar'}).length;
  kpis('kpRe',[{l:'Pacientes dormidos',v:DORM.length,s:'más de 6 meses sin venir',c:'oportunidad',cc:'o',f:function(){lista('Pacientes dormidos','',DORM.map(function(d){return PAC[d.p]}),'pac')}},{l:'Contactados',v:'<span id="kEnv">'+env+'</span>',s:'campaña por WhatsApp',c:'este mes',f:function(){toast('Pacientes a los que ya se ha escrito')}},
   {l:'Vuelven a pedir cita',v:'23 %',s:'media de campañas anteriores',c:'tasa',cc:'b',f:function(){toast('Porcentaje que reserva tras el mensaje')}},{l:'Valor potencial',v:'≈ '+eur(v),s:'si todos volvieran',c:'aprox.',cc:'o',hi:1,f:function(){ir('ajustes')}}]);
- $('tRea').innerHTML=DORM.map(function(d,i){var p=PAC[d.p];return '<tr><td><input type="checkbox" class="cr" data-i="'+i+'" '+(d.est==='Sin contactar'?'checked':'')+' style="accent-color:#ffad70"></td><td><a data-pac="'+p.id+'" style="cursor:pointer;color:#eef4fb;text-decoration:underline;text-decoration-color:rgba(255,255,255,.2)">'+p.n+'</a></td><td>'+p.ult.getDate()+' '+MS[p.ult.getMonth()]+' '+p.ult.getFullYear()+'</td><td>'+nomTr(d.k)+'</td><td>'+eur(P[d.k])+'</td><td><span class="st '+(d.est==='Sin contactar'?'pe':'ok')+'">'+d.est+'</span></td></tr>'}).join('');engancha($('tRea'))}
+ $('tRea').innerHTML=DORM.map(function(d,i){var p=PAC[d.p];return '<tr><td><input type="checkbox" class="cr" data-i="'+i+'" '+(d.est==='Sin contactar'?'checked':'')+' style="accent-color:#ffad70"></td><td><a data-pac="'+p.id+'" style="cursor:pointer;color:#eef6f3;text-decoration:underline;text-decoration-color:rgba(255,255,255,.2)">'+p.n+'</a></td><td>'+p.ult.getDate()+' '+MS[p.ult.getMonth()]+' '+p.ult.getFullYear()+'</td><td>'+nomTr(d.k)+'</td><td>'+eur(P[d.k])+'</td><td><span class="st '+(d.est==='Sin contactar'?'pe':'ok')+'">'+d.est+'</span></td></tr>'}).join('');engancha($('tRea'))}
 $('chAll').onchange=function(){var c=this.checked;document.querySelectorAll('.cr').forEach(function(x){x.checked=c})};
 $('bCamp').onclick=function(){var n=0;document.querySelectorAll('.cr').forEach(function(x){if(x.checked){DORM[+x.dataset.i].est='Mensaje enviado';n++}});toast(n?'Campaña enviada a '+n+' pacientes (demo)':'Seleccione al menos un paciente');reactivacion()};
 
 /* ================= AJUSTES ================= */
 function ajustes(){kpis('kpAj',[{l:'Horas de atención',v:'24/7',s:'la asistente nunca cierra',c:'activa',f:function(){toast('Atiende también fuera de horario')}},{l:'Minutos de voz usados',v:'583 / 600',s:'plan Pro · se renueva el 1',c:'97 %',cc:'o',f:function(){toast('Al superarlos no se corta: 0,22 €/min')}},{l:'Equipo',v:PROS.length,s:'profesionales con agenda',c:'agenda',cc:'b',f:function(){ir('agenda')}}]);
- $('tPre').innerHTML=PRECIOS_BASE.map(function(r){return '<tr><td>'+r[1]+'</td><td style="color:#9db4c8">'+r[2]+'</td><td><input type="number" min="0" data-k="'+r[0]+'" value="'+P[r[0]]+'"></td></tr>'}).join('');
+ $('tPre').innerHTML=PRECIOS_BASE.map(function(r){return '<tr><td>'+r[1]+'</td><td style="color:#a9c4c0">'+r[2]+'</td><td><input type="number" min="0" data-k="'+r[0]+'" value="'+P[r[0]]+'"></td></tr>'}).join('');
  $('tPre').querySelectorAll('input').forEach(function(i){i.oninput=function(){P[i.dataset.k]=+i.value||0;try{localStorage.setItem('ditbo_precios',JSON.stringify(P))}catch(e){}refresca()}});
  $('equipo').innerHTML=PROS.map(function(p,i){return '<div data-pro="'+i+'">'+av(p.n)+'<div><b>'+p.n+'</b><span>'+p.r+' · '+p.gab+'</span></div><div class="r">'+CITAS.filter(function(c){return c.pro===i}).length+' citas →</div></div>'}).join('');
  $('equipo').querySelectorAll('[data-pro]').forEach(function(el){el.onclick=function(){ir('agenda',+el.dataset.pro)}})}
@@ -934,7 +944,7 @@ document.querySelectorAll('[data-go]').forEach(function(b){if(!b.onclick)b.oncli
 window.addEventListener('load',function(){setTimeout(function(){$('intro').classList.add('fuera');$('app').classList.add('vis');setTimeout(rueda,350)},900)});
 window.addEventListener('load',function(){if(location.hash&&TIT[location.hash.slice(1)])setTimeout(function(){ir(location.hash.slice(1))},1500)});window.addEventListener('hashchange',function(){if(TIT[location.hash.slice(1)])ir(location.hash.slice(1))});
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ir||!TIT[e.data.ir])return;ir(e.data.ir)});
-function ponerTema(t){return;var h=document.getElementById('tema-claro');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=(t==='oscuro'?'#03070d':'#e9e3df')}
+function ponerTema(t){return;var h=document.getElementById('tema-claro');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=(t==='oscuro'?'#050807':'#e9e3df')}
 window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.tema)ponerTema(e.data.tema)});
 window.addEventListener('storage',function(e){if(e.key==='ditbo-tema')ponerTema(e.newValue)});
 </script>
