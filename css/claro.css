@@ -6,13 +6,15 @@
   --papel: #e7e0dc;
   --papel-2: #efe9e5;
   --pared: #c3b5b1;
-  --tinta: #121816;
-  --tinta-2: rgba(18, 24, 22, .72);
-  --tinta-3: rgba(18, 24, 22, .52);
+  --pl-bg: #c3b5b1;
+  --pl-ink: #07131f;
+  --tinta: #07131f;
+  --tinta-2: rgba(7, 19, 31, .74);
+  --tinta-3: rgba(7, 19, 31, .52);
   --raya: rgba(18, 24, 22, .1);
   --tarjeta: rgba(255, 255, 255, .58);
   --tarjeta-borde: rgba(255, 255, 255, .85);
-  --aqua-tinta: #0a7a6d;
+  --aqua-tinta: #0b8f9c;
   --sombra-suave: 0 24px 60px -30px rgba(60, 40, 30, .35), 0 2px 6px rgba(60, 40, 30, .05);
 }
 
@@ -117,58 +119,6 @@ html body .marquesina { color: var(--tinta-2) !important; }
 
 html body #contacto .cta-signal { background: none !important; }
 
-/* ── Televisor de Cristina en pequeño (pasos y guía) ──
-   Mismas proporciones que el de la portada (cristina3d.js: TV/PANEL/PANTALLA). */
-.mtv { position: relative; display: block; aspect-ratio: 603 / 520; border-radius: 9% / 10%;
-  background: linear-gradient(150deg, #e1dbd6 0%, #aaa39e 24%, #7f7873 46%, #b5aea9 63%, #6d6762 84%, #9c9590 100%);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 6px rgba(0,0,0,.3), 0 18px 40px -18px rgba(50,30,25,.55); }
-.mtv-panel { position: absolute; left: 6.5%; right: 6.5%; top: 7.1%; bottom: 7.3%; border-radius: 7% / 8%; background: linear-gradient(180deg, #1b1d1d, #0b0c0c); }
-.mtv-led { position: absolute; left: 50.7%; top: 88.6%; width: 3%; aspect-ratio: 2.2; translate: -50% -50%; border-radius: 50%; background: #2f74ff; box-shadow: 0 0 5px 1px rgba(47,116,255,.7); }
-.mtv-pant { position: absolute; left: 10.2%; right: 8.6%; top: 10.1%; bottom: 15.8%; border-radius: 6% / 8%; overflow: hidden; display: grid; place-items: center;
-  background: radial-gradient(120% 90% at 50% 45%, #15231f 0%, #070b0b 72%); }
-.mtv-pant::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px), radial-gradient(120% 100% at 25% 5%, rgba(255,255,255,.1), transparent 45%); pointer-events: none; }
-.mtv-pant svg { width: 62%; height: 62%; fill: none; stroke: #5af0d8; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(90,240,216,.55)); }
-.mtv-pant .mtv-f { fill: #5af0d8; stroke: none; } .mtv-pant .mtv-f2 { fill: #fff; stroke: none; } .mtv-pant .mtv-f-or { fill: #ffad70; stroke: none; }
-.mtv-pant .mtv-ac { stroke: #ffad70; }
-
-/* ── Cómo funciona ── */
-.como-section { max-width: 1240px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) 20px clamp(3rem, 6vw, 5rem); }
-.como-pasos { list-style: none; margin: clamp(2rem, 4vw, 3.2rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 26px); counter-reset: paso; position: relative; }
-.como-pasos::before { content: ""; position: absolute; left: 12%; right: 12%; top: clamp(70px, 7.2vw, 100px); height: 2px; background: repeating-linear-gradient(90deg, rgba(18,24,22,.22) 0 8px, transparent 8px 16px); z-index: 0; }
-.como-pasos li { position: relative; z-index: 1; padding: 22px 20px 24px; border-radius: 22px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 24px 60px -30px rgba(60,40,30,.35); text-align: left; }
-.como-pasos .mtv { width: min(72%, 190px); margin: 0 auto 18px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.como-pasos li:hover .mtv { transform: translateY(-4px) rotate(-1.5deg); }
-.como-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #121816; color: #fff !important; font: 700 .8rem Inter, system-ui, sans-serif; }
-.como-pasos h3 { margin: 12px 0 6px; font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.25; letter-spacing: -.01em; }
-.como-pasos p { margin: 0; font-size: .95rem; line-height: 1.55; }
-.como-marcha { margin-top: clamp(1.6rem, 3vw, 2.4rem); padding: clamp(20px, 3vw, 30px); border-radius: 22px; background: #121816; color: #eef4f1; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 34px; align-items: center; }
-.como-marcha h3 { margin: 0; color: #fff !important; font-size: 1.1rem; white-space: nowrap; }
-.como-marcha ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: m; }
-.como-marcha li { counter-increment: m; padding-left: 34px; position: relative; }
-.como-marcha li::before { content: counter(m); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #5af0d8; color: #04110f; font: 700 .75rem Inter, system-ui, sans-serif; }
-.como-marcha li b { display: block; color: #fff !important; font-size: .95rem; }
-.como-marcha li span { color: rgba(238,244,241,.7) !important; font-size: .86rem; line-height: 1.45; }
-.como-gratis { margin: 0; color: #ffad70 !important; font-weight: 700; font-size: .9rem; white-space: nowrap; }
-@media (max-width: 980px) { .como-pasos { grid-template-columns: repeat(2, 1fr); } .como-pasos::before { display: none; } .como-marcha { grid-template-columns: 1fr; } .como-marcha ol { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .como-pasos { grid-template-columns: 1fr; } .como-pasos li { display: grid; grid-template-columns: 96px 1fr; gap: 4px 16px; align-items: start; } .como-pasos .mtv { width: 96px; margin: 0; grid-row: 1 / span 3; } .como-pasos h3 { margin-top: 4px; } }
-
-/* ── Cristina guía: se queda en una esquina al salir de la portada ── */
-.guia { position: fixed; z-index: 900; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: flex-end; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer;
-  opacity: 0; translate: 0 24px; scale: .8; pointer-events: none; transition: opacity .45s ease, translate .6s cubic-bezier(.2,.8,.2,1), scale .6s cubic-bezier(.2,.8,.2,1); }
-.guia.on { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
-.guia-tv { width: 92px; animation: guiaFlota 5s ease-in-out infinite; }
-.guia:hover .guia-tv { animation-play-state: paused; transform: translateY(-3px) rotate(-3deg); }
-.guia-bocadillo { max-width: 230px; margin-bottom: 26px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #121816; color: #eef4f1; font: 500 .84rem/1.4 Inter, system-ui, sans-serif; text-align: left; box-shadow: 0 16px 40px -16px rgba(0,0,0,.5);
-  opacity: 0; translate: 8px 0; transition: opacity .35s ease, translate .35s ease; }
-.guia.habla .guia-bocadillo { opacity: 1; translate: 0 0; }
-.guia-tv .mtv-pant svg { width: 70%; height: 70%; transition: opacity .25s ease, scale .25s ease; }
-.guia-tv .mtv-pant.cambia svg { opacity: 0; scale: .7; }
-.guia-tv .mtv-pant .sonar { transform-origin: 24px 24px; animation: guiaSuena .5s ease-in-out infinite alternate; }
-@keyframes guiaFlota { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(1deg); } }
-@keyframes guiaSuena { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-@media (max-width: 760px) { .guia-tv { width: 66px; } .guia-bocadillo { max-width: 190px; font-size: .78rem; margin-bottom: 18px; } }
-@media (prefers-reduced-motion: reduce) { .guia-tv, .guia-tv .mtv-pant .sonar { animation: none; } }
-
 /* Las reglas generales de texto llevan el peso de un id (:not(#inicio)): aquí, con id. */
 html body #como .como-n { color: #fff !important; }
 html body #como .como-marcha h3, html body #como .como-marcha li b { color: #fff !important; }
@@ -184,3 +134,56 @@ html body #flujo .story-radar::before, html body #flujo .story-radar::after { op
 html body #flujo #story-phone { box-shadow: 0 60px 120px -50px rgba(40, 25, 20, .55), 0 0 0 1px rgba(255, 255, 255, .06) inset !important; }
 html body #como.como-section .como-marcha ol li span { color: rgba(238, 244, 241, .72) !important; }
 html body #como.como-section .como-marcha ol li b { color: #fff !important; }
+
+
+/* ── Paleta de AItomat con más vida: marino + aqua/cian + melocotón ── */
+:root { --aq: #5af0d8; --cy: #38d8e0; --cy-2: #35c9f0; --melo: #ffad70; }
+main > section:not(#inicio) .eyebrow { display: inline-flex; align-items: center; gap: .55em; padding: .45em .95em; border-radius: 999px; background: linear-gradient(120deg, rgba(90,240,216,.28), rgba(56,216,224,.22)); border: 1px solid rgba(56,216,224,.45); }
+html body main > section:not(#inicio) .eyebrow, html body main > section:not(#inicio) .eyebrow * { color: var(--tinta) !important; }
+html body main > section:not(#inicio) .eyebrow span { background: var(--cy) !important; box-shadow: 0 0 10px var(--aq); }
+html body main > section:not(#inicio) h2 .b-ai, html body .site-footer .b-ai { color: #11b8a5 !important; -webkit-text-fill-color: #11b8a5; }
+/* Tarjetas: elevan y se encienden en aqua al pasar el ratón */
+html body :is(.como-pasos li, article.plan, .faq-item, .trust-faq details) { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+html body :is(.como-pasos li, article.plan):hover { transform: translateY(-6px); box-shadow: 0 34px 70px -34px rgba(7,19,31,.45), 0 0 0 2px rgba(90,240,216,.7) !important; }
+html body :is(.faq-item, .trust-faq details):hover { box-shadow: 0 0 0 2px rgba(90,240,216,.55), var(--sombra-suave) !important; }
+html body #como .como-n { background: linear-gradient(120deg, var(--aq), var(--cy)) !important; color: var(--tinta) !important; box-shadow: 0 6px 16px -6px rgba(56,216,224,.9); }
+html body #como .como-marcha { background: linear-gradient(125deg, #07131f, #0d2438 60%, #0b2a3a) !important; box-shadow: 0 30px 70px -30px rgba(7,19,31,.6), inset 0 0 0 1px rgba(90,240,216,.18); }
+html body #como .como-marcha li::before { background: linear-gradient(120deg, var(--aq), var(--cy)); }
+/* Botones de acción en aqua */
+html body .lead-form button[type="submit"], html body .plan .btn-plan, html body .como-cta { background: linear-gradient(120deg, var(--aq), var(--cy)) !important; color: var(--tinta) !important; box-shadow: 0 12px 28px -10px rgba(56,216,224,.85) !important; }
+html body .panel-roles button.on { background: linear-gradient(120deg, var(--aq), var(--cy)) !important; color: var(--tinta) !important; border-color: transparent !important; box-shadow: 0 8px 20px -8px rgba(56,216,224,.9); }
+html body .panel-roles button:hover { box-shadow: 0 0 0 2px rgba(90,240,216,.6); }
+/* Precio destacado con melocotón */
+html body article.plan.plan--destacado { box-shadow: 0 34px 70px -34px rgba(255,140,70,.55), 0 0 0 2px rgba(255,173,112,.7) !important; }
+/* Guía: bocadillo marino con borde aqua */
+.guia-bocadillo { background: #07131f; box-shadow: 0 16px 40px -16px rgba(7,19,31,.6), 0 0 0 1px rgba(90,240,216,.35); }
+
+/* Marcas de programas: legibles sobre claro (venían en blanco) */
+html body .marquesina .marquesina-nombre { color: var(--tinta) !important; opacity: .78 !important; font-weight: 700; }
+html body .marquesina img { filter: brightness(0) saturate(100%) !important; opacity: .72 !important; }
+html body .marquesina li { opacity: 1 !important; }
+html body .marquesina li:hover img, html body .marquesina li:hover .marquesina-nombre { opacity: 1 !important; }
+
+/* ── Precios con carácter: PRO en aqua→cian, el resto en blanco con contraste ── */
+html body #precio .pricing-shell { background: linear-gradient(160deg, rgba(255,255,255,.7), rgba(255,255,255,.45)) !important; }
+html body #precio article.plan { background: #fff !important; border: 1px solid rgba(7,19,31,.08) !important; box-shadow: 0 30px 60px -36px rgba(7,19,31,.4) !important; }
+html body #precio article.plan .plan-precio, html body #precio article.plan .plan-precio * { color: var(--tinta) !important; }
+html body #precio .plan-lista li::before { border-color: #11b8a5 !important; }
+html body #precio .plan-btn.secondary-btn { background: var(--tinta) !important; color: #5af0d8 !important; border: 0 !important; box-shadow: 0 12px 26px -12px rgba(7,19,31,.7) !important; }
+html body #precio .plan-btn.secondary-btn:hover { background: #0d2438 !important; transform: translateY(-2px); }
+html body #precio .plan-btn { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s; }
+html body #precio .plan-nombre { letter-spacing: .14em; }
+/* El destacado: degradado de marca, texto marino */
+html body #precio article.plan.plan--destacado { background: linear-gradient(160deg, #5af0d8 0%, #38d8e0 55%, #35c9f0 100%) !important; border: 0 !important;
+  box-shadow: 0 40px 80px -34px rgba(14,159,176,.8), 0 0 0 1px rgba(255,255,255,.6) inset !important; transform: translateY(-10px); }
+html body #precio article.plan.plan--destacado:hover { transform: translateY(-16px); }
+html body #precio article.plan.plan--destacado :is(p, li, span, b, strong, small, h3, em, div):not(.plan-pegatina *) { color: #07131f !important; }
+html body #precio article.plan.plan--destacado .plan-lista li::before { border-color: #07131f !important; }
+html body #precio article.plan.plan--destacado .plan-sello, html body #precio article.plan.plan--destacado .plan-clave { background: rgba(255,255,255,.55) !important; border-color: rgba(255,255,255,.8) !important; }
+html body #precio article.plan.plan--destacado .plan-btn { background: #07131f !important; color: #5af0d8 !important; box-shadow: 0 14px 30px -12px rgba(7,19,31,.75) !important; }
+html body #precio article.plan.plan--destacado .plan-btn:hover { transform: translateY(-2px); }
+html body #precio :is(.planes-detalle, .plan-detalle) summary { color: var(--tinta) !important; }
+
+/* Piezas en claro */
+html body .como-pasos li { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.9); box-shadow: 0 24px 60px -30px rgba(60,40,30,.35); }
+html body .como-pasos::before { background: repeating-linear-gradient(90deg, rgba(7,19,31,.22) 0 8px, transparent 8px 16px); }

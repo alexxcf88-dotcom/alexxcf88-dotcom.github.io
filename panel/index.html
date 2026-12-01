@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panel de la clínica · ditbo</title>
 <link rel="manifest" href="/panel/manifest.webmanifest">
-<meta name="theme-color" content="#03070d">
+<meta name="theme-color" content="#e9e3df">
 <meta name="application-name" content="ditbo">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ditbo">
@@ -260,7 +260,61 @@ tr.cl{cursor:pointer} tr.cl:hover td{background:rgba(255,255,255,.035)} tr.sel t
 @media (max-width:760px){.r1,.r3,.two{grid-template-columns:1fr}.acc{grid-template-columns:1fr 1fr}.ring{display:none}.form,.val{grid-template-columns:1fr}.kp.k3{grid-template-columns:1fr}.cmp>div{grid-template-columns:1fr 54px 54px 54px;font-size:11px}}
 @media (max-width:460px){.shell{padding:10px}.acc{grid-template-columns:1fr}.k b{font-size:20px}.k svg.spk{display:none}.hst div{padding:4px 9px}.funnel span{width:105px}.meta{grid-template-columns:1fr}}
 @media print{#intro,#caj,#velo,.side{display:none}}
+
+/* Cambio de vista suave: la nueva entra deslizando y apareciendo; botones con transición. */
+.view.on{animation:vistaEntra .42s cubic-bezier(.2,.8,.2,1) both}
+.view.on>*{animation:vistaEntra .5s cubic-bezier(.2,.8,.2,1) both}
+.view.on>*:nth-child(2){animation-delay:.04s}.view.on>*:nth-child(3){animation-delay:.08s}.view.on>*:nth-child(4){animation-delay:.12s}.view.on>*:nth-child(5){animation-delay:.16s}
+@keyframes vistaEntra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.side a,.btn,.tabs button,.filt button,.tap,.k{transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.side a:active,.btn:active,.tabs button:active,.filt button:active{transform:scale(.97)}
+#tit{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.view.on,.view.on>*{animation:none}}
 </style>
+<style id="tema-claro">
+/* ── Tema claro con la paleta de AItomat: marino, aqua, cian y melocotón ── */
+:root{--bg:#e9e3df;--bg2:#f1ece8;--text:#07131f;--t2:rgba(7,19,31,.72);--t3:rgba(7,19,31,.5);
+  --glass:rgba(255,255,255,.66);--glass-2:rgba(255,255,255,.88);--line:rgba(7,19,31,.09);--aq:#11b8a5;--aq2:#0e9fb0;--blue:#07131f;--blue2:#0d2438;--orange:#ff9d5c;--orange2:#ff8a4c}
+body{background:radial-gradient(45% 40% at 8% 4%,rgba(90,240,216,.18),transparent 70%),radial-gradient(40% 40% at 96% 30%,rgba(56,216,224,.14),transparent 70%),radial-gradient(40% 40% at 70% 104%,rgba(255,173,112,.14),transparent 70%),linear-gradient(170deg,#eee8e4,#e4ddd8)!important;background-attachment:fixed}
+.glass{box-shadow:0 18px 40px -26px rgba(7,19,31,.35),inset 0 1px 0 rgba(255,255,255,.9)!important;border-color:rgba(255,255,255,.95)!important;transition:transform .25s,box-shadow .25s}
+.glass.tap:hover,.k.tap:hover{transform:translateY(-3px);box-shadow:0 26px 50px -24px rgba(7,19,31,.4),0 0 0 1px rgba(90,240,216,.55)!important}
+svg .body{fill:#07131f} svg .body-dim{fill:#07131f}
+#intro{background:#e9e3df!important}
+.side a.on{background:#07131f!important;color:#fff!important;box-shadow:0 8px 20px -10px rgba(7,19,31,.6)!important}
+.side a.on svg{stroke:#5af0d8!important}
+.side a:hover:not(.on){background:rgba(90,240,216,.18)!important;color:var(--text)!important}
+.side a .n{background:#ff9d5c!important;color:#3a1600!important}
+.btn{background:rgba(255,255,255,.8)!important;color:var(--text)!important;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 0 2px rgba(90,240,216,.6)}
+.btn.pri,.btn.aq{background:linear-gradient(120deg,#5af0d8,#38d8e0)!important;color:#07131f!important;box-shadow:0 8px 22px -8px rgba(56,216,224,.8)!important;border-color:transparent!important}
+.wk .on b,.tabs button.on{background:#07131f!important;color:#5af0d8!important;box-shadow:none!important}
+.filt button.on{background:#07131f!important;color:#5af0d8!important;border-color:#07131f!important}
+.player button{background:linear-gradient(120deg,#5af0d8,#38d8e0)!important;color:#07131f!important}
+.wgrid .dh.hoy{color:#07131f!important;background:#5af0d8!important}
+#caj{background:rgba(250,248,246,.97)!important;color:var(--text)}
+#caj .x{background:rgba(7,19,31,.07)!important;color:var(--text)!important}
+.toast{background:#07131f!important;color:#5af0d8!important}
+.hero{background:linear-gradient(125deg,#5af0d8 0%,#38d8e0 48%,#35c9f0 100%)!important;border-color:rgba(255,255,255,.7)!important;box-shadow:0 30px 60px -26px rgba(14,159,176,.75)!important}
+.hero::before{background:radial-gradient(55% 90% at 88% 0%,rgba(255,255,255,.45),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(255,173,112,.35),transparent 70%)!important}
+.hero,.hero *{color:#07131f}
+.hero em,.hero .gOr{color:#07131f!important;background:none!important;-webkit-text-fill-color:#07131f!important}
+.hero .ld,.hst span,.ring .v span{color:rgba(7,19,31,.75)!important}
+.hst div{border-color:rgba(7,19,31,.18)!important}
+.hero .tag{background:rgba(255,255,255,.45)!important;border-color:rgba(255,255,255,.7)!important}
+.hero .btn{background:rgba(255,255,255,.55)!important;color:#07131f!important;border-color:rgba(255,255,255,.8)!important;box-shadow:none!important}
+.hero .btn.aq{background:#07131f!important;color:#5af0d8!important}
+.ring circle{stroke:rgba(7,19,31,.12)}
+.ring .a{border-color:#fff!important}
+.demo{background:rgba(255,157,92,.22)!important;color:#a3470f!important}
+.user{background:rgba(255,255,255,.7)!important}
+.user .av{color:#07131f!important}
+.search{background:rgba(255,255,255,.8)!important}
+.grad{background:linear-gradient(120deg,#11b8a5,#0e9fb0)!important;-webkit-background-clip:text!important;background-clip:text!important}
+input,select,textarea{color:var(--text)}
+
+</style>
+<script>/* Modo: el mismo que la web (localStorage) o ?tema=oscuro */
+(function(){var o=false;try{o=localStorage.getItem("ditbo-tema")==="oscuro"||/tema=oscuro/.test(location.search)}catch(e){}if(o)document.getElementById("tema-claro").disabled=true;})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5AF0D8"/><stop offset="1" stop-color="#35C9F0"/></linearGradient></defs></svg>
@@ -881,6 +935,9 @@ document.querySelectorAll('[data-go]').forEach(function(b){if(!b.onclick)b.oncli
 window.addEventListener('load',function(){setTimeout(function(){$('intro').classList.add('fuera');$('app').classList.add('vis');setTimeout(rueda,350)},900)});
 window.addEventListener('load',function(){if(location.hash&&TIT[location.hash.slice(1)])setTimeout(function(){ir(location.hash.slice(1))},1500)});window.addEventListener('hashchange',function(){if(TIT[location.hash.slice(1)])ir(location.hash.slice(1))});
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.ir||!TIT[e.data.ir])return;ir(e.data.ir)});
+function ponerTema(t){var h=document.getElementById('tema-claro');if(h)h.disabled=(t==='oscuro');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=(t==='oscuro'?'#03070d':'#e9e3df')}
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.tema)ponerTema(e.data.tema)});
+window.addEventListener('storage',function(e){if(e.key==='ditbo-tema')ponerTema(e.newValue)});
 </script>
 <script>
 /* Aplicación instalable: service worker para abrir sin conexión y botón
