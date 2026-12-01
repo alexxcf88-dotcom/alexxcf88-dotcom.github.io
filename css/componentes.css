@@ -54,12 +54,13 @@
 @media (prefers-reduced-motion: reduce) { .guia-tv, .guia-tv .mtv-pant .sonar { animation: none; } }
 
 
-/* Botón de modo (sol / luna) en la barra */
-.tema-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-right: 8px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #f7fbf8; cursor: pointer; flex: none; transition: background .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
-.tema-btn:hover { background: rgba(90,240,216,.18); transform: rotate(-18deg); }
-.tema-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Botón de modo (sol / luna) en la barra: píldora con texto, bien visible */
+.tema-btn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px 0 11px; margin-right: 10px; border-radius: 999px; border: 1.5px solid #5af0d8; background: linear-gradient(120deg, rgba(90,240,216,.22), rgba(56,216,224,.14)); color: #f7fbf8; font: 700 .78rem Inter, system-ui, sans-serif; letter-spacing: .02em; cursor: pointer; flex: none; white-space: nowrap; transition: background .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.tema-btn:hover { background: linear-gradient(120deg, #5af0d8, #38d8e0); color: #07131f; box-shadow: 0 8px 20px -8px rgba(56,216,224,.9); transform: translateY(-1px); }
+.tema-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .tema-btn .sol { display: none; } html.oscuro .tema-btn .sol { display: block; } html.oscuro .tema-btn .luna { display: none; }
-body[data-nav-mode="hero"] .site-nav:not(.menu-open) .tema-btn { color: #0b1211; border-color: rgba(11,18,17,.2); background: rgba(255,255,255,.35); }
-@media (max-width: 760px) { .tema-btn { width: 34px; height: 34px; margin-right: 6px; } }
+body[data-nav-mode="hero"] .site-nav:not(.menu-open) .tema-btn { color: #07131f; border-color: #07131f; background: rgba(255,255,255,.45); }
+body[data-nav-mode="hero"] .site-nav:not(.menu-open) .tema-btn:hover { background: #07131f; color: #5af0d8; }
+@media (max-width: 760px) { .tema-btn { height: 34px; padding: 0 10px 0 9px; margin-right: 6px; } .tema-btn .tema-txt { display: none; } }
 /* Transición suave al cambiar de modo */
 html.cambiando-tema, html.cambiando-tema body, html.cambiando-tema main *, html.cambiando-tema .site-footer * { transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important; }
