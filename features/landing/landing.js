@@ -1026,7 +1026,9 @@ function mountCal(destino) {
       _gotcha: honeypot,             // alias de honeypot por compatibilidad
       _subject: 'Nuevo lead ditbo',
       consent: data.get('consent') === 'on',
+      preferencia: String(data.get('preferencia') || '').trim() || undefined,
     };
+    if (payload.preferencia) payload._subject = 'Nuevo lead ditbo · demo ' + payload.preferencia;
 
     try {
       if (button) {
