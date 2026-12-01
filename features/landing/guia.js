@@ -71,6 +71,7 @@
     hoja.disabled = oscuro;
     root.classList.toggle('oscuro', oscuro);
     btn.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    const t = btn.querySelector('.tema-txt'); if (t) t.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
     const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', oscuro ? '#050706' : '#c3b5b1');
     const panel = document.getElementById('panel-demo');
     try { panel && panel.contentWindow && panel.contentWindow.postMessage({ tema: oscuro ? 'oscuro' : 'claro' }, location.origin); } catch (e) {}
