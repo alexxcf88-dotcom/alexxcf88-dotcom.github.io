@@ -5810,7 +5810,7 @@ body.demo-open { overflow: hidden; }
 @media (max-width: 760px) {
   .marquesina { gap: 28px; }
   .marquesina-pista { gap: 28px; animation-duration: 24s; }
-  .marquesina img { max-height: 22px; }
+  .marquesina img { max-height: 30px; }
   @keyframes marquesina-desliza {
     from { transform: translate3d(0, 0, 0); }
     to   { transform: translate3d(calc(-100% - 28px), 0, 0); }
@@ -5823,10 +5823,10 @@ body.demo-open { overflow: hidden; }
   display: block;
   color: rgba(247, 251, 248, 0.55);
   font-family: Archivo, system-ui, sans-serif;
-  font-size: 22px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 26px;
+  line-height: 38px;
   white-space: nowrap;
   transition: color 0.3s var(--ease);
 }
@@ -5834,7 +5834,7 @@ body.demo-open { overflow: hidden; }
 .marquesina:hover .marquesina-nombre { color: rgba(247, 251, 248, 0.78); }
 
 @media (max-width: 760px) {
-  .marquesina-nombre { font-size: 17px; line-height: 22px; }
+  .marquesina-nombre { font-size: 23px; line-height: 30px; }
 }
 
 /* ── Conmutador mensual / anual ──────────────────────────────────────────────

@@ -77,8 +77,8 @@ html.cambiando-tema, html.cambiando-tema body, html.cambiando-tema main *, html.
 .orbita-sombra { display: block; width: 70%; height: 18px; margin: 14px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(90,240,216,.35), transparent); filter: blur(4px); }
 .orbita-nodos { position: absolute; inset: 0; }
 .orbita-nodo { position: absolute; left: 50%; top: 50%; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border-radius: 999px; border: 1px solid rgba(140,200,230,.2);
-  background: rgba(10,22,28,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #eef4f1; font: 700 .92rem Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer;
-  box-shadow: 0 16px 34px -18px rgba(0,0,0,.8); transition: border-color .3s, background .3s, box-shadow .3s; will-change: transform; }
+  background: rgba(10,22,28,.92); color: #eef4f1; font: 700 .92rem Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 16px 34px -18px rgba(0,0,0,.8); transition: border-color .3s, background .3s, box-shadow .3s; will-change: transform, opacity; }
 .orbita-nodo:hover { border-color: rgba(90,240,216,.6); }
 .orbita-nodo.on { background: linear-gradient(120deg, #5af0d8, #38d8e0); color: #07131f; border-color: transparent; box-shadow: 0 18px 40px -14px rgba(56,216,224,.85); }
 .orbita-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(90,240,216,.12); flex: none; }

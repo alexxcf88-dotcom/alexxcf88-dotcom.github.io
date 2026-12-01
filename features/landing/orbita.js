@@ -53,9 +53,12 @@
     objetivo = dest;
   };
 
+  // El tamaño de la órbita solo cambia al redimensionar: medirlo en cada
+  // fotograma forzaba un cálculo de maquetación por vuelta del bucle.
+  let rx = 0, ry = 0;
+  const medir = () => { const r = caja.getBoundingClientRect(); rx = r.width * 0.42; ry = Math.min(r.height * 0.36, rx * 0.42); };
   const colocar = () => {
-    const r = caja.getBoundingClientRect();
-    const rx = r.width * 0.42, ry = Math.min(r.height * 0.36, rx * 0.42);
+    if (!rx) medir();
     nodos.forEach((n, i) => {
       const a = (i / N) * Math.PI * 2 + giro;
       const x = Math.cos(a) * rx, y = Math.sin(a) * ry;
@@ -63,8 +66,12 @@
       const esc = 0.72 + prof * 0.36;
       n.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${esc.toFixed(3)})`;
       n.style.opacity = (0.45 + prof * 0.55).toFixed(3);
-      n.style.zIndex = String(prof > 0.45 ? 4 : 1);
-      n.style.filter = prof < 0.35 ? `blur(${((0.35 - prof) * 3).toFixed(2)}px)` : '';
+      // z-index y desenfoque solo cambian al cruzar el umbral: un radio de
+      // desenfoque distinto en cada fotograma obligaba a redibujar el nodo.
+      const z = prof > 0.45 ? '4' : '1';
+      if (n.style.zIndex !== z) n.style.zIndex = z;
+      const f = prof < 0.35 ? 'blur(.6px)' : '';
+      if (n.style.filter !== f) n.style.filter = f;
     });
   };
 
@@ -92,7 +99,7 @@
   });
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; arrancar(); }, { rootMargin: '100px 0px' }).observe(caja);
   else { visible = true; arrancar(); }
-  window.addEventListener('resize', colocar, { passive: true });
+  window.addEventListener('resize', () => { medir(); colocar(); }, { passive: true });
   toque = performance.now();
   elegir(0, false);
   giro = objetivo; objetivo = null;
