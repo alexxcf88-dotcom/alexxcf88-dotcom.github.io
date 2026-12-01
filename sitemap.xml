@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ditbo.es/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://ditbo.es/assets/brand/google-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://ditbo.es/assets/brand/ditbo-social-card.png</image:loc></image:image>
+    <image:image><image:loc>https://ditbo.es/brand/logo/logo-ditbo.svg</image:loc></image:image>
+    <image:image><image:loc>https://ditbo.es/assets/brand/icon-512.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://ditbo.es/integraciones.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://ditbo.es/como-funciona.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
