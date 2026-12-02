@@ -147,3 +147,41 @@ html body #inbox .section-copy p:not(.eyebrow) { max-width: 860px !important; ma
 html body #flujo #story-phone { box-shadow: 0 30px 60px -36px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06) inset !important; }
 html body #flujo .story-phone-pin::before, html body #flujo .story-phone-pin::after { display: none !important; }
 html body #flujo :is(.story-radar, .story-phone-caption, .story-phone-pin > :not(#story-phone)) { background: none !important; box-shadow: none !important; }
+
+/* Pulido de interacción (skills emil-design-eng e impeccable).
+   1) En pantallas táctiles el :hover se queda «pegado» tras tocar: ahí los botones no se levantan.
+   2) Al pulsar, el botón se hunde un 3 % con la transición que ya tiene: confirma que la web ha recibido el toque.
+   3) Superficies del navegador con los colores de ditbo: barra de desplazamiento y zona táctil del enlace del mes gratis. */
+@media (hover: none) {
+  html body .ix-chip:hover, html body .primary-btn:hover, html body .secondary-btn:hover, html body .wa-send-live:hover, html body .voice-talk-btn:not(.wa-live-pill):hover, html body .lead-form .primary-btn-full:hover, html body .demo-modal-card .primary-btn-full:hover { transform: none; }
+  html body .lead-form .primary-btn-full:hover .btn-flecha, html body .demo-modal-card .primary-btn-full:hover .btn-flecha { transform: none; }
+  html body .guia:hover .guia-tv { transform: none; animation-play-state: running; }
+}
+html body .ix-chip:active, html body .primary-btn:active, html body .secondary-btn:active, html body .wa-send-live:active, html body .voice-talk-btn:not(.wa-live-pill):active, html body .lead-form .primary-btn-full:active, html body .demo-modal-card .primary-btn-full:active { transform: scale(.97); }
+html body .nav-cta:active { scale: .97; }
+@media (prefers-reduced-motion: reduce) {
+  html body .ix-chip:active, html body .primary-btn:active, html body .secondary-btn:active, html body .wa-send-live:active, html body .voice-talk-btn:not(.wa-live-pill):active, html body .lead-form .primary-btn-full:active, html body .demo-modal-card .primary-btn-full:active { transform: none; }
+  html body .nav-cta:active { scale: none; }
+}
+html { scrollbar-color: rgba(90, 240, 216, .32) #070a09; }
+html body .ix-promo { position: relative; }
+html body .ix-promo::after { content: ""; position: absolute; inset: -12px -6px; }
+
+/* Cinta de programas de gestión más grande: logos y nombres ~1,5 veces y banda más alta.
+   El hueco y el padding-right de cada pista van iguales para que el bucle siga sin salto,
+   y la duración sube en la misma proporción para que la velocidad no cambie. */
+html body .marquesina { padding-block: 1.9rem; }
+html body .marquesina img { height: 38px; max-height: none; width: auto; }
+html body .marquesina .marquesina-nombre { font-size: 32px; line-height: 38px; }
+html body .marquesina .marquesina-pista { gap: 64px; padding-right: 64px; }
+html body .marquesina-flujo { animation-duration: 48s; }
+@media (max-width: 760px) {
+  html body .marquesina { padding-block: 1.3rem; }
+  html body .marquesina img { height: 30px; }
+  html body .marquesina .marquesina-nombre { font-size: 24px; line-height: 30px; }
+  html body .marquesina .marquesina-pista { gap: 40px; padding-right: 40px; }
+  html body .marquesina-flujo { animation-duration: 34s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .marquesina .marquesina-pista { padding-right: 0; }
+}
