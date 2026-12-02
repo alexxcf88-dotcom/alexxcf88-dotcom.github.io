@@ -11,6 +11,7 @@ empiezan por punto (`.claude/`, `.mcp.json`) no se publican.
 | `emil-design-eng` | Animación e interacción: curvas, duraciones, estados al pulsar, hover en táctil | emilkowalski/skills (MIT) |
 | `design-taste-frontend` | Taste Skill: evitar el aspecto genérico «hecho por IA», referencias de webs buenas | Leonxlnx/taste-skill (MIT) |
 | `unslop-ui` | Quitar adorno y texto de relleno | felipebasurto/unslop-ui (MIT) |
+| `scroll-world` | Web en la que la cámara «vuela» entre escenas al hacer scroll (efecto Apple) | oso95/scroll-world (MIT) |
 
 Antes de tocar la parte visual, carga `impeccable` y, si hay movimiento o botones, `emil-design-eng`.
 
@@ -39,5 +40,19 @@ Antes de tocar la parte visual, carga `impeccable` y, si hay movimiento o botone
 - Barra de desplazamiento en los colores de ditbo y zona táctil más grande en «Primer mes gratis».
 - Cinta de programas de gestión más grande: logos de 38 px (30 px en móvil) y nombres de 32 px (24 px).
   Hueco y `padding-right` de cada pista iguales para que el bucle no salte; duración 48 s (34 s en móvil).
+
+## Panel de la clínica (`panel/index.html`)
+
+- Estilo cristal en el bloque `<style id="cristal">`: luz de color difuminada fija detrás (no animarla: el
+  `backdrop-filter` se recalcularía en cada fotograma), tarjetas translúcidas, cifras con su tinte y subida
+  de 4 px al pasar el ratón solo con ratón. `#caj` (cajón lateral) lleva fondo casi opaco para leerse bien.
+- Si cambias el panel, sube `CACHE` en `panel/sw.js` y el `?v=` del iframe `panel/?v=` en `index.html`.
+
+## Scroll World (pendiente de cuentas)
+
+Instalada pero sin ejecutar: genera las escenas con **Higgsfield** (`higgsfield auth login`, OAuth que solo
+puede hacer el dueño de la cuenta) y los vídeos con **Monid** (de pago por clip; unos 27 $ por 6 escenas en
+1080p, el doble con versión móvil) o con créditos de Higgsfield. Necesita `ffmpeg`. Ejecútala en un ordenador
+con esas cuentas iniciadas y antes de gastar confirma con el dueño el número de escenas y el coste.
 
 Si cambias `css/componentes.css`, sube su `?v=` en `index.html` para que los navegadores no usen la copia vieja.

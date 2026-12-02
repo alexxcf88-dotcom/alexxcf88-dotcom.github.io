@@ -288,6 +288,53 @@ html,body,*{scrollbar-width:none!important}
 .chip.or,.chip.w{background:rgba(255,173,112,.16);color:#ffad70}
 .k:nth-child(4n+1) b{color:#5af0d8}.k:nth-child(4n+2) b{color:#FFD66B}.k:nth-child(4n+3) b{color:#ffad70}.k:nth-child(4n+4) b{color:#B69CFF}
 </style>
+<style id="cristal">
+/* Panel de cristal (idea del «Glassy Dashboard»): fondo con luz de color difuminada detrás
+   y tarjetas translúcidas que la dejan pasar. Colores de ditbo: aqua, naranja y el lila del panel.
+   El fondo es fijo: animarlo detrás de backdrop-filter obligaría a recalcular el desenfoque en cada fotograma. */
+body{background:#050807!important}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(32% 38% at 12% 10%,rgba(90,240,216,.30),transparent 70%),
+    radial-gradient(30% 36% at 88% 18%,rgba(182,156,255,.24),transparent 70%),
+    radial-gradient(36% 40% at 72% 92%,rgba(255,173,112,.24),transparent 70%),
+    radial-gradient(28% 34% at 22% 82%,rgba(56,216,224,.16),transparent 70%),
+    linear-gradient(170deg,#06100e,#050807 60%);
+  filter:blur(40px)}
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 60%)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);
+  box-shadow:0 18px 44px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.02)!important}
+.side.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important}
+#caj.glass{background:linear-gradient(160deg,rgba(16,28,26,.94),rgba(8,14,13,.96))!important}
+/* Tarjetas de cifras con su tinte, como los mosaicos de color del vídeo */
+.kp .k{overflow:hidden}
+.kp .k::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+  background:radial-gradient(90% 120% at 100% 0%,var(--tinte,rgba(90,240,216,.20)),transparent 62%)}
+.kp .k>*{position:relative}
+.kp .k .h{flex-wrap:wrap;row-gap:4px}
+.kp .k:nth-child(4n+1){--tinte:rgba(90,240,216,.20)}
+.kp .k:nth-child(4n+2){--tinte:rgba(255,214,107,.17)}
+.kp .k:nth-child(4n+3){--tinte:rgba(255,173,112,.19)}
+.kp .k:nth-child(4n+4){--tinte:rgba(182,156,255,.20)}
+/* Al pasar el ratón la tarjeta sube; solo con ratón, nunca se queda levantada en táctil */
+@media (hover:hover) and (pointer:fine){
+  .glass.tap:hover,.k.tap:hover{transform:translateY(-4px);
+    box-shadow:0 26px 54px -22px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(90,240,216,.28)!important}
+}
+@media (hover:none){.tap:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.glass.tap:hover,.k.tap:hover{transform:none}}
+/* Valor aproximado del mes: las dos partes arriba y el total debajo a lo ancho;
+   antes eran tres columnas con importes sin salto y el total se salía de la tarjeta */
+.val{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.val>div{min-width:0}
+#vT{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#vT b{font-size:21px}
+@media (max-width:760px){.val{grid-template-columns:minmax(0,1fr)!important}}
+/* Navegadores sin backdrop-filter: cristal más opaco para que se siga leyendo */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(18,26,25,.92)!important}}
+</style>
 <style id="tema-claro" media="not all">
 /* ── Tema claro con la paleta de AItomat: marino, aqua, cian y melocotón ── */
 :root{--bg:#e9e3df;--bg2:#f1ece8;--text:#07131f;--t2:rgba(7,19,31,.72);--t3:rgba(7,19,31,.5);
@@ -620,7 +667,7 @@ SEM.forEach(function(dia,di){
     tramos.forEach(function(tr){var t=tr[0];
       while(t<tr[1]){var x;var k=0;do{x=trPeso();k++}while((x[3]!==pi)&&k<40);if(x[3]!==pi){t+=30;continue}
         if(t+x[2]>tr[1])break;
-        if(rnd()<0.84){var p=Math.floor(rnd()*PAC.length),pz=x[1].indexOf('pieza ')>=0?pick(PIEZAS):'';
+        if(rnd()<0.84){var p=Math.floor(rnd()*PAC.length),pz=x[1].indexOf('· pieza ')>=0?pick(PIEZAS):'';
           var src=rnd()<0.34?'d':(rnd()<0.82?'r':'w');
           var c={id:CITAS.length,dia:di,ini:t,dur:x[2],pro:pi,p:p,k:x[0],tx:x[1]+pz,src:src,est:'',nota:''};
           c.est=dia<HOY?(rnd()<0.93?'Atendida':'No vino'):(dia.getDate()===31||dia.getDate()===2?(rnd()<0.7?'Confirmada':'Sin respuesta'):(t<AHORA&&dia.getDate()===30?'Atendida':'Confirmada'));
@@ -687,7 +734,7 @@ DIAS.forEach(function(D){for(var j=0;j<D.n;j++){
   var fuera=dom||D.f.getDate()===25||D.f.getDate()===1||h<9*60||h>=20*60||(h>=14*60&&h<16*60)||(sab&&h>=13*60);
   var T=tipoPeso(),pi=Math.floor(rnd()*PAC.length),c=null;
   if(D.f.getDate()>=28&&(T[0]==='cita'||T[0]==='urg'||T[0]==='mover')){var cand=CITAS.filter(function(x){return x.dia>=2&&x.p===pi});if(!cand.length){cand=CITAS.filter(function(x){return x.dia>=2&&(T[0]!=='urg'||x.k==='urgencia')});}if(cand.length){c=pick(cand);pi=c.p;if(T[0]==='cita'&&rnd()<0.6)c.src='d'}}
-  if(!c&&(T[0]==='cita'||T[0]==='mover')){var tt=pick(TRS.filter(function(x){return x[4]>=2}));c={tx:tt[1]+(tt[1].indexOf('pieza ')>=0?pick(PIEZAS):''),k:tt[0],pro:tt[3],dia:Math.floor(rnd()*6),ini:(10+Math.floor(rnd()*8))*60,virtual:1};}
+  if(!c&&(T[0]==='cita'||T[0]==='mover')){var tt=pick(TRS.filter(function(x){return x[4]>=2}));c={tx:tt[1]+(tt[1].indexOf('· pieza ')>=0?pick(PIEZAS):''),k:tt[0],pro:tt[3],dia:Math.floor(rnd()*6),ini:(10+Math.floor(rnd()*8))*60,virtual:1};}
   var cv=mkConv(T[0],PAC[pi],c,h,fuera);
   var L={id:LL.length,f:D.f,h:h,p:pi,t:T[0],m:MOTIVO[T[0]],fuera:fuera,res:RES[T[0]],cv:cv,dur:cv.length*11+Math.floor(rnd()*20),c:c&&!c.virtual?c.id:null,ck:c?c.k:null};
   if(T[0]==='urg'&&L.c!=null)L.res=['ok','Urgencia citada'];
