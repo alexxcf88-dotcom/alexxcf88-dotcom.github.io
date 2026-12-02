@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Archivo,system-ui,sans-serif;background:
+ radial-gradient(60% 70% at 70% 45%,#ffffff 0%,rgba(255,255,255,0) 60%),
+ linear-gradient(160deg,#e7eeeb 0%,#d6e2dd 55%,#c9d7d1 100%);overflow:hidden;position:relative}
+/* mostrador: una franja de madera clara abajo */
+.mostrador{position:absolute;left:-5%;right:-5%;bottom:0;height:34%;background:linear-gradient(180deg,#e9dccb 0%,#dccab3 100%);box-shadow:0 -1px 0 rgba(255,255,255,.7) inset, 0 -30px 60px -40px rgba(60,40,20,.25)}
+.mostrador::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 140px,rgba(150,110,70,.06) 140px 142px)}
+.movil{position:absolute;left:58%;top:12%;width:390px;height:800px;transform:translateX(-50%) rotate(-7deg);border-radius:62px;background:#111;padding:14px;box-shadow:0 60px 80px -40px rgba(30,40,35,.55),0 30px 40px -20px rgba(30,40,35,.35),inset 0 0 0 2px #2b2b2b}
+.pant{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:linear-gradient(180deg,#24413b 0%,#16231f 55%,#0e1513 100%);color:#fff;text-align:center}
+.isla{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000}
+.hora{position:absolute;top:18px;left:34px;font-weight:600;font-size:17px}
+.est{padding-top:120px;font-size:17px;color:rgba(255,255,255,.7)}
+.quien{font-size:38px;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
+.num{font-size:18px;color:rgba(255,255,255,.65);letter-spacing:.04em}
+.pild{display:inline-block;margin-top:22px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:15px}
+.bots{position:absolute;bottom:92px;left:0;right:0;display:flex;justify-content:space-around;padding:0 40px}
+.bot{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;color:rgba(255,255,255,.85)}
+.bot i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center}
+.bot.no i{background:#ff3b30}.bot.si i{background:#34c759}
+.bot svg{width:34px;height:34px;fill:#fff}
+.bot.no svg{transform:rotate(135deg)}
+.aviso{position:absolute;left:58%;top:76%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:16px 22px 16px 16px;box-shadow:0 30px 60px -28px rgba(20,30,28,.5),0 0 0 1px rgba(11,18,17,.06);white-space:nowrap}
+.aviso img{width:48px;height:48px;padding:9px;border-radius:50%;background:#eef4f2}
+.aviso b{display:block;font-size:20px;color:#0b1211}
+.aviso span{font-size:16px;color:#4d5b57}
+.aviso em{font-style:normal;margin-left:18px;display:inline-flex;align-items:center;gap:8px;color:#0b7d70;font-weight:600;font-size:16px}
+.aviso em::before{content:"";width:9px;height:9px;border-radius:50%;background:#0b7d70}
+.ondas{position:absolute;left:58%;top:12%;width:390px;height:800px;transform:translateX(-50%) rotate(-7deg);pointer-events:none}
+.ondas span{position:absolute;inset:-30px;border-radius:92px;border:2px solid rgba(11,125,112,.22)}
+.ondas span:nth-child(2){inset:-64px;border-radius:124px;border-color:rgba(11,125,112,.12)}
+</style></head><body>
+<div class="mostrador"></div>
+<div class="ondas"><span></span><span></span></div>
+<div class="movil"><div class="pant">
+  <div class="isla"></div><div class="hora">14:10</div>
+  <p class="est">Llamada entrante…</p>
+  <p class="quien">Paciente nuevo</p>
+  <p class="num">móvil · +34 6•• ••• •12</p>
+  <span class="pild">Clínica Dental · recepción</span>
+  <div class="bots">
+    <div class="bot no"><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>Rechazar</div>
+    <div class="bot si"><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>Aceptar</div>
+  </div>
+</div></div>
+<div class="aviso"><img src="isotipo.svg" alt=""><div><b>Cristina ha cogido la llamada</b><span>Recepción, cerrada para comer</span></div><em>en curso</em></div>
+</body></html>

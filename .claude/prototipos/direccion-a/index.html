@@ -56,7 +56,7 @@ a{color:inherit}
 .btn .punto{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(90,240,216,.25)}
 
 /* ── Hero: la foto es la tesis ─────────────────────────── */
-.hero{padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,96px)}
+.hero{padding-block:clamp(28px,5vw,64px) clamp(72px,9vw,128px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero-copy{min-width:0}
 .eyebrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -70,10 +70,10 @@ h1 em{font-style:normal;color:var(--teal)}
 .hechos span{font-size:14px;color:var(--muted)}
 
 .foto{position:relative;min-width:0}
-.foto-marco{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#dfe6e3}
-.foto-marco img{width:100%;height:100%;object-fit:cover}
+.foto-marco{border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:#dfe6e3}
+.foto-marco img{width:100%;height:100%;object-fit:cover;object-position:45% 40%}
 /* La llamada encima de la foto: lo que pasa de verdad cuando nadie puede coger */
-.llamada{position:absolute;left:clamp(-28px,-2vw,-12px);bottom:clamp(20px,4vw,40px);width:min(360px,88%);background:var(--surface);border-radius:20px;padding:16px 16px 14px;box-shadow:0 24px 60px -24px rgba(11,18,17,.45),0 0 0 1px rgba(11,18,17,.06)}
+.llamada{position:absolute;left:clamp(-40px,-3vw,-16px);bottom:clamp(-56px,-4vw,-24px);width:min(360px,88%);background:var(--surface);border-radius:20px;padding:16px 16px 14px;box-shadow:0 24px 60px -24px rgba(11,18,17,.45),0 0 0 1px rgba(11,18,17,.06)}
 .llamada-cab{display:flex;align-items:center;gap:10px;font-size:14px}
 .llamada-cab img{width:34px;height:34px;padding:6px;border-radius:50%;background:var(--bg)}
 .llamada-cab b{display:block;font-size:14.5px}
@@ -221,7 +221,7 @@ footer a{text-decoration:none}
         </ul>
       </div>
       <figure class="foto" style="margin:0">
-        <div class="foto-marco"><img src="img/escena-2.webp" alt="Recepción de una clínica dental atendiendo a un paciente en persona" width="1536" height="1024" fetchpriority="high"></div>
+        <div class="foto-marco"><img src="img/escena-2.webp" alt="La recepcionista de una clínica dental atiende a una paciente en el mostrador" width="2000" height="1333" fetchpriority="high"></div>
         <div class="llamada" aria-label="Ejemplo de llamada atendida por Cristina">
           <div class="llamada-cab">
             <img src="img/isotipo.svg" alt="">
@@ -287,6 +287,7 @@ footer a{text-decoration:none}
   <div class="wrap">
     <img src="img/logo.svg" alt="ditbo" width="75" height="22">
     <span>Ningún paciente sin respuesta.</span>
+    <small style="flex-basis:100%;order:9;font-size:12.5px">Fotos: Cedric Fauntleroy y Thirdman (Pexels), Kari Bjorn Photography (Unsplash).</small>
     <nav aria-label="Pie"><a href="#historia">Qué hace</a><a href="#cierre">Dudas</a><a href="#demo">Pedir demo</a></nav>
   </div>
 </footer>
@@ -317,19 +318,19 @@ footer a{text-decoration:none}
 
   /* Las cinco escenas (textos de la órbita actual de ditbo) */
   var ESC = [
-    { t:'Llamadas sin coger', img:'img/escena-1.webp', alt:'Un móvil suena sobre el mostrador vacío de una recepción dental', foco:[50,55],
+    { t:'Llamadas sin coger', img:'img/escena-1.webp', alt:'Un móvil recibe una llamada a las 14:10 y Cristina la coge', foco:[58,42],
       r:'Cuando nadie puede coger el teléfono, ditbo atiende, entiende qué quiere el paciente y le da cita o deja el caso apuntado.',
       p:['Llaman a las 14:10. La clínica está cerrada para comer y nadie puede coger.','ditbo coge, se presenta como asistente con IA y pregunta: quiere una revisión esta semana.','Le ofrece dos huecos libres, reserva el que elige y recepción lo ve en el panel al volver.'] },
-    { t:'WhatsApp', img:'img/escena-2.webp', alt:'La recepcionista atiende en persona mientras el teléfono está tranquilo', foco:[55,45],
+    { t:'WhatsApp', img:'img/escena-2.webp', alt:'La recepcionista atiende en persona mientras el teléfono está tranquilo', foco:[32,40],
       r:'Contesta los WhatsApp de los pacientes y da cita sin que recepción tenga que escribir. Se activa con la cuenta de WhatsApp Business de la clínica.',
       p:['«Hola, ¿tenéis hueco para una limpieza? Mejor por la tarde.»','ditbo entiende que quiere una limpieza y que prefiere la tarde.','Le propone dos huecos de tarde y deja la cita lista cuando elige.'] },
-    { t:'Citas sin confirmar', img:'img/escena-3.webp', alt:'La agenda de la clínica abierta en el ordenador de recepción', foco:[50,50],
+    { t:'Citas sin confirmar', img:'img/escena-3.webp', alt:'La agenda de la semana en el panel de ditbo', foco:[54,38],
       r:'El día antes recuerda cada cita y pide confirmación. Si el paciente no puede venir, la cambia y el hueco queda libre a tiempo.',
       p:['Mañana a las 10:15 hay una cita sin confirmar. Ese paciente ya faltó una vez.','ditbo la marca como cita con riesgo de que no venga.','Le manda un recordatorio y le pregunta si viene, si quiere cambiarla o si prefiere hablar con recepción.'] },
-    { t:'Pacientes que no vuelven', img:'img/escena-4.webp', alt:'Una paciente lee un WhatsApp en el sofá de su casa', foco:[50,45],
+    { t:'Pacientes que no vuelven', img:'img/escena-4.webp', alt:'Una paciente lee un WhatsApp en el sofá de su casa', foco:[60,36],
       r:'Encuentra a los pacientes que llevan meses sin venir y les escribe para que pidan su revisión.',
       p:['Una paciente no viene desde hace 8 meses y tiene la revisión pendiente.','ditbo prepara un mensaje personal recordándole la revisión.','Se lo envía y, si contesta que sí, le ofrece huecos de esta semana.'] },
-    { t:'Huecos libres', etiqueta:'En desarrollo', img:'img/escena-5.webp', alt:'Un sillón dental limpio, con la luz encendida, listo para el siguiente paciente', foco:[50,50],
+    { t:'Huecos libres', etiqueta:'En desarrollo', img:'img/escena-5.webp', alt:'Un sillón dental limpio, con la luz encendida, listo para el siguiente paciente', foco:[58,55],
       r:'Si alguien anula, ofrece ese hueco a los pacientes en lista de espera para que no quede vacío. Está en desarrollo.',
       p:['Un paciente anula su cita de mañana a las 18:30.','ditbo mira quién está en lista de espera y prefiere esa hora.','Les escribe ofreciendo el hueco y lo reserva para el primero que dice que sí.'] }
   ];
@@ -337,7 +338,7 @@ footer a{text-decoration:none}
   var esc_ = function(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var ficha = function(e, i){ return '<p class="num">' + (i + 1) + ' de ' + N + '</p><h3>' + esc_(e.t) + (e.etiqueta ? '<small>' + esc_(e.etiqueta) + '</small>' : '') + '</h3><p>' + esc_(e.r) + '</p><ol>' + e.p.map(function(x, k){ return '<li><span>' + (k + 1) + '</span>' + esc_(x) + '</li>'; }).join('') + '</ol>'; };
   esc.innerHTML = ESC.map(function(e, i){
-    return '<div class="capa" style="transform-origin:' + e.foco[0] + '% ' + e.foco[1] + '%"><img src="' + e.img + '" alt="' + esc_(e.alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async"><div class="ficha-quieta ficha activa" style="position:static;box-shadow:none;border-radius:0">' + ficha(e, i) + '</div></div>';
+    return '<div class="capa" style="transform-origin:' + e.foco[0] + '% ' + e.foco[1] + '%"><img style="object-position:' + e.foco[0] + '% ' + e.foco[1] + '%" src="' + e.img + '" alt="' + esc_(e.alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async"><div class="ficha-quieta ficha activa" style="position:static;box-shadow:none;border-radius:0">' + ficha(e, i) + '</div></div>';
   }).join('') + '<div class="texto">' + ESC.map(function(e, i){ return '<div class="ficha" aria-hidden="true">' + ficha(e, i) + '</div>'; }).join('') + '</div>'
     + '<ol class="carril" aria-label="Escenas">' + ESC.map(function(e, i){ return '<li><button type="button" data-i="' + i + '"><span>' + esc_(e.t) + '</span><i></i></button></li>'; }).join('') + '</ol>';
   var capas = [].slice.call(esc.querySelectorAll('.capa')), fichas = [].slice.call(esc.querySelectorAll('.texto .ficha')), botones = [].slice.call(esc.querySelectorAll('.carril button'));
