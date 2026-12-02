@@ -1,5 +1,11 @@
 'use strict';
 
+/* Eventos anónimos en GoatCounter (sin cookies ni identificadores; ver /legal/cookies.html).
+   Si el script aún no ha cargado o un bloqueador lo impide, no pasa nada. */
+function contarEvento(path, title) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {}
+}
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touchDevice = window.matchMedia('(hover: none)').matches;
 const mobileViewport = window.matchMedia('(max-width: 760px)').matches;
@@ -666,6 +672,14 @@ function renderPhone(chatEl, statusEl, scenario, instant = false) {
 
 (function initPanelDemo() {
   const marco = document.getElementById('panel-demo');
+  // El panel pesa y ejecuta mucho: se carga solo cuando el visitante se acerca a él.
+  if (marco && marco.dataset.src && !marco.src) {
+    const cargar = () => { if (!marco.getAttribute('src')) marco.src = marco.dataset.src; };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { cargar(); io.disconnect(); } }, { rootMargin: '900px 0px' });
+      io.observe(marco);
+    } else cargar();
+  }
   // Fuera de pantalla el panel no se pinta (ahorra fps al hacer scroll).
   if (marco && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { marco.style.visibility = e.isIntersecting ? 'visible' : 'hidden'; }, { rootMargin: '300px 0px' }).observe(marco);
@@ -1051,6 +1065,8 @@ function mountCal(destino) {
       setStatus('Solicitud enviada. Te escribimos pronto.', 'ok');
       // Conversión para Meta (solo si la persona aceptó el píxel).
       if (window.ditboPixel) window.ditboPixel('Lead', { content_name: 'Pedir demo' });
+      // Conversión anónima en GoatCounter (sin cookies): solo tras la respuesta OK del servidor.
+      contarEvento('evento/pedir-demo-enviada', 'Pedir demo enviada');
       // Paso 2: el lead YA esta guardado en la BD. El calendario es un extra,
       // no un requisito: si abandonan aqui, el contacto no se pierde. Vale
       // igual para el modal y para el formulario de #contacto: el panel es
@@ -1955,6 +1971,7 @@ function mountCal(destino) {
 
         vapi.on('call-start', () => {
           if (window.ditboPixel) window.ditboPixel('DemoVoz', { content_name: 'Llamada a Cristina' });
+          contarEvento('evento/llamada-a-cristina', 'Llamada a Cristina');
           console.log('[voz] call-start: llamada conectada');
           aplicarPreferenciaYa(); // el micro bueno ANTES del primer turno
           diagnosticarAudio();

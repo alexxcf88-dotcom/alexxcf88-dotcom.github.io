@@ -72,7 +72,7 @@ export async function montar({ hero, lienzo, alListo }) {
   const cargarImg = (url) => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
   const [tCuerpo, imgProf] = await Promise.all([
     cargar('/features/landing/media/hero/cristina-cuerpo3d@2x.webp?v=2'),
-    cargarImg('/features/landing/media/hero/cristina-prof.png?v=1'),
+    cargarImg('/features/landing/media/hero/cristina-prof.webp?v=1'),
   ]);
 
   /* ── Jerarquía: figura (balanceo) → torso (giro desde la cadera) →

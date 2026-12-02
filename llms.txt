@@ -1,0 +1,31 @@
+# ditbo
+
+> ditbo es la recepcionista con IA para clínicas dentales en España: atiende llamadas 24/7, centraliza WhatsApp, Instagram, Facebook, email y SMS en una sola bandeja, gestiona la agenda, envía recordatorios, mantiene lista de espera, reactiva pacientes dormidos y lo muestra en un panel con métricas. Pasa a recepción los casos que lo requieren.
+
+La asistente de voz se llama Cristina. Se presenta como asistente con IA, entiende el motivo de la llamada, recoge los datos del paciente, propone huecos reales y reserva, cambia o cancela la cita en la propia llamada. Si el paciente pide hablar con una persona, o el motivo lo requiere, prepara el contexto y pasa el caso a recepción.
+
+## Precios
+
+Pago mensual, sin permanencia. El primer mes de cuota mensual es gratis en los tres planes. Superar los minutos incluidos no bloquea la atención: se facturan al precio del minuto adicional del plan.
+
+- BÁSICO, 89 €/mes: voz 24/7 con 200 minutos al mes (unas 100 llamadas), agenda propia de ditbo o Google Calendar, panel de recepción, recordatorios de cita y mensajería por WhatsApp. Minuto adicional: 0,24 €.
+- PRO, 159 €/mes: voz 24/7 con 600 minutos al mes (unas 300 llamadas), agenda propia de ditbo o Google Calendar, panel de recepción y del responsable con métricas, recordatorios de cita, reactivación de pacientes dormidos, lista de espera que rellena huecos y mensajería por WhatsApp, Instagram, Facebook, email y SMS. Minuto adicional: 0,22 €.
+- ULTRA, 299 €/mes: todo lo de PRO con 1.200 minutos al mes (unas 600 llamadas), las citas se escriben solas en el programa de gestión de la clínica, y la puesta en marcha y adaptación a la clínica incluidas. Minuto adicional: 0,22 €.
+
+## Preguntas frecuentes
+
+- ¿Tengo que cambiar mi software de agenda? No como punto de partida. Se revisa la agenda actual y se conecta lo viable. Casi todos los programas dentales exportan las citas a Excel o CSV, y ditbo las importa. Las integraciones directas van sistema por sistema.
+- ¿Qué pasa con los datos de pacientes? Antes de conectar canales reales se firma contrato de encargado de tratamiento y se define qué datos se tratan, dónde y con qué medidas.
+- ¿Hay permanencia? No. La propuesta base es mensual y sin permanencia. Si una integración requiere trabajo específico, se explica antes de activarla.
+
+## Páginas
+
+- [Inicio, servicio y precios](https://ditbo.es/): qué hace ditbo, demo de la asistente, panel de la clínica y planes.
+- [Integraciones](https://ditbo.es/integraciones.html): con qué agendas y canales se conecta (Dentalink, Clinic Cloud, Doctoralia, Google Calendar, WhatsApp…), qué lee y qué escribe, y el estado de cada conexión.
+- [Cómo funciona por dentro](https://ditbo.es/como-funciona.html): dónde se alojan los datos, cifrado, responsable y encargado del tratamiento, subencargados, retención y qué no hace el sistema.
+
+## Contacto
+
+- Email: hola@ditbo.es
+- Instagram: https://www.instagram.com/ditbo.es/
+- Pedir demo: https://ditbo.es/#contacto
