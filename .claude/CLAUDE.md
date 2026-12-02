@@ -37,5 +37,7 @@ Antes de tocar la parte visual, carga `impeccable` y, si hay movimiento o botone
 - En pantallas táctiles (`hover: none`) los botones no se quedan levantados tras tocarlos.
 - Al pulsar, botones y chips se hunden un 3 % (`scale(.97)`); sin movimiento con `prefers-reduced-motion`.
 - Barra de desplazamiento en los colores de ditbo y zona táctil más grande en «Primer mes gratis».
+- Cinta de programas de gestión más grande: logos de 38 px (30 px en móvil) y nombres de 32 px (24 px).
+  Hueco y `padding-right` de cada pista iguales para que el bucle no salte; duración 48 s (34 s en móvil).
 
 Si cambias `css/componentes.css`, sube su `?v=` en `index.html` para que los navegadores no usen la copia vieja.

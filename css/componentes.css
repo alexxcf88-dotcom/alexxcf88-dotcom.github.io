@@ -166,3 +166,22 @@ html body .nav-cta:active { scale: .97; }
 html { scrollbar-color: rgba(90, 240, 216, .32) #070a09; }
 html body .ix-promo { position: relative; }
 html body .ix-promo::after { content: ""; position: absolute; inset: -12px -6px; }
+
+/* Cinta de programas de gestión más grande: logos y nombres ~1,5 veces y banda más alta.
+   El hueco y el padding-right de cada pista van iguales para que el bucle siga sin salto,
+   y la duración sube en la misma proporción para que la velocidad no cambie. */
+html body .marquesina { padding-block: 1.9rem; }
+html body .marquesina img { height: 38px; max-height: none; width: auto; }
+html body .marquesina .marquesina-nombre { font-size: 32px; line-height: 38px; }
+html body .marquesina .marquesina-pista { gap: 64px; padding-right: 64px; }
+html body .marquesina-flujo { animation-duration: 48s; }
+@media (max-width: 760px) {
+  html body .marquesina { padding-block: 1.3rem; }
+  html body .marquesina img { height: 30px; }
+  html body .marquesina .marquesina-nombre { font-size: 24px; line-height: 30px; }
+  html body .marquesina .marquesina-pista { gap: 40px; padding-right: 40px; }
+  html body .marquesina-flujo { animation-duration: 34s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .marquesina .marquesina-pista { padding-right: 0; }
+}
