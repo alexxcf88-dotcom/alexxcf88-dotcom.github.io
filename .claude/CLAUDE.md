@@ -13,6 +13,16 @@ empiezan por punto (`.claude/`, `.mcp.json`) no se publican.
 | `unslop-ui` | Quitar adorno y texto de relleno | felipebasurto/unslop-ui (MIT) |
 | `scroll-world` | Web en la que la cámara «vuela» entre escenas al hacer scroll (efecto Apple) | oso95/scroll-world (MIT) |
 
+Además, las 25 del carrusel «Claude diseña horrible» (@ginopatti), cada una con su licencia:
+
+- Diseño (Anthropic, anthropics/skills): `frontend-design`, `theme-factory`, `canvas-design`, `web-artifacts-builder`, `webapp-testing`.
+- UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill): `ui-ux-pro-max`, `design-system`, `ui-styling`, `banner-design`, `brand`, `slides`.
+- Marketing (coreyhaines31/marketingskills): `copywriting`, `copy-editing`, `cro`, `popups`, `marketing-psychology`,
+  `site-architecture`, `seo-audit`, `ai-seo`, `schema`, `conversion-tracking`.
+- Proceso (obra/superpowers): `brainstorming`, `writing-plans`, `systematic-debugging`, `verification-before-completion`.
+
+Los textos de la web los decide el dueño: `copywriting`, `copy-editing` y `cro` proponen, no reescriben sin permiso.
+
 Antes de tocar la parte visual, carga `impeccable` y, si hay movimiento o botones, `emil-design-eng`.
 
 ## Lo que ya está decidido (no lo deshagas sin que lo pidan)
@@ -54,5 +64,17 @@ Instalada pero sin ejecutar: genera las escenas con **Higgsfield** (`higgsfield 
 puede hacer el dueño de la cuenta) y los vídeos con **Monid** (de pago por clip; unos 27 $ por 6 escenas en
 1080p, el doble con versión móvil) o con créditos de Higgsfield. Necesita `ffmpeg`. Ejecútala en un ordenador
 con esas cuentas iniciadas y antes de gastar confirma con el dueño el número de escenas y el coste.
+
+## Velocidad, SEO y medición
+
+- `index.html` precarga `cristina3d.js` con la MISMA versión que importa `hero.js` (si no, se descarga dos veces) y
+  la imagen 3D con `crossorigin="anonymous"`, porque `THREE.TextureLoader` la pide así.
+- El iframe del panel usa `data-src`: `landing.js` le pone el `src` cuando el visitante está a 900 px.
+- Fuentes propias en `/fonts` (Archivo, Inter, Instrument Serif; licencias OFL al lado). Nada de Google Fonts.
+- `/llms.txt` resume ditbo, planes y precios para ChatGPT, Claude o Perplexity. **Si cambian los precios, los
+  minutos o el FAQ, cámbialo también ahí** (y en el JSON-LD de `index.html`).
+- Conversiones: GoatCounter (sin cookies) cuenta `evento/pedir-demo-enviada` solo tras la respuesta OK del
+  servidor y `evento/llamada-a-cristina`. El píxel de Meta no hace nada mientras `PIXEL_ID` esté vacío en
+  `js/consent-pixel.js`.
 
 Si cambias `css/componentes.css`, sube su `?v=` en `index.html` para que los navegadores no usen la copia vieja.
